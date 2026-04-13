@@ -1,0 +1,17 @@
+# Build artifacts
+build/
+*.o
+
+# Generated data and results
+data/
+results/
+
+# IDE
+.idea/
+.vscode/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+
+# macOS
+.DS_Store
