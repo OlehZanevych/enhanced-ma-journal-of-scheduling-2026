@@ -1,0 +1,880 @@
+[2026-03-31 23:13:59] ==========================================
+[2026-03-31 23:13:59] Enhanced Memetic Algorithm Experiments — START
+[2026-03-31 23:13:59] Project directory: /Users/ozanevych/Education/Articles/memetic-algorithms/enhanced-ma
+[2026-03-31 23:13:59] Seeds: 10 per configuration
+[2026-03-31 23:13:59] ==========================================
+[2026-03-31 23:13:59] Building executables...
+[2026-03-31 23:14:01] Build complete.
+[2026-03-31 23:14:01] Generating input data (5 variants)...
+Variant 0: V=30   L=8   G=6   A=5    room_util=20%  max_lec=4/30(13%)  max_grp=8/30(27%)
+Variant 1: V=60   L=12  G=10  A=8    room_util=25%  max_lec=6/30(20%)  max_grp=13/30(43%)
+Variant 2: V=120  L=20  G=15  A=10   room_util=40%  max_lec=7/30(23%)  max_grp=13/30(43%)
+Variant 3: V=250  L=35  G=25  A=15   room_util=56%  max_lec=8/30(27%)  max_grp=17/30(57%)
+Variant 4: V=500  L=60  G=40  A=20   room_util=83%  max_lec=9/30(30%)  max_grp=21/30(70%)
+Done. Generated 5 variants in data/
+[2026-03-31 23:14:01] Input data generation complete.
+[2026-03-31 23:14:01] --- variant=0 mode=ga_only (10 seeds) ---
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1000 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1000 best=0.0000 iters=18 time=0.01s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1000/iterations.csv (18 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1000/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1000/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1001 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1001 best=0.0000 iters=26 time=0.01s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1001/iterations.csv (26 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1001/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1001/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1002 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1002 best=0.0000 iters=11 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1002/iterations.csv (11 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1002/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1002/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1003 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1003 best=0.0000 iters=14 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1003/iterations.csv (14 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1003/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1003/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1004 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1004 best=0.0000 iters=20 time=0.01s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1004/iterations.csv (20 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1004/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1004/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1005 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1005 best=0.0000 iters=65 time=0.02s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1005/iterations.csv (65 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1005/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1005/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1006 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1006 best=0.0000 iters=15 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1006/iterations.csv (15 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1006/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1006/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1007 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1007 best=0.0000 iters=21 time=0.01s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1007/iterations.csv (21 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1007/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1007/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1008 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1008 best=0.0000 iters=22 time=0.01s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1008/iterations.csv (22 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1008/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1008/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ga_only seed=1009 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ga_only seed=1009 best=0.0000 iters=21 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1009/iterations.csv (21 rows)
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1009/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ga_only/seed1009/schedule.csv
+[2026-03-31 23:14:02] variant=0 mode=ga_only: 10 seeds completed [10/150]
+[2026-03-31 23:14:02] --- variant=0 mode=ma_basic (10 seeds) ---
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1000 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1000 best=0.0000 iters=3 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1000/iterations.csv (3 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1000/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1000/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1001 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1001 best=0.0000 iters=4 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1001/iterations.csv (4 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1001/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1001/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1002 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1002 best=0.0000 iters=4 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1002/iterations.csv (4 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1002/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1002/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1003 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1003 best=0.0000 iters=3 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1003/iterations.csv (3 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1003/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1003/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1004 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1004 best=0.0000 iters=5 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1004/iterations.csv (5 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1004/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1004/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1005 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1005 best=0.0000 iters=4 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1005/iterations.csv (4 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1005/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1005/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1006 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1006 best=0.0000 iters=5 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1006/iterations.csv (5 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1006/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1006/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1007 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1007 best=0.0000 iters=4 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1007/iterations.csv (4 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1007/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1007/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1008 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1008 best=0.0000 iters=4 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1008/iterations.csv (4 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1008/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1008/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_basic seed=1009 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_basic seed=1009 best=0.0000 iters=5 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1009/iterations.csv (5 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1009/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_basic/seed1009/schedule.csv
+[2026-03-31 23:14:02] variant=0 mode=ma_basic: 10 seeds completed [20/150]
+[2026-03-31 23:14:02] --- variant=0 mode=ma_adaptive (10 seeds) ---
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1000 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1000 best=0.0000 iters=1 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1000/iterations.csv (1 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1000/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1000/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1001 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1001 best=0.0000 iters=3 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1001/iterations.csv (3 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1001/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1001/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1002 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1002 best=0.0000 iters=3 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1002/iterations.csv (3 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1002/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1002/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1003 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1003 best=0.0000 iters=2 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1003/iterations.csv (2 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1003/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1003/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1004 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1004 best=0.0000 iters=3 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1004/iterations.csv (3 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1004/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1004/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1005 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1005 best=0.0000 iters=1 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1005/iterations.csv (1 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1005/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1005/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1006 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1006 best=0.0000 iters=3 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1006/iterations.csv (3 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1006/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1006/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1007 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1007 best=0.0000 iters=3 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1007/iterations.csv (3 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1007/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1007/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1008 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1008 best=0.0000 iters=3 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1008/iterations.csv (3 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1008/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1008/schedule.csv
+[2026-03-31 23:14:02] START variant=0 mode=ma_adaptive seed=1009 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-03-31 23:14:02] DONE  variant=0 mode=ma_adaptive seed=1009 best=0.0000 iters=2 time=0.00s
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1009/iterations.csv (2 rows)
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1009/summary.csv
+[2026-03-31 23:14:02] Saved results/v0_ma_adaptive/seed1009/schedule.csv
+[2026-03-31 23:14:02] variant=0 mode=ma_adaptive: 10 seeds completed [30/150]
+[2026-03-31 23:14:02] --- variant=1 mode=ga_only (10 seeds) ---
+[2026-03-31 23:14:02] START variant=1 mode=ga_only seed=1000 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:03] DONE  variant=1 mode=ga_only seed=1000 best=0.0000 iters=1105 time=0.46s
+[2026-03-31 23:14:03] Saved results/v1_ga_only/seed1000/iterations.csv (1105 rows)
+[2026-03-31 23:14:03] Saved results/v1_ga_only/seed1000/summary.csv
+[2026-03-31 23:14:03] Saved results/v1_ga_only/seed1000/schedule.csv
+[2026-03-31 23:14:03] START variant=1 mode=ga_only seed=1001 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:04] DONE  variant=1 mode=ga_only seed=1001 best=0.0000 iters=3169 time=1.31s
+[2026-03-31 23:14:04] Saved results/v1_ga_only/seed1001/iterations.csv (3169 rows)
+[2026-03-31 23:14:04] Saved results/v1_ga_only/seed1001/summary.csv
+[2026-03-31 23:14:04] Saved results/v1_ga_only/seed1001/schedule.csv
+[2026-03-31 23:14:04] START variant=1 mode=ga_only seed=1002 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:06] DONE  variant=1 mode=ga_only seed=1002 best=5.0000 iters=5000 time=2.08s
+[2026-03-31 23:14:06] Saved results/v1_ga_only/seed1002/iterations.csv (5000 rows)
+[2026-03-31 23:14:06] Saved results/v1_ga_only/seed1002/summary.csv
+[2026-03-31 23:14:06] Saved results/v1_ga_only/seed1002/schedule.csv
+[2026-03-31 23:14:06] START variant=1 mode=ga_only seed=1003 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:06] DONE  variant=1 mode=ga_only seed=1003 best=0.0000 iters=380 time=0.16s
+[2026-03-31 23:14:06] Saved results/v1_ga_only/seed1003/iterations.csv (380 rows)
+[2026-03-31 23:14:06] Saved results/v1_ga_only/seed1003/summary.csv
+[2026-03-31 23:14:06] Saved results/v1_ga_only/seed1003/schedule.csv
+[2026-03-31 23:14:07] START variant=1 mode=ga_only seed=1004 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:07] DONE  variant=1 mode=ga_only seed=1004 best=0.0000 iters=947 time=0.39s
+[2026-03-31 23:14:07] Saved results/v1_ga_only/seed1004/iterations.csv (947 rows)
+[2026-03-31 23:14:07] Saved results/v1_ga_only/seed1004/summary.csv
+[2026-03-31 23:14:07] Saved results/v1_ga_only/seed1004/schedule.csv
+[2026-03-31 23:14:07] START variant=1 mode=ga_only seed=1005 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:09] DONE  variant=1 mode=ga_only seed=1005 best=10.0000 iters=5000 time=2.09s
+[2026-03-31 23:14:09] Saved results/v1_ga_only/seed1005/iterations.csv (5000 rows)
+[2026-03-31 23:14:09] Saved results/v1_ga_only/seed1005/summary.csv
+[2026-03-31 23:14:09] Saved results/v1_ga_only/seed1005/schedule.csv
+[2026-03-31 23:14:09] START variant=1 mode=ga_only seed=1006 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:11] DONE  variant=1 mode=ga_only seed=1006 best=5.0000 iters=5000 time=2.05s
+[2026-03-31 23:14:11] Saved results/v1_ga_only/seed1006/iterations.csv (5000 rows)
+[2026-03-31 23:14:11] Saved results/v1_ga_only/seed1006/summary.csv
+[2026-03-31 23:14:11] Saved results/v1_ga_only/seed1006/schedule.csv
+[2026-03-31 23:14:11] START variant=1 mode=ga_only seed=1007 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:13] DONE  variant=1 mode=ga_only seed=1007 best=5.0000 iters=5000 time=2.10s
+[2026-03-31 23:14:13] Saved results/v1_ga_only/seed1007/iterations.csv (5000 rows)
+[2026-03-31 23:14:13] Saved results/v1_ga_only/seed1007/summary.csv
+[2026-03-31 23:14:13] Saved results/v1_ga_only/seed1007/schedule.csv
+[2026-03-31 23:14:13] START variant=1 mode=ga_only seed=1008 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:16] DONE  variant=1 mode=ga_only seed=1008 best=5.0000 iters=5000 time=2.32s
+[2026-03-31 23:14:16] Saved results/v1_ga_only/seed1008/iterations.csv (5000 rows)
+[2026-03-31 23:14:16] Saved results/v1_ga_only/seed1008/summary.csv
+[2026-03-31 23:14:16] Saved results/v1_ga_only/seed1008/schedule.csv
+[2026-03-31 23:14:16] START variant=1 mode=ga_only seed=1009 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ga_only seed=1009 best=5.0000 iters=5000 time=2.09s
+[2026-03-31 23:14:18] Saved results/v1_ga_only/seed1009/iterations.csv (5000 rows)
+[2026-03-31 23:14:18] Saved results/v1_ga_only/seed1009/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ga_only/seed1009/schedule.csv
+[2026-03-31 23:14:18] variant=1 mode=ga_only: 10 seeds completed [40/150]
+[2026-03-31 23:14:18] --- variant=1 mode=ma_basic (10 seeds) ---
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1000 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1000 best=0.0000 iters=60 time=0.03s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1000/iterations.csv (60 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1000/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1000/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1001 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1001 best=0.0000 iters=21 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1001/iterations.csv (21 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1001/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1001/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1002 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1002 best=0.0000 iters=18 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1002/iterations.csv (18 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1002/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1002/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1003 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1003 best=0.0000 iters=22 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1003/iterations.csv (22 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1003/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1003/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1004 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1004 best=0.0000 iters=45 time=0.02s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1004/iterations.csv (45 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1004/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1004/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1005 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1005 best=0.0000 iters=13 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1005/iterations.csv (13 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1005/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1005/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1006 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1006 best=0.0000 iters=26 time=0.02s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1006/iterations.csv (26 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1006/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1006/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1007 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1007 best=0.0000 iters=27 time=0.02s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1007/iterations.csv (27 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1007/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1007/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1008 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1008 best=0.0000 iters=17 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1008/iterations.csv (17 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1008/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1008/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_basic seed=1009 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_basic seed=1009 best=0.0000 iters=18 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1009/iterations.csv (18 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1009/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_basic/seed1009/schedule.csv
+[2026-03-31 23:14:18] variant=1 mode=ma_basic: 10 seeds completed [50/150]
+[2026-03-31 23:14:18] --- variant=1 mode=ma_adaptive (10 seeds) ---
+[2026-03-31 23:14:18] START variant=1 mode=ma_adaptive seed=1000 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_adaptive seed=1000 best=0.0000 iters=9 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1000/iterations.csv (9 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1000/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1000/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_adaptive seed=1001 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_adaptive seed=1001 best=0.0000 iters=9 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1001/iterations.csv (9 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1001/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1001/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_adaptive seed=1002 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_adaptive seed=1002 best=0.0000 iters=10 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1002/iterations.csv (10 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1002/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1002/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_adaptive seed=1003 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_adaptive seed=1003 best=0.0000 iters=8 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1003/iterations.csv (8 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1003/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1003/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_adaptive seed=1004 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_adaptive seed=1004 best=0.0000 iters=9 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1004/iterations.csv (9 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1004/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1004/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_adaptive seed=1005 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_adaptive seed=1005 best=0.0000 iters=8 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1005/iterations.csv (8 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1005/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1005/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_adaptive seed=1006 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_adaptive seed=1006 best=0.0000 iters=6 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1006/iterations.csv (6 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1006/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1006/schedule.csv
+[2026-03-31 23:14:18] START variant=1 mode=ma_adaptive seed=1007 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:18] DONE  variant=1 mode=ma_adaptive seed=1007 best=0.0000 iters=12 time=0.01s
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1007/iterations.csv (12 rows)
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1007/summary.csv
+[2026-03-31 23:14:18] Saved results/v1_ma_adaptive/seed1007/schedule.csv
+[2026-03-31 23:14:19] START variant=1 mode=ma_adaptive seed=1008 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:19] DONE  variant=1 mode=ma_adaptive seed=1008 best=0.0000 iters=13 time=0.01s
+[2026-03-31 23:14:19] Saved results/v1_ma_adaptive/seed1008/iterations.csv (13 rows)
+[2026-03-31 23:14:19] Saved results/v1_ma_adaptive/seed1008/summary.csv
+[2026-03-31 23:14:19] Saved results/v1_ma_adaptive/seed1008/schedule.csv
+[2026-03-31 23:14:19] START variant=1 mode=ma_adaptive seed=1009 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-03-31 23:14:19] DONE  variant=1 mode=ma_adaptive seed=1009 best=0.0000 iters=14 time=0.01s
+[2026-03-31 23:14:19] Saved results/v1_ma_adaptive/seed1009/iterations.csv (14 rows)
+[2026-03-31 23:14:19] Saved results/v1_ma_adaptive/seed1009/summary.csv
+[2026-03-31 23:14:19] Saved results/v1_ma_adaptive/seed1009/schedule.csv
+[2026-03-31 23:14:19] variant=1 mode=ma_adaptive: 10 seeds completed [60/150]
+[2026-03-31 23:14:19] --- variant=2 mode=ga_only (10 seeds) ---
+[2026-03-31 23:14:19] START variant=2 mode=ga_only seed=1000 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:22] DONE  variant=2 mode=ga_only seed=1000 best=20.0000 iters=5000 time=3.73s
+[2026-03-31 23:14:22] Saved results/v2_ga_only/seed1000/iterations.csv (5000 rows)
+[2026-03-31 23:14:22] Saved results/v2_ga_only/seed1000/summary.csv
+[2026-03-31 23:14:22] Saved results/v2_ga_only/seed1000/schedule.csv
+[2026-03-31 23:14:22] START variant=2 mode=ga_only seed=1001 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:23] DONE  variant=2 mode=ga_only seed=1001 best=0.0000 iters=841 time=0.63s
+[2026-03-31 23:14:23] Saved results/v2_ga_only/seed1001/iterations.csv (841 rows)
+[2026-03-31 23:14:23] Saved results/v2_ga_only/seed1001/summary.csv
+[2026-03-31 23:14:23] Saved results/v2_ga_only/seed1001/schedule.csv
+[2026-03-31 23:14:23] START variant=2 mode=ga_only seed=1002 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:27] DONE  variant=2 mode=ga_only seed=1002 best=10.0000 iters=5000 time=3.69s
+[2026-03-31 23:14:27] Saved results/v2_ga_only/seed1002/iterations.csv (5000 rows)
+[2026-03-31 23:14:27] Saved results/v2_ga_only/seed1002/summary.csv
+[2026-03-31 23:14:27] Saved results/v2_ga_only/seed1002/schedule.csv
+[2026-03-31 23:14:27] START variant=2 mode=ga_only seed=1003 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:30] DONE  variant=2 mode=ga_only seed=1003 best=30.0000 iters=5000 time=3.63s
+[2026-03-31 23:14:30] Saved results/v2_ga_only/seed1003/iterations.csv (5000 rows)
+[2026-03-31 23:14:30] Saved results/v2_ga_only/seed1003/summary.csv
+[2026-03-31 23:14:30] Saved results/v2_ga_only/seed1003/schedule.csv
+[2026-03-31 23:14:30] START variant=2 mode=ga_only seed=1004 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:34] DONE  variant=2 mode=ga_only seed=1004 best=5.0000 iters=5000 time=3.65s
+[2026-03-31 23:14:34] Saved results/v2_ga_only/seed1004/iterations.csv (5000 rows)
+[2026-03-31 23:14:34] Saved results/v2_ga_only/seed1004/summary.csv
+[2026-03-31 23:14:34] Saved results/v2_ga_only/seed1004/schedule.csv
+[2026-03-31 23:14:34] START variant=2 mode=ga_only seed=1005 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:38] DONE  variant=2 mode=ga_only seed=1005 best=10.0000 iters=5000 time=3.65s
+[2026-03-31 23:14:38] Saved results/v2_ga_only/seed1005/iterations.csv (5000 rows)
+[2026-03-31 23:14:38] Saved results/v2_ga_only/seed1005/summary.csv
+[2026-03-31 23:14:38] Saved results/v2_ga_only/seed1005/schedule.csv
+[2026-03-31 23:14:38] START variant=2 mode=ga_only seed=1006 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:41] DONE  variant=2 mode=ga_only seed=1006 best=15.0000 iters=5000 time=3.66s
+[2026-03-31 23:14:41] Saved results/v2_ga_only/seed1006/iterations.csv (5000 rows)
+[2026-03-31 23:14:41] Saved results/v2_ga_only/seed1006/summary.csv
+[2026-03-31 23:14:41] Saved results/v2_ga_only/seed1006/schedule.csv
+[2026-03-31 23:14:42] START variant=2 mode=ga_only seed=1007 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:45] DONE  variant=2 mode=ga_only seed=1007 best=20.0000 iters=5000 time=3.65s
+[2026-03-31 23:14:45] Saved results/v2_ga_only/seed1007/iterations.csv (5000 rows)
+[2026-03-31 23:14:45] Saved results/v2_ga_only/seed1007/summary.csv
+[2026-03-31 23:14:45] Saved results/v2_ga_only/seed1007/schedule.csv
+[2026-03-31 23:14:45] START variant=2 mode=ga_only seed=1008 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:49] DONE  variant=2 mode=ga_only seed=1008 best=10.0000 iters=5000 time=3.68s
+[2026-03-31 23:14:49] Saved results/v2_ga_only/seed1008/iterations.csv (5000 rows)
+[2026-03-31 23:14:49] Saved results/v2_ga_only/seed1008/summary.csv
+[2026-03-31 23:14:49] Saved results/v2_ga_only/seed1008/schedule.csv
+[2026-03-31 23:14:49] START variant=2 mode=ga_only seed=1009 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:53] DONE  variant=2 mode=ga_only seed=1009 best=10.0000 iters=5000 time=3.65s
+[2026-03-31 23:14:53] Saved results/v2_ga_only/seed1009/iterations.csv (5000 rows)
+[2026-03-31 23:14:53] Saved results/v2_ga_only/seed1009/summary.csv
+[2026-03-31 23:14:53] Saved results/v2_ga_only/seed1009/schedule.csv
+[2026-03-31 23:14:53] variant=2 mode=ga_only: 10 seeds completed [70/150]
+[2026-03-31 23:14:53] --- variant=2 mode=ma_basic (10 seeds) ---
+[2026-03-31 23:14:53] START variant=2 mode=ma_basic seed=1000 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:53] DONE  variant=2 mode=ma_basic seed=1000 best=0.0000 iters=83 time=0.08s
+[2026-03-31 23:14:53] Saved results/v2_ma_basic/seed1000/iterations.csv (83 rows)
+[2026-03-31 23:14:53] Saved results/v2_ma_basic/seed1000/summary.csv
+[2026-03-31 23:14:53] Saved results/v2_ma_basic/seed1000/schedule.csv
+[2026-03-31 23:14:53] START variant=2 mode=ma_basic seed=1001 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:54] DONE  variant=2 mode=ma_basic seed=1001 best=0.0000 iters=1674 time=1.53s
+[2026-03-31 23:14:54] Saved results/v2_ma_basic/seed1001/iterations.csv (1674 rows)
+[2026-03-31 23:14:54] Saved results/v2_ma_basic/seed1001/summary.csv
+[2026-03-31 23:14:54] Saved results/v2_ma_basic/seed1001/schedule.csv
+[2026-03-31 23:14:54] START variant=2 mode=ma_basic seed=1002 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:54] DONE  variant=2 mode=ma_basic seed=1002 best=0.0000 iters=36 time=0.04s
+[2026-03-31 23:14:54] Saved results/v2_ma_basic/seed1002/iterations.csv (36 rows)
+[2026-03-31 23:14:54] Saved results/v2_ma_basic/seed1002/summary.csv
+[2026-03-31 23:14:54] Saved results/v2_ma_basic/seed1002/schedule.csv
+[2026-03-31 23:14:54] START variant=2 mode=ma_basic seed=1003 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:54] DONE  variant=2 mode=ma_basic seed=1003 best=0.0000 iters=60 time=0.06s
+[2026-03-31 23:14:54] Saved results/v2_ma_basic/seed1003/iterations.csv (60 rows)
+[2026-03-31 23:14:54] Saved results/v2_ma_basic/seed1003/summary.csv
+[2026-03-31 23:14:54] Saved results/v2_ma_basic/seed1003/schedule.csv
+[2026-03-31 23:14:54] START variant=2 mode=ma_basic seed=1004 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:55] DONE  variant=2 mode=ma_basic seed=1004 best=0.0000 iters=88 time=0.08s
+[2026-03-31 23:14:55] Saved results/v2_ma_basic/seed1004/iterations.csv (88 rows)
+[2026-03-31 23:14:55] Saved results/v2_ma_basic/seed1004/summary.csv
+[2026-03-31 23:14:55] Saved results/v2_ma_basic/seed1004/schedule.csv
+[2026-03-31 23:14:55] START variant=2 mode=ma_basic seed=1005 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:55] DONE  variant=2 mode=ma_basic seed=1005 best=0.0000 iters=226 time=0.21s
+[2026-03-31 23:14:55] Saved results/v2_ma_basic/seed1005/iterations.csv (226 rows)
+[2026-03-31 23:14:55] Saved results/v2_ma_basic/seed1005/summary.csv
+[2026-03-31 23:14:55] Saved results/v2_ma_basic/seed1005/schedule.csv
+[2026-03-31 23:14:55] START variant=2 mode=ma_basic seed=1006 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:59] DONE  variant=2 mode=ma_basic seed=1006 best=5.0000 iters=5000 time=4.56s
+[2026-03-31 23:14:59] Saved results/v2_ma_basic/seed1006/iterations.csv (5000 rows)
+[2026-03-31 23:14:59] Saved results/v2_ma_basic/seed1006/summary.csv
+[2026-03-31 23:14:59] Saved results/v2_ma_basic/seed1006/schedule.csv
+[2026-03-31 23:14:59] START variant=2 mode=ma_basic seed=1007 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:14:59] DONE  variant=2 mode=ma_basic seed=1007 best=0.0000 iters=52 time=0.05s
+[2026-03-31 23:14:59] Saved results/v2_ma_basic/seed1007/iterations.csv (52 rows)
+[2026-03-31 23:14:59] Saved results/v2_ma_basic/seed1007/summary.csv
+[2026-03-31 23:14:59] Saved results/v2_ma_basic/seed1007/schedule.csv
+[2026-03-31 23:14:59] START variant=2 mode=ma_basic seed=1008 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_basic seed=1008 best=0.0000 iters=366 time=0.34s
+[2026-03-31 23:15:00] Saved results/v2_ma_basic/seed1008/iterations.csv (366 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_basic/seed1008/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_basic/seed1008/schedule.csv
+[2026-03-31 23:15:00] START variant=2 mode=ma_basic seed=1009 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_basic seed=1009 best=0.0000 iters=162 time=0.15s
+[2026-03-31 23:15:00] Saved results/v2_ma_basic/seed1009/iterations.csv (162 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_basic/seed1009/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_basic/seed1009/schedule.csv
+[2026-03-31 23:15:00] variant=2 mode=ma_basic: 10 seeds completed [80/150]
+[2026-03-31 23:15:00] --- variant=2 mode=ma_adaptive (10 seeds) ---
+[2026-03-31 23:15:00] START variant=2 mode=ma_adaptive seed=1000 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_adaptive seed=1000 best=0.0000 iters=20 time=0.03s
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1000/iterations.csv (20 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1000/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1000/schedule.csv
+[2026-03-31 23:15:00] START variant=2 mode=ma_adaptive seed=1001 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_adaptive seed=1001 best=0.0000 iters=18 time=0.03s
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1001/iterations.csv (18 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1001/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1001/schedule.csv
+[2026-03-31 23:15:00] START variant=2 mode=ma_adaptive seed=1002 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_adaptive seed=1002 best=0.0000 iters=19 time=0.03s
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1002/iterations.csv (19 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1002/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1002/schedule.csv
+[2026-03-31 23:15:00] START variant=2 mode=ma_adaptive seed=1003 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_adaptive seed=1003 best=0.0000 iters=21 time=0.03s
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1003/iterations.csv (21 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1003/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1003/schedule.csv
+[2026-03-31 23:15:00] START variant=2 mode=ma_adaptive seed=1004 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_adaptive seed=1004 best=0.0000 iters=25 time=0.03s
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1004/iterations.csv (25 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1004/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1004/schedule.csv
+[2026-03-31 23:15:00] START variant=2 mode=ma_adaptive seed=1005 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_adaptive seed=1005 best=0.0000 iters=27 time=0.03s
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1005/iterations.csv (27 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1005/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1005/schedule.csv
+[2026-03-31 23:15:00] START variant=2 mode=ma_adaptive seed=1006 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_adaptive seed=1006 best=0.0000 iters=33 time=0.04s
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1006/iterations.csv (33 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1006/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1006/schedule.csv
+[2026-03-31 23:15:00] START variant=2 mode=ma_adaptive seed=1007 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:00] DONE  variant=2 mode=ma_adaptive seed=1007 best=0.0000 iters=30 time=0.04s
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1007/iterations.csv (30 rows)
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1007/summary.csv
+[2026-03-31 23:15:00] Saved results/v2_ma_adaptive/seed1007/schedule.csv
+[2026-03-31 23:15:01] START variant=2 mode=ma_adaptive seed=1008 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:01] DONE  variant=2 mode=ma_adaptive seed=1008 best=0.0000 iters=24 time=0.03s
+[2026-03-31 23:15:01] Saved results/v2_ma_adaptive/seed1008/iterations.csv (24 rows)
+[2026-03-31 23:15:01] Saved results/v2_ma_adaptive/seed1008/summary.csv
+[2026-03-31 23:15:01] Saved results/v2_ma_adaptive/seed1008/schedule.csv
+[2026-03-31 23:15:01] START variant=2 mode=ma_adaptive seed=1009 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-03-31 23:15:01] DONE  variant=2 mode=ma_adaptive seed=1009 best=0.0000 iters=35 time=0.04s
+[2026-03-31 23:15:01] Saved results/v2_ma_adaptive/seed1009/iterations.csv (35 rows)
+[2026-03-31 23:15:01] Saved results/v2_ma_adaptive/seed1009/summary.csv
+[2026-03-31 23:15:01] Saved results/v2_ma_adaptive/seed1009/schedule.csv
+[2026-03-31 23:15:01] variant=2 mode=ma_adaptive: 10 seeds completed [90/150]
+[2026-03-31 23:15:01] --- variant=3 mode=ga_only (10 seeds) ---
+[2026-03-31 23:15:01] START variant=3 mode=ga_only seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:15:09] DONE  variant=3 mode=ga_only seed=1000 best=100.0000 iters=5000 time=8.35s
+[2026-03-31 23:15:09] Saved results/v3_ga_only/seed1000/iterations.csv (5000 rows)
+[2026-03-31 23:15:09] Saved results/v3_ga_only/seed1000/summary.csv
+[2026-03-31 23:15:09] Saved results/v3_ga_only/seed1000/schedule.csv
+[2026-03-31 23:15:09] START variant=3 mode=ga_only seed=1001 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:15:17] DONE  variant=3 mode=ga_only seed=1001 best=587.5000 iters=5000 time=8.41s
+[2026-03-31 23:15:17] Saved results/v3_ga_only/seed1001/iterations.csv (5000 rows)
+[2026-03-31 23:15:17] Saved results/v3_ga_only/seed1001/summary.csv
+[2026-03-31 23:15:17] Saved results/v3_ga_only/seed1001/schedule.csv
+[2026-03-31 23:15:18] START variant=3 mode=ga_only seed=1002 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:15:26] DONE  variant=3 mode=ga_only seed=1002 best=340.0000 iters=5000 time=8.22s
+[2026-03-31 23:15:26] Saved results/v3_ga_only/seed1002/iterations.csv (5000 rows)
+[2026-03-31 23:15:26] Saved results/v3_ga_only/seed1002/summary.csv
+[2026-03-31 23:15:26] Saved results/v3_ga_only/seed1002/schedule.csv
+[2026-03-31 23:15:26] START variant=3 mode=ga_only seed=1003 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:15:34] DONE  variant=3 mode=ga_only seed=1003 best=75.0000 iters=5000 time=8.18s
+[2026-03-31 23:15:34] Saved results/v3_ga_only/seed1003/iterations.csv (5000 rows)
+[2026-03-31 23:15:34] Saved results/v3_ga_only/seed1003/summary.csv
+[2026-03-31 23:15:34] Saved results/v3_ga_only/seed1003/schedule.csv
+[2026-03-31 23:15:34] START variant=3 mode=ga_only seed=1004 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:15:42] DONE  variant=3 mode=ga_only seed=1004 best=270.0000 iters=5000 time=8.26s
+[2026-03-31 23:15:42] Saved results/v3_ga_only/seed1004/iterations.csv (5000 rows)
+[2026-03-31 23:15:42] Saved results/v3_ga_only/seed1004/summary.csv
+[2026-03-31 23:15:42] Saved results/v3_ga_only/seed1004/schedule.csv
+[2026-03-31 23:15:42] START variant=3 mode=ga_only seed=1005 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:15:51] DONE  variant=3 mode=ga_only seed=1005 best=355.0000 iters=5000 time=8.30s
+[2026-03-31 23:15:51] Saved results/v3_ga_only/seed1005/iterations.csv (5000 rows)
+[2026-03-31 23:15:51] Saved results/v3_ga_only/seed1005/summary.csv
+[2026-03-31 23:15:51] Saved results/v3_ga_only/seed1005/schedule.csv
+[2026-03-31 23:15:51] START variant=3 mode=ga_only seed=1006 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:15:59] DONE  variant=3 mode=ga_only seed=1006 best=175.0000 iters=5000 time=8.18s
+[2026-03-31 23:15:59] Saved results/v3_ga_only/seed1006/iterations.csv (5000 rows)
+[2026-03-31 23:15:59] Saved results/v3_ga_only/seed1006/summary.csv
+[2026-03-31 23:15:59] Saved results/v3_ga_only/seed1006/schedule.csv
+[2026-03-31 23:15:59] START variant=3 mode=ga_only seed=1007 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:16:07] DONE  variant=3 mode=ga_only seed=1007 best=45.0000 iters=5000 time=8.27s
+[2026-03-31 23:16:07] Saved results/v3_ga_only/seed1007/iterations.csv (5000 rows)
+[2026-03-31 23:16:07] Saved results/v3_ga_only/seed1007/summary.csv
+[2026-03-31 23:16:07] Saved results/v3_ga_only/seed1007/schedule.csv
+[2026-03-31 23:16:07] START variant=3 mode=ga_only seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:16:15] DONE  variant=3 mode=ga_only seed=1008 best=145.0000 iters=5000 time=8.22s
+[2026-03-31 23:16:15] Saved results/v3_ga_only/seed1008/iterations.csv (5000 rows)
+[2026-03-31 23:16:15] Saved results/v3_ga_only/seed1008/summary.csv
+[2026-03-31 23:16:15] Saved results/v3_ga_only/seed1008/schedule.csv
+[2026-03-31 23:16:15] START variant=3 mode=ga_only seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:16:24] DONE  variant=3 mode=ga_only seed=1009 best=327.5000 iters=5000 time=8.31s
+[2026-03-31 23:16:24] Saved results/v3_ga_only/seed1009/iterations.csv (5000 rows)
+[2026-03-31 23:16:24] Saved results/v3_ga_only/seed1009/summary.csv
+[2026-03-31 23:16:24] Saved results/v3_ga_only/seed1009/schedule.csv
+[2026-03-31 23:16:24] variant=3 mode=ga_only: 10 seeds completed [100/150]
+[2026-03-31 23:16:24] --- variant=3 mode=ma_basic (10 seeds) ---
+[2026-03-31 23:16:24] START variant=3 mode=ma_basic seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:16:35] DONE  variant=3 mode=ma_basic seed=1000 best=65.0000 iters=5000 time=10.77s
+[2026-03-31 23:16:35] Saved results/v3_ma_basic/seed1000/iterations.csv (5000 rows)
+[2026-03-31 23:16:35] Saved results/v3_ma_basic/seed1000/summary.csv
+[2026-03-31 23:16:35] Saved results/v3_ma_basic/seed1000/schedule.csv
+[2026-03-31 23:16:35] START variant=3 mode=ma_basic seed=1001 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:16:46] DONE  variant=3 mode=ma_basic seed=1001 best=25.0000 iters=5000 time=10.98s
+[2026-03-31 23:16:46] Saved results/v3_ma_basic/seed1001/iterations.csv (5000 rows)
+[2026-03-31 23:16:46] Saved results/v3_ma_basic/seed1001/summary.csv
+[2026-03-31 23:16:46] Saved results/v3_ma_basic/seed1001/schedule.csv
+[2026-03-31 23:16:46] START variant=3 mode=ma_basic seed=1002 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:16:57] DONE  variant=3 mode=ma_basic seed=1002 best=135.0000 iters=5000 time=10.96s
+[2026-03-31 23:16:57] Saved results/v3_ma_basic/seed1002/iterations.csv (5000 rows)
+[2026-03-31 23:16:57] Saved results/v3_ma_basic/seed1002/summary.csv
+[2026-03-31 23:16:57] Saved results/v3_ma_basic/seed1002/schedule.csv
+[2026-03-31 23:16:57] START variant=3 mode=ma_basic seed=1003 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:17:08] DONE  variant=3 mode=ma_basic seed=1003 best=70.0000 iters=5000 time=11.03s
+[2026-03-31 23:17:08] Saved results/v3_ma_basic/seed1003/iterations.csv (5000 rows)
+[2026-03-31 23:17:08] Saved results/v3_ma_basic/seed1003/summary.csv
+[2026-03-31 23:17:08] Saved results/v3_ma_basic/seed1003/schedule.csv
+[2026-03-31 23:17:08] START variant=3 mode=ma_basic seed=1004 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:17:19] DONE  variant=3 mode=ma_basic seed=1004 best=80.0000 iters=5000 time=11.05s
+[2026-03-31 23:17:19] Saved results/v3_ma_basic/seed1004/iterations.csv (5000 rows)
+[2026-03-31 23:17:19] Saved results/v3_ma_basic/seed1004/summary.csv
+[2026-03-31 23:17:19] Saved results/v3_ma_basic/seed1004/schedule.csv
+[2026-03-31 23:17:19] START variant=3 mode=ma_basic seed=1005 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:17:30] DONE  variant=3 mode=ma_basic seed=1005 best=20.0000 iters=5000 time=10.80s
+[2026-03-31 23:17:30] Saved results/v3_ma_basic/seed1005/iterations.csv (5000 rows)
+[2026-03-31 23:17:30] Saved results/v3_ma_basic/seed1005/summary.csv
+[2026-03-31 23:17:30] Saved results/v3_ma_basic/seed1005/schedule.csv
+[2026-03-31 23:17:30] START variant=3 mode=ma_basic seed=1006 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:17:40] DONE  variant=3 mode=ma_basic seed=1006 best=65.0000 iters=5000 time=10.87s
+[2026-03-31 23:17:40] Saved results/v3_ma_basic/seed1006/iterations.csv (5000 rows)
+[2026-03-31 23:17:40] Saved results/v3_ma_basic/seed1006/summary.csv
+[2026-03-31 23:17:40] Saved results/v3_ma_basic/seed1006/schedule.csv
+[2026-03-31 23:17:41] START variant=3 mode=ma_basic seed=1007 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:17:51] DONE  variant=3 mode=ma_basic seed=1007 best=45.0000 iters=5000 time=10.99s
+[2026-03-31 23:17:52] Saved results/v3_ma_basic/seed1007/iterations.csv (5000 rows)
+[2026-03-31 23:17:52] Saved results/v3_ma_basic/seed1007/summary.csv
+[2026-03-31 23:17:52] Saved results/v3_ma_basic/seed1007/schedule.csv
+[2026-03-31 23:17:52] START variant=3 mode=ma_basic seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:18:03] DONE  variant=3 mode=ma_basic seed=1008 best=130.0000 iters=5000 time=10.99s
+[2026-03-31 23:18:03] Saved results/v3_ma_basic/seed1008/iterations.csv (5000 rows)
+[2026-03-31 23:18:03] Saved results/v3_ma_basic/seed1008/summary.csv
+[2026-03-31 23:18:03] Saved results/v3_ma_basic/seed1008/schedule.csv
+[2026-03-31 23:18:03] START variant=3 mode=ma_basic seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:18:14] DONE  variant=3 mode=ma_basic seed=1009 best=130.0000 iters=5000 time=11.27s
+[2026-03-31 23:18:14] Saved results/v3_ma_basic/seed1009/iterations.csv (5000 rows)
+[2026-03-31 23:18:14] Saved results/v3_ma_basic/seed1009/summary.csv
+[2026-03-31 23:18:14] Saved results/v3_ma_basic/seed1009/schedule.csv
+[2026-03-31 23:18:14] variant=3 mode=ma_basic: 10 seeds completed [110/150]
+[2026-03-31 23:18:14] --- variant=3 mode=ma_adaptive (10 seeds) ---
+[2026-03-31 23:18:14] START variant=3 mode=ma_adaptive seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:18:24] DONE  variant=3 mode=ma_adaptive seed=1000 best=40.0000 iters=5000 time=10.27s
+[2026-03-31 23:18:24] Saved results/v3_ma_adaptive/seed1000/iterations.csv (5000 rows)
+[2026-03-31 23:18:24] Saved results/v3_ma_adaptive/seed1000/summary.csv
+[2026-03-31 23:18:24] Saved results/v3_ma_adaptive/seed1000/schedule.csv
+[2026-03-31 23:18:24] START variant=3 mode=ma_adaptive seed=1001 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:18:35] DONE  variant=3 mode=ma_adaptive seed=1001 best=55.0000 iters=5000 time=10.46s
+[2026-03-31 23:18:35] Saved results/v3_ma_adaptive/seed1001/iterations.csv (5000 rows)
+[2026-03-31 23:18:35] Saved results/v3_ma_adaptive/seed1001/summary.csv
+[2026-03-31 23:18:35] Saved results/v3_ma_adaptive/seed1001/schedule.csv
+[2026-03-31 23:18:35] START variant=3 mode=ma_adaptive seed=1002 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:18:45] DONE  variant=3 mode=ma_adaptive seed=1002 best=20.0000 iters=5000 time=10.15s
+[2026-03-31 23:18:45] Saved results/v3_ma_adaptive/seed1002/iterations.csv (5000 rows)
+[2026-03-31 23:18:45] Saved results/v3_ma_adaptive/seed1002/summary.csv
+[2026-03-31 23:18:45] Saved results/v3_ma_adaptive/seed1002/schedule.csv
+[2026-03-31 23:18:45] START variant=3 mode=ma_adaptive seed=1003 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:18:55] DONE  variant=3 mode=ma_adaptive seed=1003 best=25.0000 iters=5000 time=10.26s
+[2026-03-31 23:18:55] Saved results/v3_ma_adaptive/seed1003/iterations.csv (5000 rows)
+[2026-03-31 23:18:55] Saved results/v3_ma_adaptive/seed1003/summary.csv
+[2026-03-31 23:18:55] Saved results/v3_ma_adaptive/seed1003/schedule.csv
+[2026-03-31 23:18:55] START variant=3 mode=ma_adaptive seed=1004 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:19:05] DONE  variant=3 mode=ma_adaptive seed=1004 best=20.0000 iters=5000 time=10.17s
+[2026-03-31 23:19:05] Saved results/v3_ma_adaptive/seed1004/iterations.csv (5000 rows)
+[2026-03-31 23:19:05] Saved results/v3_ma_adaptive/seed1004/summary.csv
+[2026-03-31 23:19:05] Saved results/v3_ma_adaptive/seed1004/schedule.csv
+[2026-03-31 23:19:05] START variant=3 mode=ma_adaptive seed=1005 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:19:16] DONE  variant=3 mode=ma_adaptive seed=1005 best=50.0000 iters=5000 time=10.50s
+[2026-03-31 23:19:16] Saved results/v3_ma_adaptive/seed1005/iterations.csv (5000 rows)
+[2026-03-31 23:19:16] Saved results/v3_ma_adaptive/seed1005/summary.csv
+[2026-03-31 23:19:16] Saved results/v3_ma_adaptive/seed1005/schedule.csv
+[2026-03-31 23:19:16] START variant=3 mode=ma_adaptive seed=1006 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:19:26] DONE  variant=3 mode=ma_adaptive seed=1006 best=50.0000 iters=5000 time=10.25s
+[2026-03-31 23:19:26] Saved results/v3_ma_adaptive/seed1006/iterations.csv (5000 rows)
+[2026-03-31 23:19:26] Saved results/v3_ma_adaptive/seed1006/summary.csv
+[2026-03-31 23:19:26] Saved results/v3_ma_adaptive/seed1006/schedule.csv
+[2026-03-31 23:19:26] START variant=3 mode=ma_adaptive seed=1007 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:19:37] DONE  variant=3 mode=ma_adaptive seed=1007 best=85.0000 iters=5000 time=10.37s
+[2026-03-31 23:19:37] Saved results/v3_ma_adaptive/seed1007/iterations.csv (5000 rows)
+[2026-03-31 23:19:37] Saved results/v3_ma_adaptive/seed1007/summary.csv
+[2026-03-31 23:19:37] Saved results/v3_ma_adaptive/seed1007/schedule.csv
+[2026-03-31 23:19:37] START variant=3 mode=ma_adaptive seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:19:47] DONE  variant=3 mode=ma_adaptive seed=1008 best=70.0000 iters=5000 time=10.31s
+[2026-03-31 23:19:47] Saved results/v3_ma_adaptive/seed1008/iterations.csv (5000 rows)
+[2026-03-31 23:19:47] Saved results/v3_ma_adaptive/seed1008/summary.csv
+[2026-03-31 23:19:47] Saved results/v3_ma_adaptive/seed1008/schedule.csv
+[2026-03-31 23:19:47] START variant=3 mode=ma_adaptive seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-03-31 23:19:57] DONE  variant=3 mode=ma_adaptive seed=1009 best=35.0000 iters=5000 time=10.25s
+[2026-03-31 23:19:57] Saved results/v3_ma_adaptive/seed1009/iterations.csv (5000 rows)
+[2026-03-31 23:19:57] Saved results/v3_ma_adaptive/seed1009/summary.csv
+[2026-03-31 23:19:57] Saved results/v3_ma_adaptive/seed1009/schedule.csv
+[2026-03-31 23:19:57] variant=3 mode=ma_adaptive: 10 seeds completed [120/150]
+[2026-03-31 23:19:57] --- variant=4 mode=ga_only (10 seeds) ---
+[2026-03-31 23:19:57] START variant=4 mode=ga_only seed=1000 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:20:15] DONE  variant=4 mode=ga_only seed=1000 best=1395.0000 iters=5000 time=17.94s
+[2026-03-31 23:20:15] Saved results/v4_ga_only/seed1000/iterations.csv (5000 rows)
+[2026-03-31 23:20:15] Saved results/v4_ga_only/seed1000/summary.csv
+[2026-03-31 23:20:15] Saved results/v4_ga_only/seed1000/schedule.csv
+[2026-03-31 23:20:15] START variant=4 mode=ga_only seed=1001 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:20:33] DONE  variant=4 mode=ga_only seed=1001 best=1075.0000 iters=5000 time=18.22s
+[2026-03-31 23:20:34] Saved results/v4_ga_only/seed1001/iterations.csv (5000 rows)
+[2026-03-31 23:20:34] Saved results/v4_ga_only/seed1001/summary.csv
+[2026-03-31 23:20:34] Saved results/v4_ga_only/seed1001/schedule.csv
+[2026-03-31 23:20:34] START variant=4 mode=ga_only seed=1002 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:20:52] DONE  variant=4 mode=ga_only seed=1002 best=1117.5000 iters=5000 time=18.01s
+[2026-03-31 23:20:52] Saved results/v4_ga_only/seed1002/iterations.csv (5000 rows)
+[2026-03-31 23:20:52] Saved results/v4_ga_only/seed1002/summary.csv
+[2026-03-31 23:20:52] Saved results/v4_ga_only/seed1002/schedule.csv
+[2026-03-31 23:20:52] START variant=4 mode=ga_only seed=1003 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:21:10] DONE  variant=4 mode=ga_only seed=1003 best=1252.5000 iters=5000 time=18.23s
+[2026-03-31 23:21:10] Saved results/v4_ga_only/seed1003/iterations.csv (5000 rows)
+[2026-03-31 23:21:10] Saved results/v4_ga_only/seed1003/summary.csv
+[2026-03-31 23:21:10] Saved results/v4_ga_only/seed1003/schedule.csv
+[2026-03-31 23:21:10] START variant=4 mode=ga_only seed=1004 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:21:28] DONE  variant=4 mode=ga_only seed=1004 best=1202.5000 iters=5000 time=17.91s
+[2026-03-31 23:21:28] Saved results/v4_ga_only/seed1004/iterations.csv (5000 rows)
+[2026-03-31 23:21:28] Saved results/v4_ga_only/seed1004/summary.csv
+[2026-03-31 23:21:28] Saved results/v4_ga_only/seed1004/schedule.csv
+[2026-03-31 23:21:28] START variant=4 mode=ga_only seed=1005 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:21:46] DONE  variant=4 mode=ga_only seed=1005 best=1087.5000 iters=5000 time=17.99s
+[2026-03-31 23:21:46] Saved results/v4_ga_only/seed1005/iterations.csv (5000 rows)
+[2026-03-31 23:21:46] Saved results/v4_ga_only/seed1005/summary.csv
+[2026-03-31 23:21:46] Saved results/v4_ga_only/seed1005/schedule.csv
+[2026-03-31 23:21:46] START variant=4 mode=ga_only seed=1006 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:22:04] DONE  variant=4 mode=ga_only seed=1006 best=1670.0000 iters=5000 time=18.18s
+[2026-03-31 23:22:04] Saved results/v4_ga_only/seed1006/iterations.csv (5000 rows)
+[2026-03-31 23:22:04] Saved results/v4_ga_only/seed1006/summary.csv
+[2026-03-31 23:22:04] Saved results/v4_ga_only/seed1006/schedule.csv
+[2026-03-31 23:22:04] START variant=4 mode=ga_only seed=1007 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:22:22] DONE  variant=4 mode=ga_only seed=1007 best=1475.0000 iters=5000 time=17.80s
+[2026-03-31 23:22:22] Saved results/v4_ga_only/seed1007/iterations.csv (5000 rows)
+[2026-03-31 23:22:22] Saved results/v4_ga_only/seed1007/summary.csv
+[2026-03-31 23:22:22] Saved results/v4_ga_only/seed1007/schedule.csv
+[2026-03-31 23:22:22] START variant=4 mode=ga_only seed=1008 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:22:40] DONE  variant=4 mode=ga_only seed=1008 best=1870.0000 iters=5000 time=18.39s
+[2026-03-31 23:22:40] Saved results/v4_ga_only/seed1008/iterations.csv (5000 rows)
+[2026-03-31 23:22:40] Saved results/v4_ga_only/seed1008/summary.csv
+[2026-03-31 23:22:40] Saved results/v4_ga_only/seed1008/schedule.csv
+[2026-03-31 23:22:40] START variant=4 mode=ga_only seed=1009 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:22:58] DONE  variant=4 mode=ga_only seed=1009 best=1622.5000 iters=5000 time=17.96s
+[2026-03-31 23:22:58] Saved results/v4_ga_only/seed1009/iterations.csv (5000 rows)
+[2026-03-31 23:22:58] Saved results/v4_ga_only/seed1009/summary.csv
+[2026-03-31 23:22:58] Saved results/v4_ga_only/seed1009/schedule.csv
+[2026-03-31 23:22:58] variant=4 mode=ga_only: 10 seeds completed [130/150]
+[2026-03-31 23:22:58] --- variant=4 mode=ma_basic (10 seeds) ---
+[2026-03-31 23:22:58] START variant=4 mode=ma_basic seed=1000 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:23:23] DONE  variant=4 mode=ma_basic seed=1000 best=1087.5000 iters=5000 time=24.87s
+[2026-03-31 23:23:23] Saved results/v4_ma_basic/seed1000/iterations.csv (5000 rows)
+[2026-03-31 23:23:23] Saved results/v4_ma_basic/seed1000/summary.csv
+[2026-03-31 23:23:23] Saved results/v4_ma_basic/seed1000/schedule.csv
+[2026-03-31 23:23:23] START variant=4 mode=ma_basic seed=1001 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:23:49] DONE  variant=4 mode=ma_basic seed=1001 best=1250.0000 iters=5000 time=25.28s
+[2026-03-31 23:23:49] Saved results/v4_ma_basic/seed1001/iterations.csv (5000 rows)
+[2026-03-31 23:23:49] Saved results/v4_ma_basic/seed1001/summary.csv
+[2026-03-31 23:23:49] Saved results/v4_ma_basic/seed1001/schedule.csv
+[2026-03-31 23:23:49] START variant=4 mode=ma_basic seed=1002 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:24:14] DONE  variant=4 mode=ma_basic seed=1002 best=1400.0000 iters=5000 time=25.11s
+[2026-03-31 23:24:14] Saved results/v4_ma_basic/seed1002/iterations.csv (5000 rows)
+[2026-03-31 23:24:14] Saved results/v4_ma_basic/seed1002/summary.csv
+[2026-03-31 23:24:14] Saved results/v4_ma_basic/seed1002/schedule.csv
+[2026-03-31 23:24:14] START variant=4 mode=ma_basic seed=1003 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:24:38] DONE  variant=4 mode=ma_basic seed=1003 best=982.5000 iters=5000 time=24.46s
+[2026-03-31 23:24:38] Saved results/v4_ma_basic/seed1003/iterations.csv (5000 rows)
+[2026-03-31 23:24:38] Saved results/v4_ma_basic/seed1003/summary.csv
+[2026-03-31 23:24:38] Saved results/v4_ma_basic/seed1003/schedule.csv
+[2026-03-31 23:24:38] START variant=4 mode=ma_basic seed=1004 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:25:03] DONE  variant=4 mode=ma_basic seed=1004 best=1342.5000 iters=5000 time=24.94s
+[2026-03-31 23:25:03] Saved results/v4_ma_basic/seed1004/iterations.csv (5000 rows)
+[2026-03-31 23:25:03] Saved results/v4_ma_basic/seed1004/summary.csv
+[2026-03-31 23:25:03] Saved results/v4_ma_basic/seed1004/schedule.csv
+[2026-03-31 23:25:03] START variant=4 mode=ma_basic seed=1005 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:25:28] DONE  variant=4 mode=ma_basic seed=1005 best=1380.0000 iters=5000 time=24.69s
+[2026-03-31 23:25:28] Saved results/v4_ma_basic/seed1005/iterations.csv (5000 rows)
+[2026-03-31 23:25:28] Saved results/v4_ma_basic/seed1005/summary.csv
+[2026-03-31 23:25:28] Saved results/v4_ma_basic/seed1005/schedule.csv
+[2026-03-31 23:25:28] START variant=4 mode=ma_basic seed=1006 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:25:53] DONE  variant=4 mode=ma_basic seed=1006 best=1122.5000 iters=5000 time=24.90s
+[2026-03-31 23:25:53] Saved results/v4_ma_basic/seed1006/iterations.csv (5000 rows)
+[2026-03-31 23:25:53] Saved results/v4_ma_basic/seed1006/summary.csv
+[2026-03-31 23:25:53] Saved results/v4_ma_basic/seed1006/schedule.csv
+[2026-03-31 23:25:53] START variant=4 mode=ma_basic seed=1007 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:26:18] DONE  variant=4 mode=ma_basic seed=1007 best=847.5000 iters=5000 time=24.78s
+[2026-03-31 23:26:18] Saved results/v4_ma_basic/seed1007/iterations.csv (5000 rows)
+[2026-03-31 23:26:18] Saved results/v4_ma_basic/seed1007/summary.csv
+[2026-03-31 23:26:18] Saved results/v4_ma_basic/seed1007/schedule.csv
+[2026-03-31 23:26:18] START variant=4 mode=ma_basic seed=1008 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:26:42] DONE  variant=4 mode=ma_basic seed=1008 best=1242.5000 iters=5000 time=24.49s
+[2026-03-31 23:26:42] Saved results/v4_ma_basic/seed1008/iterations.csv (5000 rows)
+[2026-03-31 23:26:42] Saved results/v4_ma_basic/seed1008/summary.csv
+[2026-03-31 23:26:42] Saved results/v4_ma_basic/seed1008/schedule.csv
+[2026-03-31 23:26:42] START variant=4 mode=ma_basic seed=1009 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:27:07] DONE  variant=4 mode=ma_basic seed=1009 best=1600.0000 iters=5000 time=25.12s
+[2026-03-31 23:27:07] Saved results/v4_ma_basic/seed1009/iterations.csv (5000 rows)
+[2026-03-31 23:27:07] Saved results/v4_ma_basic/seed1009/summary.csv
+[2026-03-31 23:27:07] Saved results/v4_ma_basic/seed1009/schedule.csv
+[2026-03-31 23:27:07] variant=4 mode=ma_basic: 10 seeds completed [140/150]
+[2026-03-31 23:27:07] --- variant=4 mode=ma_adaptive (10 seeds) ---
+[2026-03-31 23:27:07] START variant=4 mode=ma_adaptive seed=1000 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:27:33] DONE  variant=4 mode=ma_adaptive seed=1000 best=1057.5000 iters=5000 time=25.16s
+[2026-03-31 23:27:33] Saved results/v4_ma_adaptive/seed1000/iterations.csv (5000 rows)
+[2026-03-31 23:27:33] Saved results/v4_ma_adaptive/seed1000/summary.csv
+[2026-03-31 23:27:33] Saved results/v4_ma_adaptive/seed1000/schedule.csv
+[2026-03-31 23:27:33] START variant=4 mode=ma_adaptive seed=1001 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:27:57] DONE  variant=4 mode=ma_adaptive seed=1001 best=1062.5000 iters=5000 time=24.60s
+[2026-03-31 23:27:57] Saved results/v4_ma_adaptive/seed1001/iterations.csv (5000 rows)
+[2026-03-31 23:27:57] Saved results/v4_ma_adaptive/seed1001/summary.csv
+[2026-03-31 23:27:57] Saved results/v4_ma_adaptive/seed1001/schedule.csv
+[2026-03-31 23:27:57] START variant=4 mode=ma_adaptive seed=1002 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:28:22] DONE  variant=4 mode=ma_adaptive seed=1002 best=1320.0000 iters=5000 time=24.76s
+[2026-03-31 23:28:22] Saved results/v4_ma_adaptive/seed1002/iterations.csv (5000 rows)
+[2026-03-31 23:28:22] Saved results/v4_ma_adaptive/seed1002/summary.csv
+[2026-03-31 23:28:22] Saved results/v4_ma_adaptive/seed1002/schedule.csv
+[2026-03-31 23:28:22] START variant=4 mode=ma_adaptive seed=1003 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:28:47] DONE  variant=4 mode=ma_adaptive seed=1003 best=825.0000 iters=5000 time=24.58s
+[2026-03-31 23:28:47] Saved results/v4_ma_adaptive/seed1003/iterations.csv (5000 rows)
+[2026-03-31 23:28:47] Saved results/v4_ma_adaptive/seed1003/summary.csv
+[2026-03-31 23:28:47] Saved results/v4_ma_adaptive/seed1003/schedule.csv
+[2026-03-31 23:28:47] START variant=4 mode=ma_adaptive seed=1004 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:29:11] DONE  variant=4 mode=ma_adaptive seed=1004 best=1337.5000 iters=5000 time=24.83s
+[2026-03-31 23:29:11] Saved results/v4_ma_adaptive/seed1004/iterations.csv (5000 rows)
+[2026-03-31 23:29:11] Saved results/v4_ma_adaptive/seed1004/summary.csv
+[2026-03-31 23:29:11] Saved results/v4_ma_adaptive/seed1004/schedule.csv
+[2026-03-31 23:29:11] START variant=4 mode=ma_adaptive seed=1005 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:29:36] DONE  variant=4 mode=ma_adaptive seed=1005 best=805.0000 iters=5000 time=24.99s
+[2026-03-31 23:29:36] Saved results/v4_ma_adaptive/seed1005/iterations.csv (5000 rows)
+[2026-03-31 23:29:36] Saved results/v4_ma_adaptive/seed1005/summary.csv
+[2026-03-31 23:29:36] Saved results/v4_ma_adaptive/seed1005/schedule.csv
+[2026-03-31 23:29:37] START variant=4 mode=ma_adaptive seed=1006 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:30:02] DONE  variant=4 mode=ma_adaptive seed=1006 best=1052.5000 iters=5000 time=25.45s
+[2026-03-31 23:30:02] Saved results/v4_ma_adaptive/seed1006/iterations.csv (5000 rows)
+[2026-03-31 23:30:02] Saved results/v4_ma_adaptive/seed1006/summary.csv
+[2026-03-31 23:30:02] Saved results/v4_ma_adaptive/seed1006/schedule.csv
+[2026-03-31 23:30:02] START variant=4 mode=ma_adaptive seed=1007 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:30:27] DONE  variant=4 mode=ma_adaptive seed=1007 best=872.5000 iters=5000 time=25.41s
+[2026-03-31 23:30:27] Saved results/v4_ma_adaptive/seed1007/iterations.csv (5000 rows)
+[2026-03-31 23:30:27] Saved results/v4_ma_adaptive/seed1007/summary.csv
+[2026-03-31 23:30:27] Saved results/v4_ma_adaptive/seed1007/schedule.csv
+[2026-03-31 23:30:27] START variant=4 mode=ma_adaptive seed=1008 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:30:53] DONE  variant=4 mode=ma_adaptive seed=1008 best=975.0000 iters=5000 time=25.18s
+[2026-03-31 23:30:53] Saved results/v4_ma_adaptive/seed1008/iterations.csv (5000 rows)
+[2026-03-31 23:30:53] Saved results/v4_ma_adaptive/seed1008/summary.csv
+[2026-03-31 23:30:53] Saved results/v4_ma_adaptive/seed1008/schedule.csv
+[2026-03-31 23:30:53] START variant=4 mode=ma_adaptive seed=1009 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-03-31 23:31:18] DONE  variant=4 mode=ma_adaptive seed=1009 best=665.0000 iters=5000 time=25.28s
+[2026-03-31 23:31:18] Saved results/v4_ma_adaptive/seed1009/iterations.csv (5000 rows)
+[2026-03-31 23:31:18] Saved results/v4_ma_adaptive/seed1009/summary.csv
+[2026-03-31 23:31:18] Saved results/v4_ma_adaptive/seed1009/schedule.csv
+[2026-03-31 23:31:18] variant=4 mode=ma_adaptive: 10 seeds completed [150/150]
+[2026-03-31 23:31:18] Running statistical analysis...
+Loaded 150 runs across 15 configurations.
+Saved results/analysis.csv
+Saved results/analysis.txt
+
+================================================================================
+ENHANCED MEMETIC ALGORITHM — STATISTICAL ANALYSIS
+================================================================================
+
+1. SUMMARY TABLE (mean ± std over N seeds)
+
+Var    V Mode             N              Score   Median      Min      Max        Time(s)   Conv
+----------------------------------------------------------------------------------------------------
+  0   30 ga_only         10      0.0 ± 0.0          0.0      0.0      0.0   0.01 ± 0.00   10/10
+  0   30 ma_basic        10      0.0 ± 0.0          0.0      0.0      0.0   0.00 ± 0.00   10/10
+  0   30 ma_adaptive     10      0.0 ± 0.0          0.0      0.0      0.0   0.00 ± 0.00   10/10
+
+  1   60 ga_only         10      3.5 ± 3.4          5.0      0.0     10.0   1.51 ± 0.85    4/10
+  1   60 ma_basic        10      0.0 ± 0.0          0.0      0.0      0.0   0.02 ± 0.01   10/10
+  1   60 ma_adaptive     10      0.0 ± 0.0          0.0      0.0      0.0   0.01 ± 0.00   10/10
+
+  2  120 ga_only         10     13.0 ± 8.6         10.0      0.0     30.0   3.36 ± 0.96    1/10
+  2  120 ma_basic        10      0.5 ± 1.6          0.0      0.0      5.0   0.71 ± 1.43    9/10
+  2  120 ma_adaptive     10      0.0 ± 0.0          0.0      0.0      0.0   0.03 ± 0.01   10/10
+
+  3  250 ga_only         10    242.0 ± 166.9      222.5     45.0    587.5   8.27 ± 0.07    0/10
+  3  250 ma_basic        10     76.5 ± 42.6        67.5     20.0    135.0  10.97 ± 0.14    0/10
+  3  250 ma_adaptive     10     45.0 ± 21.5        45.0     20.0     85.0  10.30 ± 0.11    0/10
+
+  4  500 ga_only         10   1376.8 ± 276.4     1323.8   1075.0   1870.0  18.06 ± 0.18    0/10
+  4  500 ma_basic        10   1225.5 ± 221.3     1246.2    847.5   1600.0  24.86 ± 0.27    0/10
+  4  500 ma_adaptive     10    997.2 ± 217.0     1013.8    665.0   1337.5  25.02 ± 0.32    0/10
+
+
+2. PAIRWISE WILCOXON RANK-SUM TESTS (p-values)
+
+Var    V Comparison                              U    p-value   Sig
+----------------------------------------------------------------------
+  0   30 ga_only vs ma_basic                  50.0     1.0000    ns
+  0   30 ga_only vs ma_adaptive               50.0     1.0000    ns
+  0   30 ma_basic vs ma_adaptive              50.0     1.0000    ns
+
+  1   60 ga_only vs ma_basic                  20.0     0.0233     *
+  1   60 ga_only vs ma_adaptive               20.0     0.0233     *
+  1   60 ma_basic vs ma_adaptive              50.0     1.0000    ns
+
+  2  120 ga_only vs ma_basic                   6.0     0.0009   ***
+  2  120 ga_only vs ma_adaptive                5.0     0.0007   ***
+  2  120 ma_basic vs ma_adaptive              45.0     0.7055    ns
+
+  3  250 ga_only vs ma_basic                  14.5     0.0073    **
+  3  250 ga_only vs ma_adaptive                6.0     0.0009   ***
+  3  250 ma_basic vs ma_adaptive              28.0     0.0963    ns
+
+  4  500 ga_only vs ma_basic                  35.5     0.2730    ns
+  4  500 ga_only vs ma_adaptive               10.0     0.0025    **
+  4  500 ma_basic vs ma_adaptive              20.0     0.0233     *
+
+
+3. PER-ITERATION OVERHEAD (mean time ratio vs ga_only)
+
+Var    V   ga_only(s)       ma_basic    ma_adaptive
+-------------------------------------------------------
+  0   30      0.00030  0.00037 (1.26x)  0.00045 (1.53x)
+  1   60      0.00042  0.00060 (1.41x)  0.00080 (1.90x)
+  2  120      0.00073  0.00092 (1.25x)  0.00135 (1.84x)
+  3  250      0.00165  0.00219 (1.33x)  0.00206 (1.25x)
+  4  500      0.00361  0.00497 (1.38x)  0.00500 (1.39x)
+
+
+4. CONVERGENCE RATE (fraction of runs reaching score=0)
+
+Var    V    ga_only   ma_basic  ma_adaptive
+--------------------------------------------------
+  0   30 10/10   10/10   10/10
+  1   60  4/10   10/10   10/10
+  2  120  1/10    9/10   10/10
+  3  250  0/10    0/10    0/10
+  4  500  0/10    0/10    0/10
+
+[2026-03-31 23:31:18] Analysis complete.
+[2026-03-31 23:31:18] ==========================================
+[2026-03-31 23:31:18] All experiments finished: 150 succeeded, 0 failed out of 150
+[2026-03-31 23:31:18] ==========================================
+[2026-03-31 23:31:18] SUCCESS — see results/DONE.log

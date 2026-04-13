@@ -1,0 +1,2 @@
+variant,mode,seed,V,L,G,A,days,slots,max_iter,iterations_run,converged,final_best_score,total_time_sec,avg_iter_time_sec,restarts_count
+1,ga_only,1001,60,12,10,8,5,6,5000,3169,1,0.000000,1.312651,0.000414,100

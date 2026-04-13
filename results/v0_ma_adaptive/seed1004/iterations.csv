@@ -1,0 +1,4 @@
+variant,mode,seed,V,L,G,A,days,slots,max_iter,iteration,best_score,iter_best_score,iter_time_sec,cumul_time_sec,restart,ls_prob,avg_diversity
+0,ma_adaptive,1004,30,8,6,5,5,6,5000,1,25.000000,25.000000,0.000520,0.000525,0,0.3600,0.9400
+0,ma_adaptive,1004,30,8,6,5,5,6,5000,2,10.000000,10.000000,0.000411,0.000938,0,0.4200,0.8874
+0,ma_adaptive,1004,30,8,6,5,5,6,5000,3,0.000000,0.000000,0.000380,0.001320,0,0.4800,0.7948

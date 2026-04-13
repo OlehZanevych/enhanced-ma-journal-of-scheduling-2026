@@ -3,8 +3,8 @@ build/
 *.o
 
 # Generated data and results
-data/
-results/
+# data/
+# results/
 
 # IDE
 .idea/
