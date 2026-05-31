@@ -9,7 +9,7 @@ The UCTP assigns courses to timeslots and rooms while satisfying:
 - **Hard constraints**: no lecturer, student group, or room double-booked at the same timeslot
 - **Soft constraints**: minimize idle time gaps (windows) in lecturer and student daily schedules
 
-The objective function is a weighted penalty: f(σ) = Σ βᵢ · Πᵢ(σ)^αᵢ, where Πᵢ counts violations for constraint i.
+The objective function is a weighted penalty: f(σ) = Σ βᵢΠᵢ(σ)^αᵢ, where Πᵢ counts violations for constraint i.
 
 ## Algorithm
 
