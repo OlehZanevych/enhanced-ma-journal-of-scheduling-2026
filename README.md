@@ -52,55 +52,73 @@ All memetic modes use identical local-search settings. Local search (`src/local_
 │   ├── types.h            # timetable model (Gene, Schedule, Problem, week masks)
 │   ├── fitness.h          # week-aware ScheduleIndex, objective, local surrogate
 │   ├── local_search.h     # two-phase multi-neighbourhood LS
-│   ├── ma.h               # GA / MA main loop
-│   ├── schedule.cpp       # experiment driver
+│   ├── ma.h               # GA / MA main loop, parameter validation
+│   ├── io.h               # strict loading of instance files
+│   ├── schedule.cpp       # experiment driver (one run)
 │   └── generate.cpp       # deterministic test-data generator
 ├── tests/
-│   ├── test_main.cpp            # unit tests (objective, index, LS, operators, restart rule)
+│   ├── test_main.cpp            # unit tests (objective, index, LS, operators, restarts, input)
 │   ├── eval_schedule.cpp        # prints the C++ objective of a schedule CSV
 │   └── crosscheck_evaluator.py  # C++ evaluator vs independent Python reference
 ├── scripts/
-│   ├── run_experiments.sh  # full pipeline: build → tests → data → runs → analysis
-│   ├── run_pending.sh      # resumable runner used by run_experiments.sh
+│   ├── run_experiments.sh  # full study: preflight → build → tests → runs → analysis
+│   ├── run_pending.sh      # resumable runner (runs the incomplete jobs of a study)
+│   ├── make_manifest.py    # run plan (shuffled job order) and provenance manifest
 │   ├── reference_eval.py   # independent Python implementation of the objective
-│   └── analyze_results.py  # validation, statistics, PGF figures
-├── data/variant{0..4}/     # generated instances (meta.csv, requirements.csv)
-├── results/                # outputs of the experiments reported in the article
+│   └── analyze_results.py  # validation, paired statistics, LaTeX tables, PGF figures
+├── data/variant{0..4}/     # fixed input instances (meta.csv, requirements.csv)
+├── results/                # outputs of a study (created by run_experiments.sh)
 ├── CMakeLists.txt
 └── LICENSE                 # MIT License
 ```
 
-`results/v<k>_<mode>/seed<N>/` contains `iterations.csv` (per-generation log, including the
-`p_LS` used and the number of LS calls), `summary.csv` (final objective, components,
-feasibility, LS statistics) and `schedule.csv`. `results/analysis.txt|json` and
-`results/figures/*.pgf` are produced by the analysis script; `results/manifest.txt` records the
-environment.
+A study directory contains `manifest.json` (environment, parameters, SHA-256 hashes of all
+sources, data and the compiled solver), `jobs.txt` (the planned runs in their execution order),
+`v<k>_<mode>/seed<N>/` with `iterations.csv`, `summary.csv` and `schedule.csv` for every run,
+and the analysis outputs `analysis.txt`, `analysis.json`, `figures/*.pgf` and `latex/*.tex`.
+Each run is written to `seed<N>.partial/` and renamed only when all of its files are complete.
 
-## Building and running
+## Running the experiments
 
-Prerequisites: a C++17 compiler (g++ or clang++), Python 3 with NumPy.
+Prerequisites: a C++17 compiler (Apple Clang or g++), Python 3 with NumPy, and Bash
+(the macOS system Bash 3.2 is sufficient).
 
 ```bash
-# full pipeline (deletes and recreates results/): 210 runs, 3 in parallel
-./scripts/run_experiments.sh 3
+cd enhanced-ma-mathematical-modeling-and-computing-2026
 
-# manual use
-g++ -std=c++17 -O3 -I src -o build/schedule src/schedule.cpp
-build/schedule <variant 0-4> <mode 0-5> <seed> [data_dir] [results_dir] [max_iter]
-python3 scripts/analyze_results.py results data
+# one-time: Python environment with NumPy (used automatically by the scripts)
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy
+
+# full study: 20 seeds x 21 configurations = 420 runs, one solver process at a time
+./scripts/run_experiments.sh
 ```
 
-The experiments reported in the article (5 instances × 3 modes × 10 seeds, plus the fixed-rate
-ablation on instances 3–4) were run in the following environment (also recorded in
-`results/manifest.txt`):
+The script first checks the compiler, Python/NumPy, the input files and the shell scripts, and
+refuses to write into a non-empty results directory. It then builds the programs, runs the unit
+tests and the evaluator cross-check, records the manifest, executes all runs in a seeded random
+order (keeping a Mac awake with `caffeinate`), validates every run and writes the analysis.
 
-| Item | Value |
-|---|---|
-| OS | Ubuntu 22.04.5 LTS (Linux 6.8.0, aarch64) virtual machine |
-| Virtual hardware | 4 vCPUs, 4 GB RAM |
-| Compiler | g++ 11.4.0, `-std=c++17 -O3` |
-| Analysis | Python 3.10.12, NumPy 2.2.6 |
-| Execution | single-threaded runs, 3 executed concurrently |
+Options (environment variables): `JOBS` (parallel solver processes, default 1 — keep 1 for
+timing measurements), `NUM_SEEDS` (default 20), `MAX_ITER` (default 5000), `RESULTS_DIR`
+(default `results`), `PYTHON`, `CXX`, `FRESH=1` (delete an existing results directory first),
+`RESUME=1` (continue an interrupted study with the same sources and binary).
+
+Single run and analysis by hand:
+
+```bash
+clang++ -std=c++17 -O3 -I src -o build/schedule src/schedule.cpp
+build/schedule <variant 0-4> <mode 0-5> <seed> [data_dir] [results_dir] [max_iter]
+.venv/bin/python scripts/analyze_results.py results data
+```
+
+### Statistical analysis
+
+Runs with the same seed start from the same initial population, so configurations are compared
+**paired by seed** with the exact two-sided Wilcoxon signed-rank test (mid-ranks for ties, zero
+differences dropped) and the paired probability of superiority (ties counted as one half).
+Holm's correction is applied within three declared families: the 15 main comparisons of final
+values, the 6 equal-time comparisons and the 8 fixed-rate-versus-adaptive ablation comparisons.
 
 ## License
 

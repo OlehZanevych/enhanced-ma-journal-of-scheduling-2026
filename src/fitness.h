@@ -14,6 +14,7 @@
 // entity e on day d in week w (computed on the SET of occupied periods).
 #include "types.h"
 #include <algorithm>
+#include <cassert>
 #include <cmath>
 #include <vector>
 
@@ -85,6 +86,7 @@ struct ScheduleIndex {
         const int l = p.req_lecturer[g.req];
         auto rm = [](std::vector<int>& v, int x) {
             auto it = std::find(v.begin(), v.end(), x);
+            assert(it != v.end() && "gene not present in index bucket");
             *it = v.back(); v.pop_back();
         };
         rm(lec_slot[cell(l, t)], i);

@@ -89,6 +89,7 @@ static void write_variant(int variant, int V, int L, int G, int A,
     // --- requirements.csv ---
     {
         FILE* f = fopen((dir + "/requirements.csv").c_str(), "w");
+        if (!f) { fprintf(stderr, "ERROR: cannot write %s/requirements.csv\n", dir.c_str()); exit(1); }
         fprintf(f, "req_id,lecturer_id,freq,group_ids\n");
         for (int i = 0; i < V; ++i) {
             fprintf(f, "%d,%d,%d,", i, req_lec[i], req_freq[i]);
@@ -102,6 +103,7 @@ static void write_variant(int variant, int V, int L, int G, int A,
     // --- meta.csv ---
     {
         FILE* f = fopen((dir + "/meta.csv").c_str(), "w");
+        if (!f) { fprintf(stderr, "ERROR: cannot write %s/meta.csv\n", dir.c_str()); exit(1); }
         fprintf(f, "V,L,G,A,days,slots\n");
         fprintf(f, "%d,%d,%d,%d,%d,%d\n", V, L, G, A, days, slots);
         fclose(f);

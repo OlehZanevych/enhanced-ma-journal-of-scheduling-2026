@@ -9,6 +9,8 @@
 #include <cstdio>
 #include <numeric>
 #include <random>
+#include <stdexcept>
+#include <string>
 #include <vector>
 
 struct MAParams {
@@ -37,6 +39,32 @@ struct MAParams {
     double ls_dec        = 0.01;   // after a non-improving generation
     LSParams ls;
 };
+
+// Throws std::invalid_argument if a parameter is outside its valid range.
+inline void validate_params(const MAParams& m, const Problem& p) {
+    auto req = [](bool ok, const char* what) { if (!ok) throw std::invalid_argument(what); };
+    req(p.V >= 2, "V must be at least 2");
+    req(m.pop_size >= 3, "pop_size must be at least 3 (three distinct crossover parents)");
+    req(m.cross_frac > 0 && m.cross_frac <= 1, "cross_frac must be in (0, 1]");
+    req(m.CR_min > 0 && m.CR_min <= m.CR_max && m.CR_max < 1, "need 0 < CR_min <= CR_max < 1");
+    req(m.mut_gene_frac > 0 && m.mut_gene_frac <= 1, "mut_gene_frac must be in (0, 1]");
+    for (double r : {m.MR_day, m.MR_slot, m.MR_room, m.MR_parity})
+        req(r >= 0 && r <= 1, "mutation rates must be in [0, 1]");
+    req(m.elites >= 0 && m.elites <= m.pop_size, "elites must be in [0, pop_size]");
+    req(m.tournament >= 1, "tournament size must be positive");
+    req(m.stagnation > 0, "stagnation limit must be positive");
+    req(m.restart_frac >= 0 && m.restart_frac <= 1, "restart_frac must be in [0, 1]");
+    req(m.max_iter > 0, "max_iter must be positive");
+    req(m.ls_prob_init >= 0 && m.ls_prob_init <= 1, "ls_prob_init must be in [0, 1]");
+    req(!m.adaptive || (0 <= m.ls_prob_min && m.ls_prob_min <= m.ls_prob_init &&
+                        m.ls_prob_init <= m.ls_prob_max && m.ls_prob_max <= 1),
+        "adaptive bounds must satisfy 0 <= p_min <= p_init <= p_max <= 1");
+    req(m.ls_inc >= 0 && m.ls_dec >= 0, "adaptation steps must be non-negative");
+    req(m.ls.max_depth >= 0 && m.ls.max_win_depth >= 0 && m.ls.tabu_tenure >= 0 &&
+        m.ls.ejection_tries >= 0, "LS depths, tenure and ejection tries must be non-negative");
+    req(m.ls.sa_temp_init > 0 && m.ls.sa_cooling > 0 && m.ls.sa_cooling <= 1,
+        "need T0 > 0 and 0 < cooling <= 1");
+}
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 inline Gene random_gene(int req, const Problem& p, std::mt19937& rng) {
@@ -139,6 +167,8 @@ struct IterRecord {
     double iter_time_sec;
     double cumul_time_sec;
     bool   restart;
+    bool   improved;         // best-so-far strictly improved by this generation's pool
+    int    stagnation;       // stagnation counter after the update, BEFORE a restart reset
     double ls_prob_used;     // p_LS used in this generation
     int    n_ls;             // number of LS applications in this generation
     double ls_prob_next;     // p_LS after adaptation/restart (used next)
@@ -149,16 +179,34 @@ struct IterRecord {
 struct MAResult {
     Schedule   best;
     double     best_score;
+    double     initial_best;     // best objective of the initial population
     int        iterations;
     double     elapsed_sec;
     std::vector<IterRecord> records;
     LSStats    ls_stats;
 };
 
+// ── Restart: replace the n worst members by random schedules ───────────────
+// Each new schedule is evaluated and compared with the best-so-far archive.
+template <class Eval>
+inline void restart_worst(std::vector<Schedule>& pop, std::vector<double>& scores, int n,
+                          const Problem& p, std::mt19937& rng, Eval eval,
+                          Schedule& best, double& best_score) {
+    std::vector<int> ord(pop.size());
+    std::iota(ord.begin(), ord.end(), 0);
+    std::stable_sort(ord.begin(), ord.end(), [&](int a, int b){ return scores[a] > scores[b]; });
+    for (int k = 0; k < n && k < (int)pop.size(); ++k) {
+        pop[ord[k]] = random_schedule(p, rng);
+        scores[ord[k]] = eval(pop[ord[k]]);
+        if (scores[ord[k]] < best_score) { best_score = scores[ord[k]]; best = pop[ord[k]]; }
+    }
+}
+
 // ── Main loop ───────────────────────────────────────────────────────────────
 inline MAResult run_ma(const Problem& p, const MAParams& prm,
                        std::mt19937& rng, bool verbose = false) {
     using clk = std::chrono::steady_clock;
+    validate_params(prm, p);
     const auto t_start = clk::now();
     auto elapsed = [&]{ return std::chrono::duration<double>(clk::now() - t_start).count(); };
 
@@ -176,6 +224,7 @@ inline MAResult run_ma(const Problem& p, const MAParams& prm,
     int bi = (int)(std::min_element(scores.begin(), scores.end()) - scores.begin());
     double   best_score = scores[bi];
     Schedule best       = pop[bi];
+    const double initial_best = best_score;
 
     std::vector<IterRecord> records;
     int    stagnation_cnt = 0;
@@ -254,6 +303,7 @@ inline MAResult run_ma(const Problem& p, const MAParams& prm,
         pop.swap(next_pop); scores.swap(next_sc);
 
         stagnation_cnt = improved ? 0 : stagnation_cnt + 1;
+        const int stagnation_logged = stagnation_cnt;
         if (prm.adaptive)
             ls_prob = improved ? std::min(prm.ls_prob_max, ls_prob + prm.ls_inc)
                                : std::max(prm.ls_prob_min, ls_prob - prm.ls_dec);
@@ -261,15 +311,8 @@ inline MAResult run_ma(const Problem& p, const MAParams& prm,
         // Restart: replace the worst half by random schedules.
         bool did_restart = false;
         if (stagnation_cnt >= prm.stagnation) {
-            const int n_restart = (int)(prm.restart_frac * prm.pop_size);
-            std::vector<int> ord(prm.pop_size);
-            std::iota(ord.begin(), ord.end(), 0);
-            std::stable_sort(ord.begin(), ord.end(), [&](int a, int b){ return scores[a] > scores[b]; });
-            for (int k = 0; k < n_restart; ++k) {
-                pop[ord[k]] = random_schedule(p, rng);
-                scores[ord[k]] = eval(pop[ord[k]]);
-                if (scores[ord[k]] < best_score) { best_score = scores[ord[k]]; best = pop[ord[k]]; }
-            }
+            restart_worst(pop, scores, (int)(prm.restart_frac * prm.pop_size), p, rng, eval,
+                          best, best_score);
             stagnation_cnt = 0;
             ls_prob = prm.ls_prob_init;
             did_restart = true;
@@ -284,12 +327,12 @@ inline MAResult run_ma(const Problem& p, const MAParams& prm,
         const long best_conf = evaluate(best, p, idx).conflict_pairs;
         const double iter_sec = std::chrono::duration<double>(clk::now() - t_iter).count();
         records.push_back({iter, best_score, iter_best, iter_sec, elapsed(), did_restart,
-                           p_used, n_ls, ls_prob, avg_div, best_conf});
+                           improved, stagnation_logged, p_used, n_ls, ls_prob, avg_div, best_conf});
         if (verbose) {
             printf("  iter %5d | best=%10.2f | iter_best=%10.2f | ls_p=%.2f n_ls=%2d | div=%.3f%s\n",
                    iter, best_score, iter_best, p_used, n_ls, avg_div, did_restart ? " [RESTART]" : "");
             fflush(stdout);
         }
     }
-    return {best, best_score, (int)records.size(), elapsed(), records, ls_stats};
+    return {best, best_score, initial_best, (int)records.size(), elapsed(), records, ls_stats};
 }

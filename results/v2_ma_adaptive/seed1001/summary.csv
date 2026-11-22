@@ -1,2 +1,0 @@
-variant,mode,seed,V,L,G,A,days,slots,max_iter,iterations_run,optimal,feasible,final_best_score,h1_lec,h2_grp,h3_room,s4_lec_win,s5_grp_win,conflict_pairs,lec_windows,grp_windows,total_time_sec,avg_iter_time_sec,restarts_count,ls_calls,ls_improved_calls,ls_phase1_iters,ls_n1_moves,ls_n2_moves,ls_n3_moves,ls_phase2_runs,ls_phase2_moves
-2,ma_adaptive,1001,120,20,15,10,5,6,5000,22,1,1,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0,0,0,0.034380,0.001563,0,339,339,1914,1914,0,0,339,1105

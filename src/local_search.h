@@ -43,6 +43,7 @@ struct LSStats {
     long calls = 0, improved_calls = 0;
     long phase1_iters = 0, n1_moves = 0, n2_moves = 0, n3_moves = 0;
     long phase2_moves = 0, phase2_runs = 0;
+    double phase2_delta_sum = 0;   // Σ of the computed soft-cost changes of accepted Phase-2 moves
 };
 
 // FIFO tabu list with well-defined tenure: an assignment stays tabu while at
@@ -340,7 +341,7 @@ inline void memetic_local_search(Schedule& s, const Problem& p, ScheduleIndex& i
             if (bd >= 0) {
                 s[i].day = bd; s[i].slot = bsl; s[i].room = br; s[i].freq = bf;
                 idx.insert(i, s[i]);
-                if (stats) ++stats->phase2_moves;
+                if (stats) { ++stats->phase2_moves; stats->phase2_delta_sum += best_delta; }
             } else {
                 idx.insert(i, old);
             }

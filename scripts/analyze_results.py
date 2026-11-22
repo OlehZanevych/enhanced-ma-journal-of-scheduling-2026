@@ -1,27 +1,41 @@
 #!/usr/bin/env python3
-"""analyze_results.py — validation and statistical analysis of the experiments.
+"""analyze_results.py — validation and statistical analysis of a study.
 
 Usage: python3 scripts/analyze_results.py [results_dir] [data_dir]
 
-1. Validation of every run:
-   * the final schedule is re-evaluated with the independent Python reference
-     (scripts/reference_eval.py) and compared with summary.csv;
-   * structural checks (each requirement once, bounds, periodicity preserved);
-   * iteration logs: best-so-far monotone, n_LS = max(1, floor(p_LS * 20)),
-     restarts after exactly 30 non-improving generations.
-2. Summary statistics, exact two-sided permutation rank-sum tests (ties handled
-   by mid-ranks; exact enumeration of all C(20,10) label assignments), Holm
-   correction over the 15 main comparisons, Vargha-Delaney A12 effect sizes.
-3. Component decomposition, per-iteration cost, equal-time comparisons.
-4. PGF figures (results/figures/*.pgf) generated directly from the logs.
+1. Validation (the script exits with status 1 if anything fails):
+   * the set of runs equals the plan in jobs.txt exactly (no missing, extra or
+     incomplete runs, no leftover *.partial directories), identifiers in
+     summary.csv match the directory, and all runs use the planned budget;
+   * every final schedule is re-evaluated with the independent Python
+     reference (scripts/reference_eval.py): total, components, conflict and
+     window counts, structure (each requirement once, bounds, periodicity);
+   * every iteration log: finite values, number of rows, final value, best-so-far
+     monotone and consistent with the logged improvement flag, stagnation
+     counter and restarts (restart exactly when the counter reaches 30),
+     n_LS = max(1, floor(p_LS * 20)), Σ n_LS = number of LS calls, p_LS used in
+     generation t+1 equals the value set after generation t, and the adaptive /
+     fixed update rules.
+2. Statistics. Runs with the same seed share the initial population, so all
+   comparisons are PAIRED by seed: exact two-sided Wilcoxon signed-rank test
+   (zero differences dropped, mid-ranks for tied |differences|, exact null
+   distribution of all 2^n sign assignments). Effect size: paired probability
+   of superiority  PS = P(d > 0) + 0.5 P(d = 0),  d = f_first - f_second, i.e.
+   the fraction of seeds on which the second method is better, ties counted as
+   one half. Holm correction within each declared family:
+     primary   — 15 main comparisons of final values (3 pairs x 5 instances);
+     secondary — 6 equal-time comparisons (3 pairs x 2 largest instances);
+     ablation  — 8 comparisons fixed rate vs adaptive (4 rates x 2 instances).
+3. Summary, components, cost, equal-time and ablation tables (LaTeX, rounded
+   half-up), and PGF figures (mean with inter-quartile band) from the logs.
 
-Outputs: results/analysis.txt, results/analysis.json, results/figures/*.pgf
+Outputs: <results>/analysis.txt, analysis.json, figures/*.pgf, latex/*.tex
 """
 import csv
 import json
 import math
 import sys
-from itertools import combinations
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import numpy as np
@@ -31,12 +45,17 @@ import reference_eval as ref  # noqa: E402
 
 RESULTS = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("results")
 DATA = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("data")
-MAIN_MODES = ["ga_only", "ma_basic", "ma_adaptive"]
-ABL_MODES = ["ma_fixed015", "ma_basic", "ma_fixed060", "ma_fixed100", "ma_adaptive"]
+MODE_NAMES = ["ga_only", "ma_basic", "ma_adaptive", "ma_fixed015", "ma_fixed060", "ma_fixed100"]
+MAIN_MODES = MODE_NAMES[:3]
+FIXED_P = {"ma_basic": 0.30, "ma_fixed015": 0.15, "ma_fixed060": 0.60, "ma_fixed100": 1.00,
+           "ga_only": 0.0}
+ABL_ORDER = ["ga_only", "ma_fixed015", "ma_basic", "ma_adaptive", "ma_fixed060", "ma_fixed100"]
 VARIANTS = range(5)
-N_MUT = 20
-STAGNATION = 30
+N_MUT, STAGNATION = 20, 30
+ADAPT = dict(init=0.30, lo=0.15, hi=1.0, inc=0.06, dec=0.01)
 PAIRS = [("ga_only", "ma_basic"), ("ga_only", "ma_adaptive"), ("ma_basic", "ma_adaptive")]
+LABEL = {"ga_only": "ga\\_only", "ma_basic": "ma\\_basic", "ma_adaptive": "ma\\_adaptive",
+         "ma_fixed015": "ma\\_fixed015", "ma_fixed060": "ma\\_fixed060", "ma_fixed100": "ma\\_fixed100"}
 
 out_lines = []
 
@@ -46,91 +65,164 @@ def say(s=""):
     print(s)
 
 
+def r(x, nd=1):
+    """Round half-up (one convention for all tables and the text)."""
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "--"
+    q = Decimal(1).scaleb(-nd)
+    return str(Decimal(repr(float(x))).quantize(q, rounding=ROUND_HALF_UP))
+
+
+def fmt_p(p):
+    if p < 0.001:
+        return f"{p:.1e}".replace("e-0", "e-")
+    return r(p, 3)
+
+
 # ── Loading ─────────────────────────────────────────────────────────────────
+def load_plan():
+    plan = []
+    for line in (RESULTS / "jobs.txt").read_text().split("\n"):
+        if line.strip():
+            v, m, s = map(int, line.split())
+            plan.append((v, MODE_NAMES[m], s))
+    return plan
+
+
 def load_runs():
     runs = {}
     for d in sorted(RESULTS.glob("v*_*/seed*")):
-        summ = d / "summary.csv"
-        if not summ.exists():
+        if not d.is_dir():
             continue
-        with open(summ) as f:
-            row = next(csv.DictReader(f))
-        it = np.genfromtxt(d / "iterations.csv", delimiter=",", names=True, dtype=None,
-                           encoding=None)
+        with open(d / "summary.csv") as f:
+            rows = list(csv.DictReader(f))
+        it = np.genfromtxt(d / "iterations.csv", delimiter=",", names=True, dtype=None, encoding=None)
         it = np.atleast_1d(it)
-        key = (int(row["variant"]), row["mode"])
-        runs.setdefault(key, []).append({"dir": d, "row": row, "it": it})
-    for k in runs:
-        runs[k].sort(key=lambda r: int(r["row"]["seed"]))
+        runs[(d.parent.name, d.name)] = {"dir": d, "rows": rows, "row": rows[0] if rows else None, "it": it}
     return runs
 
 
-def f(r, name):
-    return float(r["row"][name])
+def num(run, name):
+    return float(run["row"][name])
 
 
 # ── Validation ──────────────────────────────────────────────────────────────
-def validate(runs):
-    problems = {v: ref.load_problem(str(DATA / f"variant{v}")) for v in VARIANTS}
-    n_ok = n = 0
+def validate(plan, runs, max_iter):
     issues = []
-    for (v, mode), lst in runs.items():
+    problems = {v: ref.load_problem(str(DATA / f"variant{v}")) for v in VARIANTS}
+    partial = sorted(str(p) for p in RESULTS.glob("v*_*/seed*.partial"))
+    if partial:
+        issues.append(f"incomplete run directories: {partial[:5]}")
+    expected = {(f"v{v}_{m}", f"seed{s}") for v, m, s in plan}
+    if len(expected) != len(plan):
+        issues.append("duplicate entries in jobs.txt")
+    missing, extra = expected - set(runs), set(runs) - expected
+    if missing:
+        issues.append(f"{len(missing)} planned runs missing, e.g. {sorted(missing)[:3]}")
+    if extra:
+        issues.append(f"{len(extra)} unplanned run directories, e.g. {sorted(extra)[:3]}")
+    by_key = {}
+    n_ok = 0
+    for v, mode, seed in plan:
+        key = (f"v{v}_{mode}", f"seed{seed}")
+        if key not in runs:
+            continue
+        run = runs[key]
+        tag = f"{key[0]}/{key[1]}"
+        ok = True
+
+        def bad(msg):
+            nonlocal ok
+            ok = False
+            issues.append(f"{tag}: {msg}")
+
+        if len(run["rows"]) != 1:
+            bad("summary.csv must contain exactly one row")
+            continue
+        row = run["row"]
+        if (int(row["variant"]), row["mode"], int(row["seed"])) != (v, mode, seed):
+            bad("identifiers in summary.csv do not match the directory")
+        if int(row["max_iter"]) != max_iter:
+            bad(f"max_iter {row['max_iter']} != planned {max_iter}")
+        vals = [float(x) for k, x in row.items() if k not in ("mode",)]
+        if not all(math.isfinite(x) for x in vals):
+            bad("non-finite value in summary.csv")
+        it = run["it"]
+        if any(not np.all(np.isfinite(it[c])) for c in it.dtype.names if it[c].dtype.kind == "f"):
+            bad("non-finite value in iterations.csv")
+        n_it = int(row["iterations_run"])
+        if len(it) != n_it or not np.array_equal(it["iteration"], np.arange(1, n_it + 1)):
+            bad("iteration rows do not match iterations_run")
+        best = it["best_score"]
+        final = num(run, "final_best_score")
+        if abs(best[-1] - final) > 1e-3:
+            bad("final best in log differs from summary")
+        if int(row["optimal"]) != int(final == 0.0):
+            bad("optimal flag inconsistent")
+        if final > 0 and n_it != max_iter:
+            bad("run stopped early without reaching f = 0")
+        # reference evaluation of the final schedule
         meta, reqs = problems[v]
-        for r in lst:
-            n += 1
-            sched = ref.load_schedule(r["dir"] / "schedule.csv")
-            ok = True
-            try:
-                ref.validate(meta, reqs, sched)
-            except AssertionError as e:
-                ok = False; issues.append(f"{r['dir']}: structure {e}")
-            res = ref.evaluate(meta, reqs, sched)
-            for a, b in (("total", "final_best_score"), ("h1", "h1_lec"), ("h2", "h2_grp"),
-                         ("h3", "h3_room"), ("s4", "s4_lec_win"), ("s5", "s5_grp_win"),
-                         ("conflict_pairs", "conflict_pairs"), ("lec_windows", "lec_windows"),
-                         ("grp_windows", "grp_windows")):
-                if abs(res[a] - f(r, b)) > 1e-3:
-                    ok = False; issues.append(f"{r['dir']}: {a} ref={res[a]} cpp={f(r, b)}")
-            if (res["conflict_pairs"] == 0) != (int(r["row"]["feasible"]) == 1):
-                ok = False; issues.append(f"{r['dir']}: feasibility flag")
-            it = r["it"]
-            best = it["best_score"]
-            if np.any(np.diff(best) > 1e-9):
-                ok = False; issues.append(f"{r['dir']}: best not monotone")
-            p = it["ls_prob_used"]
-            exp_nls = np.where(p > 0, np.maximum(1, np.floor(p * N_MUT + 1e-9)), 0)
-            if np.any(exp_nls != it["n_ls"]):
-                ok = False; issues.append(f"{r['dir']}: n_ls rule")
-            # Generation 1 is compared with the (unlogged) initial population, so
-            # whether it improved is unknown: the count may be one lower until the
-            # first observed improvement or restart.
-            since, uncertain = 0, True
-            for k in range(len(it)):
-                if k > 0:
-                    if best[k] < best[k - 1] - 1e-12:
-                        since, uncertain = 0, False
-                    else:
-                        since += 1
-                if it["restart"][k] == 1:
-                    if not (since == STAGNATION or (uncertain and since == STAGNATION - 1)):
-                        ok = False; issues.append(f"{r['dir']}: restart after {since} at {k+1}")
-                    since, uncertain = 0, False
-                elif since >= STAGNATION:
-                    ok = False; issues.append(f"{r['dir']}: missing restart at {k+1}")
-            n_ok += ok
-    say(f"VALIDATION: {n_ok}/{n} runs passed all checks "
-        "(reference objective, structure, monotone archive, n_LS rule, restart rule)")
-    for s in issues[:20]:
+        sched = ref.load_schedule(run["dir"] / "schedule.csv")
+        try:
+            ref.validate(meta, reqs, sched)
+        except AssertionError as e:
+            bad(f"structure: {e}")
+        res = ref.evaluate(meta, reqs, sched)
+        for a, b in (("total", "final_best_score"), ("h1", "h1_lec"), ("h2", "h2_grp"), ("h3", "h3_room"),
+                     ("s4", "s4_lec_win"), ("s5", "s5_grp_win"), ("conflict_pairs", "conflict_pairs"),
+                     ("lec_windows", "lec_windows"), ("grp_windows", "grp_windows")):
+            if abs(res[a] - num(run, b)) > 1e-3:
+                bad(f"{a}: reference {res[a]} != summary {num(run, b)}")
+        if (res["conflict_pairs"] == 0) != (int(row["feasible"]) == 1):
+            bad("feasibility flag inconsistent")
+        if int(it["best_conflicts"][-1]) != res["conflict_pairs"]:
+            bad("logged conflicts of the final best differ from the reference")
+        # log consistency
+        prev_best, prev_stag = num(run, "initial_best_score"), 0
+        prev_next = ADAPT["init"] if mode == "ma_adaptive" else FIXED_P[mode]
+        for k in range(n_it):
+            imp, rst, stag = int(it["improved"][k]), int(it["restart"][k]), int(it["stagnation"][k])
+            b = best[k]
+            if imp and not b < prev_best - 1e-9:
+                bad(f"gen {k+1}: improved flag without improvement"); break
+            if not imp and not rst and abs(b - prev_best) > 1e-9:
+                bad(f"gen {k+1}: best changed without improvement or restart"); break
+            if b > prev_best + 1e-9:
+                bad(f"gen {k+1}: best-so-far increased"); break
+            if stag != (0 if imp else prev_stag + 1):
+                bad(f"gen {k+1}: stagnation counter"); break
+            if bool(rst) != (stag >= STAGNATION):
+                bad(f"gen {k+1}: restart rule"); break
+            pu, pn, nls = float(it["ls_prob_used"][k]), float(it["ls_prob_next"][k]), int(it["n_ls"][k])
+            if abs(pu - prev_next) > 1e-6:
+                bad(f"gen {k+1}: p_LS used != value set after the previous generation"); break
+            if nls != (max(1, math.floor(pu * N_MUT + 1e-9)) if pu > 0 else 0):
+                bad(f"gen {k+1}: n_LS rule"); break
+            if mode == "ma_adaptive":
+                exp = ADAPT["init"] if rst else (min(ADAPT["hi"], pu + ADAPT["inc"]) if imp
+                                                 else max(ADAPT["lo"], pu - ADAPT["dec"]))
+            else:
+                exp = FIXED_P[mode]
+            if abs(pn - exp) > 1e-6:
+                bad(f"gen {k+1}: p_LS update rule"); break
+            prev_best, prev_stag, prev_next = b, (0 if rst else stag), pn
+        if int(it["n_ls"].sum()) != int(row["ls_calls"]):
+            bad("sum of n_LS differs from ls_calls")
+        if int(row["restarts_count"]) != int(it["restart"].sum()):
+            bad("restart count")
+        n_ok += ok
+        by_key.setdefault((v, mode), []).append(run)
+    for k in by_key:
+        by_key[k].sort(key=lambda x: int(x["row"]["seed"]))
+    say(f"VALIDATION: {n_ok}/{len(plan)} planned runs passed all checks; "
+        f"{len(missing)} missing, {len(extra)} unplanned, {len(partial)} incomplete")
+    for s in issues[:30]:
         say("  " + s)
-    return n_ok == n
+    return not issues, by_key
 
 
 # ── Statistics ──────────────────────────────────────────────────────────────
-def mean_sd(x):
-    x = np.asarray(x, float)
-    return float(x.mean()), float(x.std(ddof=1)) if len(x) > 1 else 0.0
-
-
 def midranks(z):
     order = np.argsort(z, kind="mergesort")
     ranks = np.empty(len(z))
@@ -145,38 +237,44 @@ def midranks(z):
     return ranks
 
 
-_COMB = {}
+def signed_rank_exact(x, y):
+    """Exact two-sided Wilcoxon signed-rank test for paired samples x, y."""
+    d = np.asarray(x, float) - np.asarray(y, float)
+    d = d[d != 0]
+    n = len(d)
+    if n == 0:
+        return 1.0
+    rk2 = np.rint(2 * midranks(np.abs(d))).astype(int)      # doubled mid-ranks (integers)
+    total = int(rk2.sum())
+    counts = np.zeros(total + 1, dtype=object)
+    counts[0] = 1
+    for w in rk2:                                           # distribution of T+ (doubled)
+        counts[w:] = counts[w:] + counts[:total + 1 - w].copy()
+    t_obs = int(rk2[d > 0].sum())
+    center = total / 2.0
+    dev = abs(t_obs - center)
+    t = np.arange(total + 1)
+    hit = np.abs(t - center) >= dev - 1e-9
+    return float(sum(counts[hit]) / 2 ** n)
 
 
-def perm_ranksum(x, y):
-    """Exact two-sided permutation p-value of the rank-sum statistic (mid-ranks)."""
-    x, y = np.asarray(x, float), np.asarray(y, float)
-    nx, ny = len(x), len(y)
-    z = np.concatenate([x, y])
-    r = midranks(z)
-    key = (nx, ny)
-    if key not in _COMB:
-        _COMB[key] = np.array(list(combinations(range(nx + ny), nx)), dtype=np.int16)
-    idx = _COMB[key]
-    sums = r[idx].sum(axis=1)
-    center = nx * (nx + ny + 1) / 2.0
-    obs = abs(r[:nx].sum() - center)
-    return float(np.mean(np.abs(sums - center) >= obs - 1e-9))
+def paired_ps(x, y):
+    d = np.asarray(x, float) - np.asarray(y, float)
+    return float(np.mean(d > 0) + 0.5 * np.mean(d == 0))
 
 
-def a12(x, y):
-    """Vargha-Delaney A: probability that a run of y is better (lower) than one of x."""
-    x, y = np.asarray(x, float), np.asarray(y, float)
-    gt = (x[:, None] > y[None, :]).sum()
-    eq = (x[:, None] == y[None, :]).sum()
-    return float((gt + 0.5 * eq) / (len(x) * len(y)))
+def boot_ci_mean_diff(x, y, n_boot=10000, seed=1):
+    d = np.asarray(x, float) - np.asarray(y, float)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(d), size=(n_boot, len(d)))
+    m = d[idx].mean(axis=1)
+    return float(d.mean()), float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
 
 
 def holm(pvals):
     m = len(pvals)
     order = sorted(range(m), key=lambda i: pvals[i])
-    adj = [0.0] * m
-    running = 0.0
+    adj, running = [0.0] * m, 0.0
     for rank, i in enumerate(order):
         running = max(running, min(1.0, (m - rank) * pvals[i]))
         adj[i] = running
@@ -184,288 +282,339 @@ def holm(pvals):
 
 
 def incumbent_at(it, t):
-    """Best-so-far score at wall-clock time t (stepwise; final value carried forward)."""
-    ct = it["cumul_time_sec"]
-    k = np.searchsorted(ct, t, side="right") - 1
-    if k < 0:
-        return math.nan
-    return float(it["best_score"][k])
+    k = np.searchsorted(it["cumul_time_sec"], t, side="right") - 1
+    return float("nan") if k < 0 else float(it["best_score"][k])
 
 
-def score_at_iter(it, k):
-    """Best-so-far after iteration k (terminated runs carry their final value)."""
-    if k <= len(it):
-        return float(it["best_score"][k - 1])
-    return float(it["best_score"][-1])
+def score_at_gen(it, k):
+    return float(it["best_score"][min(k, len(it)) - 1])
 
 
-# ── PGF output ──────────────────────────────────────────────────────────────
-def pgf_convergence(runs, v, path, ymin):
-    grid = sorted(set([1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200, 300, 500, 700,
-                       1000, 1500, 2000, 3000, 4000, 5000]))
-    styles = {"ga_only": "blue, mark=square*", "ma_basic": "red, mark=triangle*",
-              "ma_adaptive": "green!60!black, mark=o"}
-    lines = [f"% Generated by scripts/analyze_results.py from results/v{v}_*/seed*/iterations.csv",
-             "% Mean (over 10 runs) of the best-so-far objective after each generation (runs that stopped at f = 0 contribute 0).",
+# ── Figures ─────────────────────────────────────────────────────────────────
+GRID = [1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100, 150, 200, 300, 500, 700,
+        1000, 1500, 2000, 3000, 4000, 5000]
+
+
+def pgf_convergence(runs, v, path, max_iter, notes):
+    styles = {"ga_only": ("blue", "square*"), "ma_basic": ("red", "triangle*"),
+              "ma_adaptive": ("green!60!black", "o")}
+    grid = [k for k in GRID if k <= max_iter]
+    series = {}
+    for mode in MAIN_MODES:
+        mat = np.array([[score_at_gen(rn["it"], k) for k in grid] for rn in runs[(v, mode)]])
+        series[mode] = (mat.mean(0), np.percentile(mat, 25, 0), np.percentile(mat, 75, 0))
+    pos = [x for m in series.values() for x in m[0] if x > 0]
+    ymin = 10 ** math.floor(math.log10(min(pos))) if pos else 1
+    lines = [f"% Generated by scripts/analyze_results.py from {RESULTS.name}/v{v}_*/seed*/iterations.csv.",
+             "% Lines: mean best-so-far objective over all runs (a run that stopped at f = 0",
+             "% contributes 0 afterwards). Bands: inter-quartile range; band values below the",
+             "% lower axis limit are drawn at that limit. Means equal to 0 are not drawn.",
              "\\begin{tikzpicture}", "\\begin{axis}[",
              "    width=\\textwidth, height=5.6cm,",
-             "    xlabel={Generation}, ylabel={Mean best objective},",
-             "    xmode=log, ymode=log, xmin=1, xmax=5000,",
-             f"    ymin={ymin},",
+             "    xlabel={Generation}, ylabel={Best objective},",
+             f"    xmode=log, ymode=log, xmin=1, xmax={grid[-1]}, ymin={ymin},",
              "    legend style={at={(0.97,0.97)}, anchor=north east, font=\\scriptsize},",
              "    tick label style={font=\\scriptsize}, label style={font=\\small},",
              "    grid=major, grid style={gray!30}, thick]"]
+    clipped = omitted = 0
     for mode in MAIN_MODES:
-        pts = []
-        for k in grid:
-            vals = [score_at_iter(r["it"], k) for r in runs[(v, mode)]]
-            pts.append(f"({k},{max(np.mean(vals), ymin):.1f})")
-        lines.append(f"\\addplot[{styles[mode]}, mark size=1.4pt] coordinates {{")
-        lines.append("    " + " ".join(pts))
-        lines.append("};")
-        lines.append(f"\\addlegendentry{{{mode.replace('_', chr(92) + '_')}}}")
+        col, mark = styles[mode]
+        mean, q1, q3 = series[mode]
+        lo = np.maximum(q1, ymin); hi = np.maximum(q3, ymin)
+        clipped += int(np.sum(q1 < ymin))
+        upper = " ".join(f"({k},{y:.2f})" for k, y in zip(grid, hi))
+        lower = " ".join(f"({k},{y:.2f})" for k, y in zip(reversed(grid), reversed(lo)))
+        lines.append(f"\\addplot[draw=none, fill={col}, fill opacity=0.12, forget plot] coordinates {{ {upper} {lower} }} --cycle;")
+        pts = [(k, y) for k, y in zip(grid, mean) if y > 0]
+        omitted += len(grid) - len(pts)
+        lines.append(f"\\addplot[{col}, mark={mark}, mark size=1.3pt] coordinates {{ " +
+                     " ".join(f"({k},{y:.2f})" for k, y in pts) + " };")
+        lines.append(f"\\addlegendentry{{{LABEL[mode]}}}")
     lines += ["\\end{axis}", "\\end{tikzpicture}"]
     path.write_text("\n".join(lines) + "\n")
+    notes[f"convergence_v{v}"] = dict(ymin=ymin, band_points_clipped=clipped, mean_points_omitted=omitted)
 
 
-def pgf_lsprob(runs, path):
-    grid = sorted(set(np.unique(np.round(np.logspace(0, math.log10(5000), 60)).astype(int))))
-    styles = {3: "blue, thick", 4: "red, dashed, thick"}
-    lines = ["% Generated by scripts/analyze_results.py from results/v{3,4}_ma_adaptive/seed*/iterations.csv",
-             "% Mean (over 10 runs) of the fraction p_LS USED in each generation",
-             "% (generation 1 uses the initial value 0.30).",
+def pgf_lsprob(runs, path, max_iter, notes):
+    grid = sorted(set(int(x) for x in np.round(np.logspace(0, math.log10(max_iter), 60))))
+    styles = {3: ("blue", "solid"), 4: ("red", "dashed")}
+    lines = [f"% Generated by scripts/analyze_results.py from {RESULTS.name}/v{{3,4}}_ma_adaptive/seed*/iterations.csv.",
+             "% Mean and inter-quartile band of the fraction p_LS USED in each generation, over the",
+             "% runs still running at that generation (generation 1 uses the initial value 0.30).",
              "\\begin{tikzpicture}", "\\begin{axis}[",
              "    width=\\textwidth, height=5cm,",
-             "    xlabel={Generation}, ylabel={Mean $p_{\\mathrm{LS}}$},",
-             "    xmode=log, xmin=1, xmax=5000, ymin=0, ymax=1.05,",
+             "    xlabel={Generation}, ylabel={$p_{\\mathrm{LS}}$},",
+             f"    xmode=log, xmin=1, xmax={max_iter}, ymin=0, ymax=1.05,",
              "    legend style={at={(0.97,0.97)}, anchor=north east, font=\\scriptsize},",
              "    tick label style={font=\\scriptsize}, label style={font=\\small},",
              "    grid=major, grid style={gray!30}]"]
+    min_running = {}
     for v, V in ((3, 250), (4, 500)):
-        pts = []
+        col, dash = styles[v]
+        pts, lo, hi = [], [], []
+        min_n = 10 ** 9
         for k in grid:
-            vals = [float(r["it"]["ls_prob_used"][k - 1]) for r in runs[(v, "ma_adaptive")]
-                    if k <= len(r["it"])]
+            vals = [float(rn["it"]["ls_prob_used"][k - 1]) for rn in runs[(v, "ma_adaptive")] if k <= len(rn["it"])]
             if vals:
-                pts.append(f"({k},{np.mean(vals):.3f})")
-        lines.append(f"\\addplot[{styles[v]}] coordinates {{")
-        lines.append("    " + " ".join(pts))
-        lines.append("};")
+                min_n = min(min_n, len(vals))
+                pts.append((k, np.mean(vals))); lo.append((k, np.percentile(vals, 25))); hi.append((k, np.percentile(vals, 75)))
+        min_running[V] = min_n
+        band = " ".join(f"({k},{y:.3f})" for k, y in hi) + " " + " ".join(f"({k},{y:.3f})" for k, y in reversed(lo))
+        lines.append(f"\\addplot[draw=none, fill={col}, fill opacity=0.12, forget plot] coordinates {{ {band} }} --cycle;")
+        lines.append(f"\\addplot[{col}, {dash}, thick] coordinates {{ " + " ".join(f"({k},{y:.3f})" for k, y in pts) + " };")
         lines.append(f"\\addlegendentry{{$V = {V}$}}")
     lines += ["\\end{axis}", "\\end{tikzpicture}"]
     path.write_text("\n".join(lines) + "\n")
+    notes["lsprob_min_running_runs"] = min_running
 
 
 # ── Main ────────────────────────────────────────────────────────────────────
 def main():
-    runs = load_runs()
-    n_runs = sum(len(x) for x in runs.values())
+    plan = load_plan()
+    manifest = json.loads((RESULTS / "manifest.json").read_text()) if (RESULTS / "manifest.json").exists() else {}
+    max_iter = manifest.get("study", {}).get("max_iter", 5000)
+    runs_raw = load_runs()
     say("=" * 96)
-    say("ANALYSIS OF THE CORRECTED EXPERIMENTS")
+    say("ANALYSIS")
     say("=" * 96)
-    say(f"Loaded {n_runs} runs in {len(runs)} configurations from {RESULTS}")
-    manifest = RESULTS / "manifest.txt"
-    if manifest.exists():
-        say(manifest.read_text().strip())
-    say()
-    all_valid = validate(runs)
-    say()
-    J = {"valid": all_valid, "summary": {}, "tests": [], "components": {}, "overhead": {},
-         "time_budget": {}, "ablation": {}, "ls_stats": {}, "lsprob": {}, "early": {}}
+    if manifest:
+        say("Environment: " + json.dumps(manifest.get("environment", {})))
+        say("Study: " + json.dumps({k: v for k, v in manifest["study"].items() if k != "seeds"}) +
+            f" seeds {manifest['study']['seeds'][0]}..{manifest['study']['seeds'][-1]}")
+    valid, runs = validate(plan, runs_raw, max_iter)
+    if not valid:
+        (RESULTS / "analysis.txt").write_text("\n".join(out_lines) + "\n")
+        say("Validation failed — no statistics produced.")
+        return 1
+    seeds = sorted({s for _, _, s in plan})
+    n = len(seeds)
+    modes_present = sorted({m for (_, m) in runs}, key=MODE_NAMES.index)
+    J = {"n_seeds": n, "max_iter": max_iter, "summary": {}, "tests": {}, "components": {}, "overhead": {},
+         "time_budget": {}, "ablation": {}, "ls_stats": {}, "lsprob": {}, "early": {}, "figure_notes": {}}
+    S = lambda v, m: [num(x, "final_best_score") for x in runs[(v, m)]]  # noqa: E731
 
     # 1. Summary
-    say("1. FINAL OBJECTIVE (mean ± sample SD over 10 runs), optimal (f=0) and hard-feasible runs")
-    say(f"{'Var':>3} {'V':>4} {'Mode':<12} {'mean':>9} {'sd':>8} {'median':>8} {'min':>8} {'max':>8}"
-        f" {'f=0':>5} {'feas':>5} {'iters':>7} {'time(s)':>8}")
+    say()
+    say(f"1. FINAL OBJECTIVE (n = {n} runs per configuration)")
     for v in VARIANTS:
-        for mode in MAIN_MODES + ["ma_fixed015", "ma_fixed060", "ma_fixed100"]:
+        for mode in modes_present:
             if (v, mode) not in runs:
                 continue
-            lst = runs[(v, mode)]
-            sc = [f(r, "final_best_score") for r in lst]
-            m, sd = mean_sd(sc)
-            opt = sum(int(r["row"]["optimal"]) for r in lst)
-            feas = sum(int(r["row"]["feasible"]) for r in lst)
-            iters = np.mean([f(r, "iterations_run") for r in lst])
-            tm = np.mean([f(r, "total_time_sec") for r in lst])
-            iters_opt = [f(r, "iterations_run") for r in lst if int(r["row"]["optimal"])]
-            J["summary"][f"{v}/{mode}"] = dict(V=int(lst[0]["row"]["V"]), n=len(lst), mean=m, sd=sd,
-                                               median=float(np.median(sc)), min=min(sc), max=max(sc),
-                                               optimal=opt, feasible=feas, iters=float(iters),
-                                               time=float(tm), scores=sc,
-                                               iters_to_opt=float(np.mean(iters_opt)) if iters_opt else None,
-                                               time_total=float(np.sum([f(r, "total_time_sec") for r in lst])),
-                                               iters_total=float(np.sum([f(r, "iterations_run") for r in lst])))
-            say(f"{v:>3} {lst[0]['row']['V']:>4} {mode:<12} {m:>9.1f} {sd:>8.1f} {np.median(sc):>8.1f}"
-                f" {min(sc):>8.1f} {max(sc):>8.1f} {opt:>3}/{len(lst)} {feas:>2}/{len(lst)}"
-                f" {iters:>7.0f} {tm:>8.2f}")
-        say()
+            lst, sc = runs[(v, mode)], np.array(S(v, mode))
+            opt = [x for x in lst if int(x["row"]["optimal"])]
+            d = dict(V=int(lst[0]["row"]["V"]), mean=float(sc.mean()), sd=float(sc.std(ddof=1)),
+                     median=float(np.median(sc)), min=float(sc.min()), max=float(sc.max()),
+                     optimal=len(opt), feasible=sum(int(x["row"]["feasible"]) for x in lst),
+                     iters=float(np.mean([num(x, "iterations_run") for x in lst])),
+                     time=float(np.mean([num(x, "total_time_sec") for x in lst])),
+                     iters_to_opt=float(np.mean([num(x, "iterations_run") for x in opt])) if opt else None,
+                     time_total=float(sum(num(x, "total_time_sec") for x in lst)),
+                     iters_total=float(sum(num(x, "iterations_run") for x in lst)), scores=sc.tolist())
+            J["summary"][f"{v}/{mode}"] = d
+            say(f"  v{v} V={d['V']:>3} {mode:<12} {r(d['mean'])} ± {r(d['sd'])} median {r(d['median'])} "
+                f"opt {d['optimal']}/{n} feas {d['feasible']}/{n} gens {d['iters']:.0f} "
+                f"gens-to-opt {d['iters_to_opt'] if d['iters_to_opt'] is None else round(d['iters_to_opt'], 1)} "
+                f"time {d['time']:.3f}s")
 
-    # 2. Tests
-    say("2. EXACT PERMUTATION RANK-SUM TESTS (two-sided), Holm over the 15 main comparisons")
-    say("   A12 = probability that a run of the second method has a lower objective than one of the first")
-    tests = []
+    # 2. Primary tests
+    say()
+    say("2. PRIMARY FAMILY: exact paired signed-rank tests of final values, Holm over 15")
+    prim = []
     for v in VARIANTS:
         for a, b in PAIRS:
-            x = [f(r, "final_best_score") for r in runs[(v, a)]]
-            y = [f(r, "final_best_score") for r in runs[(v, b)]]
-            tests.append(dict(variant=v, a=a, b=b, p=perm_ranksum(x, y), A12=a12(x, y)))
-    adj = holm([t["p"] for t in tests])
-    for t, h in zip(tests, adj):
+            x, y = S(v, a), S(v, b)
+            mdiff, lo, hi = boot_ci_mean_diff(x, y)
+            prim.append(dict(variant=v, a=a, b=b, p=signed_rank_exact(x, y), PS=paired_ps(x, y),
+                             mean_diff=mdiff, ci=[lo, hi]))
+    for t, h in zip(prim, holm([t["p"] for t in prim])):
         t["p_holm"] = h
-        say(f"  v{t['variant']} {t['a']:>11} vs {t['b']:<11} p={t['p']:.5f} p_Holm={h:.5f} A12={t['A12']:.2f}")
-    J["tests"] = tests
-    say()
+        say(f"  v{t['variant']} {t['a']:>11} vs {t['b']:<11} p={t['p']:.6f} Holm={h:.6f} PS={t['PS']:.3f} "
+            f"mean diff {t['mean_diff']:.2f} [{t['ci'][0]:.2f}, {t['ci'][1]:.2f}]")
+    J["tests"]["primary"] = prim
 
     # 3. Components
-    say("3. OBJECTIVE COMPONENTS (mean over 10 runs; weighted, week-averaged)")
-    say(f"{'V':>4} {'Mode':<12} {'H1':>8} {'H2':>8} {'H3':>8} {'S4':>8} {'S5':>8} {'total':>9}"
-        f" {'pairs':>6} {'lecW':>6} {'grpW':>6} feas")
+    say()
+    say("3. OBJECTIVE COMPONENTS (means over runs)")
     for v in VARIANTS:
         for mode in MAIN_MODES:
             lst = runs[(v, mode)]
-            comp = {c: float(np.mean([f(r, c) for r in lst]))
-                    for c in ("h1_lec", "h2_grp", "h3_room", "s4_lec_win", "s5_grp_win",
-                              "final_best_score", "conflict_pairs", "lec_windows", "grp_windows")}
-            comp["feasible"] = sum(int(r["row"]["feasible"]) for r in lst)
-            J["components"][f"{v}/{mode}"] = comp
-            say(f"{lst[0]['row']['V']:>4} {mode:<12} {comp['h1_lec']:>8.1f} {comp['h2_grp']:>8.1f}"
-                f" {comp['h3_room']:>8.1f} {comp['s4_lec_win']:>8.1f} {comp['s5_grp_win']:>8.1f}"
-                f" {comp['final_best_score']:>9.1f} {comp['conflict_pairs']:>6.1f}"
-                f" {comp['lec_windows']:>6.1f} {comp['grp_windows']:>6.1f} {comp['feasible']}/10")
-    say()
+            c = {k: float(np.mean([num(x, k) for x in lst])) for k in
+                 ("h1_lec", "h2_grp", "h3_room", "s4_lec_win", "s5_grp_win", "final_best_score",
+                  "conflict_pairs", "lec_windows", "grp_windows")}
+            c["feasible"] = sum(int(x["row"]["feasible"]) for x in lst)
+            J["components"][f"{v}/{mode}"] = c
+            say(f"  v{v} {mode:<12} " + " ".join(f"{k}={r(val, 2)}" for k, val in c.items()))
 
-    # 4. Per-iteration cost (pooled: total time / total iterations)
-    say("4. PER-ITERATION COST (pooled total search time / total iterations, ms) and ratio to ga_only")
+    # 4. Cost
+    say()
+    say("4. COST PER GENERATION (pooled total time / total generations, ms; ratio to ga_only)")
     for v in VARIANTS:
         base = None
         parts = []
-        for mode in MAIN_MODES + ["ma_fixed015", "ma_fixed060", "ma_fixed100"]:
-            if (v, mode) not in runs:
-                continue
+        for mode in ["ga_only"] + [m for m in ABL_ORDER[1:] if (v, m) in runs]:
             s = J["summary"][f"{v}/{mode}"]
             ms = 1000 * s["time_total"] / s["iters_total"]
-            if mode == "ga_only":
-                base = ms
-            J["overhead"][f"{v}/{mode}"] = dict(ms=ms, ratio=ms / base)
-            parts.append(f"{mode}={ms:.3f} ({ms / base:.2f}x)")
+            base = ms if mode == "ga_only" else base
+            lscalls = float(np.mean([num(x, "ls_calls") / max(1.0, num(x, "iterations_run")) for x in runs[(v, mode)]]))
+            J["overhead"][f"{v}/{mode}"] = dict(ms=ms, ratio=ms / base, ls_per_gen=lscalls)
+            parts.append(f"{mode}={ms:.3f}ms ({ms / base:.2f}x, LS/gen {lscalls:.2f})")
         say(f"  v{v}: " + "  ".join(parts))
-    say()
 
-    # 5. Early convergence and time budget comparisons
-    say("5. MEAN BEST-SO-FAR AFTER k ITERATIONS")
-    for v in (3, 4):
-        for mode in MAIN_MODES:
-            vals = {k: float(np.mean([score_at_iter(r["it"], k) for r in runs[(v, mode)]]))
-                    for k in (1, 10, 50, 100, 500, 1000, 5000)}
-            J["early"][f"{v}/{mode}"] = vals
-            say(f"  v{v} {mode:<12} " + " ".join(f"{k}:{x:.1f}" for k, x in vals.items()))
+    # 5. Early behaviour
     say()
-    say("   First iteration at which the best-so-far schedule is hard-feasible (mean over runs; all runs)")
+    say("5. EARLY BEHAVIOUR")
     for v in (2, 3, 4):
         for mode in MAIN_MODES:
-            firsts, tfirst = [], []
-            for r in runs[(v, mode)]:
-                it = r["it"]
-                k = np.nonzero(it["best_conflicts"] == 0)[0]
-                if len(k):
-                    firsts.append(int(it["iteration"][k[0]]))
-                    tfirst.append(float(it["cumul_time_sec"][k[0]]))
-            J["early"][f"{v}/{mode}/first_feasible"] = dict(n=len(firsts),
-                                                            iter=float(np.mean(firsts)) if firsts else None,
-                                                            time=float(np.mean(tfirst)) if tfirst else None)
-            say(f"  v{v} {mode:<12} reached by {len(firsts)}/10; mean iter "
-                f"{np.mean(firsts) if firsts else float('nan'):.1f}; mean time {np.mean(tfirst) if tfirst else float('nan'):.3f}s")
-    say()
-    say("6. EQUAL WALL-CLOCK COMPARISON: mean incumbent at budget t (stepwise, carried forward)")
-    for v in (3, 4):
-        budgets = {}
-        ga_time = J["summary"][f"{v}/ga_only"]["time"]
-        budgets["t_ga"] = ga_time
-        budgets["t_half"] = ga_time / 2
-        for name, t in budgets.items():
-            row = {}
-            for mode in MAIN_MODES + ["ma_fixed015", "ma_fixed060", "ma_fixed100"]:
-                if (v, mode) not in runs:
-                    continue
-                vals = [incumbent_at(r["it"], t) for r in runs[(v, mode)]]
-                row[mode] = dict(mean=float(np.nanmean(vals)), sd=float(np.nanstd(vals, ddof=1)),
-                                 values=vals)
-            J["time_budget"][f"{v}/{name}"] = dict(t=t, **row)
-            say(f"  v{v} t={t:6.2f}s ({name}): " +
-                "  ".join(f"{m}={d['mean']:.1f}±{d['sd']:.1f}" for m, d in row.items()))
-        # tests at t_ga for the main pairs
-        t = budgets["t_ga"]
-        for a, b in PAIRS:
-            x = J["time_budget"][f"{v}/t_ga"][a]["values"]
-            y = J["time_budget"][f"{v}/t_ga"][b]["values"]
-            p = perm_ranksum(x, y)
-            J["time_budget"][f"{v}/t_ga"][f"p_{a}_vs_{b}"] = p
-            say(f"     at t_ga: {a} vs {b}: p={p:.5f} A12={a12(x, y):.2f}")
-    say()
+            e = {str(k): float(np.mean([score_at_gen(x["it"], k) for x in runs[(v, mode)]]))
+                 for k in (1, 10, 50, 100, 500, 1000, max_iter)}
+            firsts = [(int(x["it"]["iteration"][np.nonzero(x["it"]["best_conflicts"] == 0)[0][0]]),
+                       float(x["it"]["cumul_time_sec"][np.nonzero(x["it"]["best_conflicts"] == 0)[0][0]]))
+                      for x in runs[(v, mode)] if np.any(x["it"]["best_conflicts"] == 0)]
+            e["first_feasible_runs"] = len(firsts)
+            e["first_feasible_gen"] = float(np.mean([a for a, _ in firsts])) if firsts else None
+            e["first_feasible_time"] = float(np.mean([b for _, b in firsts])) if firsts else None
+            J["early"][f"{v}/{mode}"] = e
+            say(f"  v{v} {mode:<12} " + " ".join(f"{k}:{val if val is None else round(val, 2)}" for k, val in e.items()))
 
-    # 7. Ablation (fixed rates)
+    # 6. Equal time (secondary family)
+    say()
+    say("6. EQUAL WALL-CLOCK TIME: best-so-far at t_GA = mean run time of ga_only (secondary family, Holm over 6)")
+    sec = []
+    for v in (3, 4):
+        t = J["summary"][f"{v}/ga_only"]["time"]
+        row = {"t": t}
+        for mode in [m for m in ABL_ORDER if (v, m) in runs]:
+            vals = [incumbent_at(x["it"], t) for x in runs[(v, mode)]]
+            row[mode] = dict(mean=float(np.mean(vals)), sd=float(np.std(vals, ddof=1)), values=vals)
+        J["time_budget"][str(v)] = row
+        for a, b in PAIRS:
+            x, y = row[a]["values"], row[b]["values"]
+            sec.append(dict(variant=v, a=a, b=b, p=signed_rank_exact(x, y), PS=paired_ps(x, y),
+                            reduction=1 - row[b]["mean"] / row[a]["mean"] if row[a]["mean"] else None))
+        say(f"  v{v} t={t:.3f}s: " + "  ".join(f"{m}={r(d['mean'])}" for m, d in row.items() if m != "t"))
+    for t, h in zip(sec, holm([t["p"] for t in sec])):
+        t["p_holm"] = h
+        say(f"     v{t['variant']} {t['a']} vs {t['b']}: p={t['p']:.6f} Holm={h:.6f} PS={t['PS']:.3f}")
+    J["tests"]["equal_time"] = sec
+
+    # 7. Ablation family
     if (4, "ma_fixed015") in runs:
-        say("7. FIXED-RATE ABLATION (identical LS settings; only the p_LS rule differs)")
-        for v in (3, 4):
-            for mode in ABL_MODES:
-                s = J["summary"][f"{v}/{mode}"]
-                lscalls = np.mean([f(r, "ls_calls") / max(1.0, f(r, "iterations_run")) for r in runs[(v, mode)]])
-                J["ablation"][f"{v}/{mode}"] = dict(mean=s["mean"], sd=s["sd"], feasible=s["feasible"],
-                                                    ms=J["overhead"][f"{v}/{mode}"]["ms"],
-                                                    ls_per_gen=float(lscalls),
-                                                    at_tga=J["time_budget"][f"{v}/t_ga"][mode]["mean"])
-                say(f"  v{v} {mode:<12} {s['mean']:>8.1f} ± {s['sd']:<7.1f} feas {s['feasible']}/10 "
-                    f"LS/gen {lscalls:5.2f}  ms/iter {J['overhead'][f'{v}/{mode}']['ms']:.3f}"
-                    f"  incumbent@t_ga {J['time_budget'][f'{v}/t_ga'][mode]['mean']:.1f}")
-            x = J["summary"][f"{v}/ma_adaptive"]["scores"]
-            for mode in ABL_MODES[:-1]:
-                y = J["summary"][f"{v}/{mode}"]["scores"]
-                p = perm_ranksum(y, x)
-                J["ablation"][f"{v}/{mode}"]["p_vs_adaptive"] = p
-                J["ablation"][f"{v}/{mode}"]["A12_adaptive_better"] = a12(y, x)
-                say(f"     {mode} vs ma_adaptive: p={p:.5f}  A12(adaptive better)={a12(y, x):.2f}")
         say()
+        say("7. FIXED-RATE ABLATION vs ma_adaptive (ablation family, Holm over 8)")
+        abl = []
+        for v in (3, 4):
+            x_ad = S(v, "ma_adaptive")
+            for mode in ("ma_fixed015", "ma_basic", "ma_fixed060", "ma_fixed100"):
+                y = S(v, mode)
+                abl.append(dict(variant=v, mode=mode, p=signed_rank_exact(y, x_ad), PS_adaptive_better=paired_ps(y, x_ad)))
+        for t, h in zip(abl, holm([t["p"] for t in abl])):
+            t["p_holm"] = h
+            say(f"  v{t['variant']} {t['mode']:<12} vs ma_adaptive: p={t['p']:.6f} Holm={h:.6f} "
+                f"PS(adaptive better)={t['PS_adaptive_better']:.3f}")
+        J["tests"]["ablation"] = abl
 
     # 8. LS statistics and p_LS dynamics
-    say("8. LOCAL-SEARCH STATISTICS (totals per run, mean over runs)")
+    say()
+    say("8. LOCAL-SEARCH STATISTICS (means per run)")
     for v in VARIANTS:
-        for mode in ("ma_basic", "ma_adaptive"):
-            lst = runs[(v, mode)]
-            st = {c: float(np.mean([f(r, c) for r in lst])) for c in
+        for mode in [m for m in ABL_ORDER[1:] if (v, m) in runs]:
+            st = {c: float(np.mean([num(x, c) for x in runs[(v, mode)]])) for c in
                   ("ls_calls", "ls_improved_calls", "ls_phase1_iters", "ls_n1_moves", "ls_n2_moves",
                    "ls_n3_moves", "ls_phase2_runs", "ls_phase2_moves", "restarts_count")}
             J["ls_stats"][f"{v}/{mode}"] = st
-            say(f"  v{v} {mode:<12} calls {st['ls_calls']:.0f} improved {st['ls_improved_calls']:.0f} "
-                f"N1 {st['ls_n1_moves']:.0f} N2 {st['ls_n2_moves']:.0f} N3 {st['ls_n3_moves']:.0f} "
-                f"P2runs {st['ls_phase2_runs']:.0f} P2moves {st['ls_phase2_moves']:.0f} restarts {st['restarts_count']:.1f}")
-    say()
-    say("   Mean p_LS used by ma_adaptive in iteration windows")
+            say(f"  v{v} {mode:<12} " + " ".join(f"{k}={val:.1f}" for k, val in st.items()))
+    say("   p_LS used by ma_adaptive (mean over generations and runs)")
     for v in (3, 4):
-        segs = [(1, 1), (2, 10), (11, 50), (51, 100), (101, 500), (501, 1000), (1001, 5000)]
+        segs = [(1, 1), (2, 10), (11, 50), (51, 100), (101, 500), (501, 1000), (1001, max_iter)]
         res = {}
         for a, b in segs:
-            vals = np.concatenate([r["it"]["ls_prob_used"][a - 1:b] for r in runs[(v, "ma_adaptive")]])
+            vals = np.concatenate([x["it"]["ls_prob_used"][a - 1:b] for x in runs[(v, "ma_adaptive")]])
             res[f"{a}-{b}"] = float(vals.mean()) if len(vals) else None
-        frac_min = np.mean(np.concatenate([r["it"]["ls_prob_used"][100:] for r in runs[(v, "ma_adaptive")]]) <= 0.15 + 1e-9)
-        res["frac_at_min_after_100"] = float(frac_min)
-        res["max_any"] = float(max(r["it"]["ls_prob_used"].max() for r in runs[(v, "ma_adaptive")]))
+        after = np.concatenate([x["it"]["ls_prob_used"][100:] for x in runs[(v, "ma_adaptive")]])
+        res["frac_at_min_after_100"] = float(np.mean(after <= ADAPT["lo"] + 1e-9)) if len(after) else None
         J["lsprob"][str(v)] = res
-        say(f"  v{v}: " + "  ".join(f"[{k}] {x:.3f}" for k, x in res.items() if x is not None))
-    say()
+        say(f"  v{v}: " + "  ".join(f"[{k}] {val:.3f}" for k, val in res.items() if val is not None))
 
+    # Figures
     figdir = RESULTS / "figures"
     figdir.mkdir(exist_ok=True)
-    pgf_convergence(runs, 3, figdir / "convergence_v250.pgf", ymin=10)
-    pgf_convergence(runs, 4, figdir / "convergence_v500.pgf", ymin=300)
-    pgf_lsprob(runs, figdir / "ls_prob_trajectory.pgf")
-    say(f"Figures written to {figdir}")
+    pgf_convergence(runs, 3, figdir / "convergence_v250.pgf", max_iter, J["figure_notes"])
+    pgf_convergence(runs, 4, figdir / "convergence_v500.pgf", max_iter, J["figure_notes"])
+    pgf_lsprob(runs, figdir / "ls_prob_trajectory.pgf", max_iter, J["figure_notes"])
+    say()
+    say("Figure notes: " + json.dumps(J["figure_notes"]))
 
+    # LaTeX tables
+    write_latex(J, runs, n)
+    say(f"Figures written to {figdir}; LaTeX tables to {RESULTS / 'latex'}")
     (RESULTS / "analysis.txt").write_text("\n".join(out_lines) + "\n")
     with open(RESULTS / "analysis.json", "w") as fh:
         json.dump(J, fh, indent=1, default=float)
-    print(f"Saved {RESULTS / 'analysis.txt'} and {RESULTS / 'analysis.json'}")
-    return 0 if all_valid else 1
+    return 0
+
+
+def write_latex(J, runs, n):
+    d = RESULTS / "latex"
+    d.mkdir(exist_ok=True)
+    hdr = f"% Generated by scripts/analyze_results.py from {RESULTS.name}/ (n = {n} runs per configuration).\n"
+    best = {}
+    for v in VARIANTS:
+        best[v] = min(J["summary"][f"{v}/{m}"]["mean"] for m in MAIN_MODES)
+    # Table: summary
+    rows = []
+    for v in VARIANTS:
+        cells = []
+        for m in MAIN_MODES:
+            s = J["summary"][f"{v}/{m}"]
+            txt = f"{r(s['mean'])} \\pm {r(s['sd'])}"
+            txt = f"$\\mathbf{{{txt}}}$" if r(s["mean"]) == r(best[v]) else f"${txt}$"
+            cells.append(f"{txt} & {s['optimal']} & {s['feasible']}")
+        rows.append(f"{v} & {J['summary'][f'{v}/ga_only']['V']:>3} & " + " & ".join(cells) + " \\\\")
+    (d / "tab_results.tex").write_text(hdr + "\n".join(rows) + "\n")
+    # Table: primary tests
+    rows = []
+    tests = {(t["variant"], t["a"], t["b"]): t for t in J["tests"]["primary"]}
+    for v in VARIANTS:
+        cells = [f"{fmt_p(tests[(v, a, b)]['p_holm'])} ({r(tests[(v, a, b)]['PS'], 2)})" for a, b in PAIRS]
+        rows.append(f"{v} & {J['summary'][f'{v}/ga_only']['V']:>3} & " + " & ".join(cells) + " \\\\")
+    (d / "tab_tests.tex").write_text(hdr + "\n".join(rows) + "\n")
+    # Table: cost / equal time / ablation
+    rows = []
+    abl = {(t["variant"], t["mode"]): t for t in J["tests"].get("ablation", [])}
+    eq = {(t["variant"], t["a"], t["b"]): t for t in J["tests"]["equal_time"]}
+    names = {"ga_only": "ga\\_only", "ma_fixed015": "ma\\_fixed015 ($\\pLS = 0.15$)",
+             "ma_basic": "ma\\_basic ($\\pLS = 0.30$)", "ma_adaptive": "ma\\_adaptive",
+             "ma_fixed060": "ma\\_fixed060 ($\\pLS = 0.60$)", "ma_fixed100": "ma\\_fixed100 ($\\pLS = 1.00$)"}
+    for v in (3, 4):
+        modes = [m for m in ABL_ORDER if (v, m) in runs]
+        for i, m in enumerate(modes):
+            s, o = J["summary"][f"{v}/{m}"], J["overhead"][f"{v}/{m}"]
+            tb = J["time_budget"][str(v)][m]["mean"]
+            if m == "ma_adaptive":
+                pcol = "---"
+            elif m == "ga_only":
+                pcol = fmt_p(tests[(v, "ga_only", "ma_adaptive")]["p_holm"]) + "$^\\dagger$"
+            else:
+                pcol = fmt_p(abl[(v, m)]["p_holm"]) if (v, m) in abl else "--"
+            lscol = r(o["ls_per_gen"], 2) if m == "ma_adaptive" else str(int(round(o["ls_per_gen"])))
+            first = f"\\multirow{{{len(modes)}}}{{*}}{{{J['summary'][f'{v}/ga_only']['V']}}}" if i == 0 else ""
+            rows.append(f"{first} & {names[m]} & {lscol} & {r(o['ms'], 2)} ({r(o['ratio'], 2)}) & "
+                        f"${r(s['mean'])} \\pm {r(s['sd'])}$ & {s['feasible']} & {r(tb)} & {pcol} \\\\")
+        if v == 3:
+            rows.append("\\midrule")
+    (d / "tab_cost.tex").write_text(hdr + "\n".join(rows) + "\n")
+    # Table: decomposition
+    rows = []
+    for v in (3, 4):
+        for i, m in enumerate(MAIN_MODES):
+            c = J["components"][f"{v}/{m}"]
+            first = f"\\multirow{{3}}{{*}}{{{J['summary'][f'{v}/ga_only']['V']}}}" if i == 0 else ""
+            rows.append(f"{first} & {LABEL[m]} & {r(c['h1_lec'])} & {r(c['h2_grp'])} & {r(c['h3_room'])} & "
+                        f"{r(c['s4_lec_win'])} & {r(c['s5_grp_win'])} & {r(c['lec_windows'])} & "
+                        f"{r(c['grp_windows'])} & {c['feasible']} \\\\")
+        if v == 3:
+            rows.append("\\midrule")
+    (d / "tab_decomposition.tex").write_text(hdr + "\n".join(rows) + "\n")
 
 
 if __name__ == "__main__":

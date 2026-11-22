@@ -5,6 +5,9 @@
 #include "fitness.h"
 #include "local_search.h"
 #include "ma.h"
+#include "io.h"
+#include <filesystem>
+#include <fstream>
 #include <cmath>
 #include <cstdio>
 #include <random>
@@ -115,6 +118,13 @@ int main() {
         full.build(s);
         CHECK(inc.lec_cnt == full.lec_cnt && inc.grp_cnt == full.grp_cnt &&
               inc.room_cnt == full.room_cnt, "incremental counters equal rebuild");
+        auto same_lists = [](std::vector<std::vector<int>> a, std::vector<std::vector<int>> b) {
+            for (auto& v : a) std::sort(v.begin(), v.end());
+            for (auto& v : b) std::sort(v.begin(), v.end());
+            return a == b;
+        };
+        CHECK(same_lists(inc.lec_slot, full.lec_slot) && same_lists(inc.grp_slot, full.grp_slot) &&
+              same_lists(inc.room_slot, full.room_slot), "incremental gene lists equal rebuild");
         bool same_ov = true;
         for (int i = 0; i < p.V; ++i) same_ov &= inc.overlap(s, i) == full.overlap(s, i);
         CHECK(same_ov, "incremental overlap equals rebuild");
@@ -189,23 +199,24 @@ int main() {
         MAParams prm; prm.max_iter = 400; prm.adaptive = true; prm.ls_prob_init = 0.30;
         std::mt19937 r2(3);
         MAResult res = run_ma(p, prm, r2, false);
-        bool nls_ok = true, restart_ok = true, mono = true;
-        int since = 0;
-        double prev_best = 1e300;
+        bool nls_ok = true, restart_ok = true, mono = true, chain_ok = true;
+        int prev_stag = 0;
+        double prev_best = 1e300, prev_next = prm.ls_prob_init;
         for (const auto& rec : res.records) {
             int expect = rec.ls_prob_used > 0 ? std::max(1, (int)std::floor(rec.ls_prob_used * 20 + 1e-9)) : 0;
             nls_ok &= rec.n_ls == expect;
             mono &= rec.best_score <= prev_best;
-            bool improved = rec.best_score < prev_best;
-            since = improved ? 0 : since + 1;
-            if (rec.restart) { restart_ok &= since == prm.stagnation; since = 0; }
-            else restart_ok &= since < prm.stagnation;
-            prev_best = rec.best_score;
+            restart_ok &= rec.stagnation == (rec.improved ? 0 : prev_stag + 1);
+            restart_ok &= rec.restart == (rec.stagnation >= prm.stagnation);
+            chain_ok &= near(rec.ls_prob_used, prev_next);
+            prev_stag = rec.restart ? 0 : rec.stagnation;
+            prev_best = rec.best_score; prev_next = rec.ls_prob_next;
         }
         ScheduleIndex idx(p);
         CHECK(nls_ok, "n_LS = max(1, floor(p_LS * |M|)) with |M| = 20");
         CHECK(restart_ok, "restart after exactly 30 non-improving generations");
         CHECK(mono, "best-so-far is monotone");
+        CHECK(chain_ok, "p_LS used in a generation equals the value set after the previous one");
         CHECK(near(objective(res.best, p, idx), res.best_score), "returned best matches archive");
     }
 
@@ -247,6 +258,96 @@ int main() {
         CHECK(exact, "objective exact after LS with N3");
         printf("  (tight instance: N1=%ld N2=%ld N3=%ld moves; without N2: N3=%ld)\n",
                st.n1_moves, st.n2_moves, st.n3_moves, st2.n3_moves);
+    }
+
+    // 13. Restart: a better schedule created at a restart enters the archive.
+    {
+        std::mt19937 r4(5);
+        std::vector<Schedule> pop;
+        std::vector<double> sc;
+        ScheduleIndex idx(p);
+        for (int k = 0; k < 6; ++k) { pop.push_back(random_schedule(p, r4)); sc.push_back(objective(pop.back(), p, idx)); }
+        Schedule best = pop[0];
+        double best_score = 1e18;                         // pretend the archive is poor
+        restart_worst(pop, sc, 6, p, r4, [&](const Schedule& x) { return objective(x, p, idx); },
+                      best, best_score);
+        double mn = *std::min_element(sc.begin(), sc.end());
+        CHECK(near(best_score, mn), "restart entrant better than the archive is archived");
+        CHECK(near(objective(best, p, idx), best_score), "archived restart schedule matches its score");
+    }
+
+    // 14. Tabu list: a repeated key stays tabu until its last copy expires.
+    {
+        TabuList t(2);
+        t.add(1); t.add(1); t.add(2);          // queue [1, 2] — first copy of 1 evicted
+        CHECK(t.has(1) && t.has(2), "duplicate key remains tabu while a copy is in the list");
+        t.add(3);                              // queue [2, 3]
+        CHECK(!t.has(1) && t.has(2) && t.has(3), "key expires with its last copy");
+    }
+
+    // 15. Phase 2 alone: the computed soft-cost change of every accepted move
+    //     equals the actual change of f (random feasible schedules with
+    //     fortnightly classes, several groups, same-day and cross-day moves).
+    {
+        LSParams repair;                       // default LS to obtain feasible inputs
+        LSParams p2only; p2only.max_depth = 0; p2only.max_win_depth = 1;
+        int moves = 0, cases = 0;
+        bool exact = true, strict = true, feasible_kept = true;
+        std::mt19937 r5(9);
+        for (int t = 0; t < 300; ++t) {
+            Schedule s = random_schedule(p, r5);
+            ScheduleIndex idx(p);
+            double obj = objective(s, p, idx);
+            memetic_local_search(s, p, idx, r5, repair, obj);
+            ScheduleIndex chk(p);
+            if (!evaluate(s, p, chk).feasible()) continue;
+            for (int rep = 0; rep < 5; ++rep) {
+                LSStats st;
+                const double before = obj;
+                idx.build(s);
+                memetic_local_search(s, p, idx, r5, p2only, obj, &st);
+                ++cases;
+                exact &= near(obj - before, st.phase2_delta_sum);
+                if (st.phase2_moves > 0) { ++moves; strict &= obj < before; }
+                feasible_kept &= evaluate(s, p, chk).feasible();
+            }
+        }
+        CHECK(moves > 0, "Phase-2 moves were exercised");
+        CHECK(exact, "Phase-2 computed delta equals the actual change of f");
+        CHECK(strict, "every accepted Phase-2 move strictly decreases f");
+        CHECK(feasible_kept, "Phase-2 moves preserve feasibility");
+        printf("  (Phase-2 delta check: %d accepted moves in %d single-move calls)\n", moves, cases);
+    }
+
+    // 16. Strict input parsing rejects malformed instances.
+    {
+        namespace fs = std::filesystem;
+        const fs::path dir = fs::temp_directory_path() / "uctp_io_test";
+        auto write = [&](const std::string& meta, const std::string& reqs) {
+            fs::create_directories(dir);
+            std::ofstream(dir / "meta.csv") << "V,L,G,A,days,slots\n" << meta;
+            std::ofstream(dir / "requirements.csv") << "req_id,lecturer_id,freq,group_ids\n" << reqs;
+        };
+        auto rejects = [&]() { try { load_problem(dir.string()); return false; } catch (const std::exception&) { return true; } };
+        write("2,1,2,1,5,6\n", "0,0,0,0\n1,0,1,0;1\n");
+        bool ok_valid = false;
+        try { Problem q = load_problem(dir.string()); ok_valid = q.V == 2 && q.req_groups[1].size() == 2; } catch (...) {}
+        CHECK(ok_valid, "valid instance is accepted");
+        write("2,1,2,1,5,6\n", "0,0,0,0\n1,0,1,1;1\n");   CHECK(rejects(), "duplicate group rejected");
+        write("2,1,2,1,5,6\n", "0,0,0,0\n");              CHECK(rejects(), "missing requirement rejected");
+        write("2,1,2,1,5,6\n", "0,0,0,0\n1,0,1x,1\n");    CHECK(rejects(), "malformed number rejected");
+        write("2;1,2,1,5,6\n", "0,0,0,0\n1,0,1,1\n");     CHECK(rejects(), "malformed meta row rejected");
+        write("2,1,2,1,5,6\n", "0,0,0,0\n0,0,0,1\n");     CHECK(rejects(), "duplicate req_id rejected");
+        write("2,1,2,1,5,6\n", "0,0,0,0\n1,0,0,5\n");     CHECK(rejects(), "group out of range rejected");
+        fs::remove_all(dir);
+    }
+
+    // 17. Parameter validation.
+    {
+        MAParams bad; bad.pop_size = 2;
+        bool thrown = false;
+        try { validate_params(bad, p); } catch (const std::invalid_argument&) { thrown = true; }
+        CHECK(thrown, "invalid population size rejected");
     }
 
     printf("%d/%d checks passed\n", checks - failures, checks);
