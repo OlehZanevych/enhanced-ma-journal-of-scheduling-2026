@@ -1,0 +1,14 @@
+date: 2026-11-22 05:42:39
+git_commit: 753c2e9029c0285fb17eb79cd262e134b03f87ad
+git_dirty: 465 files
+compiler: g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+flags: -std=c++17 -O3
+uname: Linux 6.8.0-149-generic aarch64
+cpus: 4
+parallel_jobs: 3
+seeds: 1000..1009
+data_variant0: 7e569cb25f13eec8
+data_variant1: f2ddb37fdc4dcf80
+data_variant2: ba60e49364829f6a
+data_variant3: 09acc9f7198999e3
+data_variant4: f5970b8ca2644fdd

@@ -1,0 +1,423 @@
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1001 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1002 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1000 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1001 best=0.00 feasible=1 iters=15 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1002 best=0.00 feasible=1 iters=20 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1000 best=0.00 feasible=1 iters=16 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1003 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1003 best=0.00 feasible=1 iters=9 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1004 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1005 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1004 best=0.00 feasible=1 iters=20 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1005 best=0.00 feasible=1 iters=20 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1006 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1007 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1006 best=0.00 feasible=1 iters=19 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1008 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1007 best=0.00 feasible=1 iters=21 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1008 best=0.00 feasible=1 iters=18 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ga_only seed=1009 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ga_only seed=1009 best=0.00 feasible=1 iters=18 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1000 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1000 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1001 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1002 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1001 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1002 best=0.00 feasible=1 iters=4 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1003 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1004 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1005 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1003 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1004 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1005 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1006 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1007 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1008 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1006 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1007 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1008 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_basic seed=1009 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1000 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_basic seed=1009 best=0.00 feasible=1 iters=1 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1000 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1001 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1001 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1002 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1004 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1003 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1002 best=0.00 feasible=1 iters=4 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1004 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1003 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1005 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1006 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1005 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1006 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1007 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1007 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1008 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] START variant=0 mode=ma_adaptive seed=1009 V=30 L=8 G=6 A=5 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1009 best=0.00 feasible=1 iters=1 time=0.00s
+[2026-11-22 05:42:39] DONE  variant=0 mode=ma_adaptive seed=1008 best=0.00 feasible=1 iters=3 time=0.00s
+[2026-11-22 05:42:39] START variant=1 mode=ga_only seed=1000 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:39] START variant=1 mode=ga_only seed=1002 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:39] START variant=1 mode=ga_only seed=1001 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:39] DONE  variant=1 mode=ga_only seed=1000 best=0.00 feasible=1 iters=1039 time=0.25s
+[2026-11-22 05:42:39] START variant=1 mode=ga_only seed=1003 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:40] DONE  variant=1 mode=ga_only seed=1003 best=0.00 feasible=1 iters=3002 time=0.71s
+[2026-11-22 05:42:40] START variant=1 mode=ga_only seed=1004 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:40] DONE  variant=1 mode=ga_only seed=1002 best=0.00 feasible=1 iters=4425 time=1.09s
+[2026-11-22 05:42:40] START variant=1 mode=ga_only seed=1005 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:40] DONE  variant=1 mode=ga_only seed=1004 best=0.00 feasible=1 iters=575 time=0.14s
+[2026-11-22 05:42:40] START variant=1 mode=ga_only seed=1006 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:40] DONE  variant=1 mode=ga_only seed=1001 best=5.00 feasible=1 iters=5000 time=1.20s
+[2026-11-22 05:42:40] START variant=1 mode=ga_only seed=1007 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:41] DONE  variant=1 mode=ga_only seed=1006 best=0.00 feasible=1 iters=3380 time=0.80s
+[2026-11-22 05:42:41] START variant=1 mode=ga_only seed=1008 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:41] DONE  variant=1 mode=ga_only seed=1005 best=12.50 feasible=1 iters=5000 time=1.20s
+[2026-11-22 05:42:42] START variant=1 mode=ga_only seed=1009 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ga_only seed=1009 best=0.00 feasible=1 iters=186 time=0.05s
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1000 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1000 best=0.00 feasible=1 iters=14 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1001 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1001 best=0.00 feasible=1 iters=16 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1002 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ga_only seed=1007 best=5.00 feasible=1 iters=5000 time=1.19s
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1002 best=0.00 feasible=1 iters=13 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1003 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1003 best=0.00 feasible=1 iters=15 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1004 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1005 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1005 best=0.00 feasible=1 iters=16 time=0.01s
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1004 best=0.00 feasible=1 iters=22 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1006 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1007 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1007 best=0.00 feasible=1 iters=11 time=0.01s
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1006 best=0.00 feasible=1 iters=17 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1008 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] START variant=1 mode=ma_basic seed=1009 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1008 best=0.00 feasible=1 iters=16 time=0.01s
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_basic seed=1009 best=0.00 feasible=1 iters=19 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1000 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1001 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1000 best=0.00 feasible=1 iters=9 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1002 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1001 best=0.00 feasible=1 iters=12 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1003 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1002 best=0.00 feasible=1 iters=9 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1004 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1003 best=0.00 feasible=1 iters=9 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1005 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1004 best=0.00 feasible=1 iters=11 time=0.01s
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1005 best=0.00 feasible=1 iters=10 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1006 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1007 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1006 best=0.00 feasible=1 iters=11 time=0.01s
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1007 best=0.00 feasible=1 iters=10 time=0.01s
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1008 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] START variant=1 mode=ma_adaptive seed=1009 V=60 L=12 G=10 A=8 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1008 best=0.00 feasible=1 iters=10 time=0.01s
+[2026-11-22 05:42:42] DONE  variant=1 mode=ma_adaptive seed=1009 best=0.00 feasible=1 iters=12 time=0.01s
+[2026-11-22 05:42:42] START variant=2 mode=ga_only seed=1000 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:42] START variant=2 mode=ga_only seed=1001 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:42] DONE  variant=1 mode=ga_only seed=1008 best=5.00 feasible=1 iters=5000 time=1.20s
+[2026-11-22 05:42:42] START variant=2 mode=ga_only seed=1002 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:44] DONE  variant=2 mode=ga_only seed=1001 best=12.50 feasible=1 iters=5000 time=2.14s
+[2026-11-22 05:42:44] START variant=2 mode=ga_only seed=1003 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:44] DONE  variant=2 mode=ga_only seed=1000 best=40.00 feasible=1 iters=5000 time=2.20s
+[2026-11-22 05:42:44] START variant=2 mode=ga_only seed=1004 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:44] DONE  variant=2 mode=ga_only seed=1002 best=0.00 feasible=1 iters=4824 time=2.07s
+[2026-11-22 05:42:44] START variant=2 mode=ga_only seed=1005 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:46] DONE  variant=2 mode=ga_only seed=1003 best=37.50 feasible=1 iters=5000 time=2.19s
+[2026-11-22 05:42:46] DONE  variant=2 mode=ga_only seed=1005 best=0.00 feasible=1 iters=3801 time=1.63s
+[2026-11-22 05:42:46] START variant=2 mode=ga_only seed=1006 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:46] START variant=2 mode=ga_only seed=1007 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:46] DONE  variant=2 mode=ga_only seed=1004 best=15.00 feasible=1 iters=5000 time=2.22s
+[2026-11-22 05:42:46] START variant=2 mode=ga_only seed=1008 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:47] DONE  variant=2 mode=ga_only seed=1007 best=0.00 feasible=1 iters=2585 time=1.13s
+[2026-11-22 05:42:47] START variant=2 mode=ga_only seed=1009 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:48] DONE  variant=2 mode=ga_only seed=1006 best=5.00 feasible=1 iters=5000 time=2.16s
+[2026-11-22 05:42:48] START variant=2 mode=ma_basic seed=1000 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:48] DONE  variant=2 mode=ma_basic seed=1000 best=0.00 feasible=1 iters=33 time=0.03s
+[2026-11-22 05:42:48] START variant=2 mode=ma_basic seed=1001 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:48] DONE  variant=2 mode=ga_only seed=1008 best=10.00 feasible=1 iters=5000 time=2.17s
+[2026-11-22 05:42:48] START variant=2 mode=ma_basic seed=1002 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:48] DONE  variant=2 mode=ma_basic seed=1001 best=0.00 feasible=1 iters=53 time=0.05s
+[2026-11-22 05:42:48] START variant=2 mode=ma_basic seed=1003 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:48] DONE  variant=2 mode=ma_basic seed=1002 best=0.00 feasible=1 iters=30 time=0.03s
+[2026-11-22 05:42:48] START variant=2 mode=ma_basic seed=1004 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:48] DONE  variant=2 mode=ma_basic seed=1003 best=0.00 feasible=1 iters=37 time=0.04s
+[2026-11-22 05:42:48] START variant=2 mode=ma_basic seed=1005 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:48] DONE  variant=2 mode=ma_basic seed=1004 best=0.00 feasible=1 iters=36 time=0.03s
+[2026-11-22 05:42:48] START variant=2 mode=ma_basic seed=1006 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:48] DONE  variant=2 mode=ma_basic seed=1005 best=0.00 feasible=1 iters=32 time=0.03s
+[2026-11-22 05:42:48] START variant=2 mode=ma_basic seed=1007 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:48] DONE  variant=2 mode=ma_basic seed=1006 best=0.00 feasible=1 iters=36 time=0.03s
+[2026-11-22 05:42:48] START variant=2 mode=ma_basic seed=1008 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_basic seed=1007 best=0.00 feasible=1 iters=45 time=0.04s
+[2026-11-22 05:42:49] START variant=2 mode=ma_basic seed=1009 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_basic seed=1008 best=0.00 feasible=1 iters=50 time=0.05s
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1000 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1000 best=0.00 feasible=1 iters=25 time=0.04s
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1001 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_basic seed=1009 best=0.00 feasible=1 iters=114 time=0.10s
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1002 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1001 best=0.00 feasible=1 iters=22 time=0.03s
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1003 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1002 best=0.00 feasible=1 iters=24 time=0.04s
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1004 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1003 best=0.00 feasible=1 iters=26 time=0.04s
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1005 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1004 best=0.00 feasible=1 iters=22 time=0.03s
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1005 best=0.00 feasible=1 iters=20 time=0.03s
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1006 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1007 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1006 best=0.00 feasible=1 iters=20 time=0.03s
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1008 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1007 best=0.00 feasible=1 iters=20 time=0.03s
+[2026-11-22 05:42:49] START variant=2 mode=ma_adaptive seed=1009 V=120 L=20 G=15 A=10 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1009 best=0.00 feasible=1 iters=22 time=0.03s
+[2026-11-22 05:42:49] DONE  variant=2 mode=ma_adaptive seed=1008 best=0.00 feasible=1 iters=26 time=0.04s
+[2026-11-22 05:42:49] START variant=3 mode=ga_only seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:42:49] START variant=3 mode=ga_only seed=1001 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:42:49] DONE  variant=2 mode=ga_only seed=1009 best=5.00 feasible=1 iters=5000 time=2.14s
+[2026-11-22 05:42:49] START variant=3 mode=ga_only seed=1002 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:42:54] DONE  variant=3 mode=ga_only seed=1000 best=247.50 feasible=1 iters=5000 time=5.08s
+[2026-11-22 05:42:54] START variant=3 mode=ga_only seed=1003 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:42:54] DONE  variant=3 mode=ga_only seed=1001 best=427.50 feasible=1 iters=5000 time=5.16s
+[2026-11-22 05:42:54] START variant=3 mode=ga_only seed=1004 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:42:55] DONE  variant=3 mode=ga_only seed=1002 best=515.00 feasible=1 iters=5000 time=5.25s
+[2026-11-22 05:42:55] START variant=3 mode=ga_only seed=1005 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:42:59] DONE  variant=3 mode=ga_only seed=1003 best=237.50 feasible=1 iters=5000 time=5.09s
+[2026-11-22 05:42:59] START variant=3 mode=ga_only seed=1006 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:42:59] DONE  variant=3 mode=ga_only seed=1004 best=310.00 feasible=1 iters=5000 time=5.09s
+[2026-11-22 05:42:59] START variant=3 mode=ga_only seed=1007 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:00] DONE  variant=3 mode=ga_only seed=1005 best=535.00 feasible=1 iters=5000 time=5.20s
+[2026-11-22 05:43:00] START variant=3 mode=ga_only seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:04] DONE  variant=3 mode=ga_only seed=1006 best=50.00 feasible=1 iters=5000 time=4.87s
+[2026-11-22 05:43:04] START variant=3 mode=ga_only seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:04] DONE  variant=3 mode=ga_only seed=1007 best=232.50 feasible=1 iters=5000 time=5.09s
+[2026-11-22 05:43:04] START variant=3 mode=ma_basic seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:05] DONE  variant=3 mode=ga_only seed=1008 best=552.50 feasible=1 iters=5000 time=5.24s
+[2026-11-22 05:43:05] START variant=3 mode=ma_basic seed=1001 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:09] DONE  variant=3 mode=ga_only seed=1009 best=455.00 feasible=1 iters=5000 time=5.09s
+[2026-11-22 05:43:09] START variant=3 mode=ma_basic seed=1002 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:14] DONE  variant=3 mode=ma_basic seed=1000 best=50.00 feasible=1 iters=5000 time=9.39s
+[2026-11-22 05:43:14] START variant=3 mode=ma_basic seed=1003 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:14] DONE  variant=3 mode=ma_basic seed=1001 best=22.50 feasible=1 iters=5000 time=9.27s
+[2026-11-22 05:43:14] START variant=3 mode=ma_basic seed=1004 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:18] DONE  variant=3 mode=ma_basic seed=1002 best=30.00 feasible=1 iters=5000 time=9.46s
+[2026-11-22 05:43:18] START variant=3 mode=ma_basic seed=1005 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:23] DONE  variant=3 mode=ma_basic seed=1003 best=132.50 feasible=1 iters=5000 time=9.49s
+[2026-11-22 05:43:23] START variant=3 mode=ma_basic seed=1006 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:24] DONE  variant=3 mode=ma_basic seed=1004 best=65.00 feasible=1 iters=5000 time=9.41s
+[2026-11-22 05:43:24] START variant=3 mode=ma_basic seed=1007 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:28] DONE  variant=3 mode=ma_basic seed=1005 best=40.00 feasible=1 iters=5000 time=9.28s
+[2026-11-22 05:43:28] START variant=3 mode=ma_basic seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:32] DONE  variant=3 mode=ma_basic seed=1006 best=55.00 feasible=1 iters=5000 time=9.34s
+[2026-11-22 05:43:32] START variant=3 mode=ma_basic seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:43:33] DONE  variant=3 mode=ma_basic seed=1007 best=47.50 feasible=1 iters=5000 time=9.29s
+[2026-11-22 05:43:33] START variant=3 mode=ma_adaptive seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:06] START variant=3 mode=ma_basic seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:06] START variant=3 mode=ma_basic seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:06] START variant=3 mode=ma_adaptive seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:14] DONE  variant=3 mode=ma_adaptive seed=1000 best=70.00 feasible=1 iters=5000 time=8.01s
+[2026-11-22 05:46:14] START variant=3 mode=ma_adaptive seed=1001 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:15] DONE  variant=3 mode=ma_basic seed=1009 best=52.50 feasible=1 iters=5000 time=9.42s
+[2026-11-22 05:46:15] START variant=3 mode=ma_adaptive seed=1002 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:15] DONE  variant=3 mode=ma_basic seed=1008 best=102.50 feasible=1 iters=5000 time=9.48s
+[2026-11-22 05:46:15] START variant=3 mode=ma_adaptive seed=1003 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:22] DONE  variant=3 mode=ma_adaptive seed=1001 best=47.50 feasible=1 iters=5000 time=7.70s
+[2026-11-22 05:46:22] START variant=3 mode=ma_adaptive seed=1004 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:23] DONE  variant=3 mode=ma_adaptive seed=1002 best=60.00 feasible=1 iters=5000 time=7.94s
+[2026-11-22 05:46:23] DONE  variant=3 mode=ma_adaptive seed=1003 best=42.50 feasible=1 iters=5000 time=7.89s
+[2026-11-22 05:46:23] START variant=3 mode=ma_adaptive seed=1005 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:23] START variant=3 mode=ma_adaptive seed=1006 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:27] DONE  variant=3 mode=ma_adaptive seed=1005 best=0.00 feasible=1 iters=2668 time=4.26s
+[2026-11-22 05:46:27] START variant=3 mode=ma_adaptive seed=1007 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:29] DONE  variant=3 mode=ma_adaptive seed=1004 best=30.00 feasible=1 iters=5000 time=7.79s
+[2026-11-22 05:46:29] START variant=3 mode=ma_adaptive seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:31] DONE  variant=3 mode=ma_adaptive seed=1006 best=27.50 feasible=1 iters=5000 time=7.82s
+[2026-11-22 05:46:31] START variant=3 mode=ma_adaptive seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:46:35] DONE  variant=3 mode=ma_adaptive seed=1007 best=15.00 feasible=1 iters=5000 time=7.78s
+[2026-11-22 05:46:35] START variant=4 mode=ga_only seed=1000 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:46:36] DONE  variant=3 mode=ma_adaptive seed=1009 best=0.00 feasible=1 iters=2734 time=4.57s
+[2026-11-22 05:46:36] START variant=4 mode=ga_only seed=1001 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:46:37] DONE  variant=3 mode=ma_adaptive seed=1008 best=40.00 feasible=1 iters=5000 time=7.81s
+[2026-11-22 05:46:37] START variant=4 mode=ga_only seed=1002 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:46:46] DONE  variant=4 mode=ga_only seed=1000 best=2005.00 feasible=0 iters=5000 time=10.78s
+[2026-11-22 05:46:46] START variant=4 mode=ga_only seed=1003 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:46:46] DONE  variant=4 mode=ga_only seed=1001 best=1300.00 feasible=1 iters=5000 time=10.65s
+[2026-11-22 05:46:46] START variant=4 mode=ga_only seed=1004 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:46:48] DONE  variant=4 mode=ga_only seed=1002 best=1600.00 feasible=1 iters=5000 time=10.68s
+[2026-11-22 05:46:48] START variant=4 mode=ga_only seed=1005 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:46:57] DONE  variant=4 mode=ga_only seed=1003 best=1497.50 feasible=1 iters=5000 time=10.63s
+[2026-11-22 05:46:57] START variant=4 mode=ga_only seed=1006 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:46:57] DONE  variant=4 mode=ga_only seed=1004 best=1785.00 feasible=1 iters=5000 time=10.67s
+[2026-11-22 05:46:57] START variant=4 mode=ga_only seed=1007 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:46:59] DONE  variant=4 mode=ga_only seed=1005 best=1725.00 feasible=0 iters=5000 time=10.68s
+[2026-11-22 05:46:59] START variant=4 mode=ga_only seed=1008 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:47:07] DONE  variant=4 mode=ga_only seed=1006 best=1530.00 feasible=1 iters=5000 time=10.67s
+[2026-11-22 05:47:07] START variant=4 mode=ga_only seed=1009 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:47:08] DONE  variant=4 mode=ga_only seed=1007 best=1360.00 feasible=0 iters=5000 time=10.64s
+[2026-11-22 05:47:08] START variant=4 mode=ma_basic seed=1000 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:47:09] DONE  variant=4 mode=ga_only seed=1008 best=1895.00 feasible=1 iters=5000 time=10.78s
+[2026-11-22 05:47:09] START variant=4 mode=ma_basic seed=1001 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:47:18] DONE  variant=4 mode=ga_only seed=1009 best=1602.50 feasible=1 iters=5000 time=10.64s
+[2026-11-22 05:47:18] START variant=4 mode=ma_basic seed=1002 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:47:32] DONE  variant=4 mode=ma_basic seed=1000 best=735.00 feasible=1 iters=5000 time=24.01s
+[2026-11-22 05:47:32] START variant=4 mode=ma_basic seed=1003 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:47:33] DONE  variant=4 mode=ma_basic seed=1001 best=850.00 feasible=1 iters=5000 time=23.92s
+[2026-11-22 05:47:33] START variant=4 mode=ma_basic seed=1004 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:47:42] DONE  variant=4 mode=ma_basic seed=1002 best=780.00 feasible=1 iters=5000 time=23.83s
+[2026-11-22 05:47:42] START variant=4 mode=ma_basic seed=1005 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:47:56] DONE  variant=4 mode=ma_basic seed=1003 best=1040.00 feasible=1 iters=5000 time=24.02s
+[2026-11-22 05:47:58] DONE  variant=4 mode=ma_basic seed=1004 best=1025.00 feasible=1 iters=5000 time=24.12s
+[2026-11-22 05:48:06] DONE  variant=4 mode=ma_basic seed=1005 best=1132.50 feasible=1 iters=5000 time=23.85s
+[2026-11-22 05:48:09] START variant=4 mode=ma_basic seed=1007 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:48:09] START variant=4 mode=ma_basic seed=1008 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:48:09] START variant=4 mode=ma_basic seed=1006 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:48:33] DONE  variant=4 mode=ma_basic seed=1006 best=635.00 feasible=1 iters=5000 time=23.85s
+[2026-11-22 05:48:33] START variant=4 mode=ma_basic seed=1009 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:48:33] DONE  variant=4 mode=ma_basic seed=1008 best=1125.00 feasible=1 iters=5000 time=24.20s
+[2026-11-22 05:48:33] START variant=4 mode=ma_adaptive seed=1000 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:48:33] DONE  variant=4 mode=ma_basic seed=1007 best=1237.50 feasible=1 iters=5000 time=24.43s
+[2026-11-22 05:48:33] START variant=4 mode=ma_adaptive seed=1001 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:48:53] DONE  variant=4 mode=ma_adaptive seed=1001 best=925.00 feasible=1 iters=5000 time=19.81s
+[2026-11-22 05:48:53] START variant=4 mode=ma_adaptive seed=1002 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:48:53] DONE  variant=4 mode=ma_adaptive seed=1000 best=952.50 feasible=1 iters=5000 time=20.16s
+[2026-11-22 05:48:53] START variant=4 mode=ma_adaptive seed=1003 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:48:57] DONE  variant=4 mode=ma_basic seed=1009 best=972.50 feasible=1 iters=5000 time=24.13s
+[2026-11-22 05:48:57] START variant=4 mode=ma_adaptive seed=1004 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:49:13] DONE  variant=4 mode=ma_adaptive seed=1002 best=830.00 feasible=1 iters=5000 time=20.00s
+[2026-11-22 05:49:13] START variant=4 mode=ma_adaptive seed=1005 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:49:14] DONE  variant=4 mode=ma_adaptive seed=1003 best=1185.00 feasible=1 iters=5000 time=20.33s
+[2026-11-22 05:49:14] START variant=4 mode=ma_adaptive seed=1006 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:49:17] DONE  variant=4 mode=ma_adaptive seed=1004 best=680.00 feasible=1 iters=5000 time=19.89s
+[2026-11-22 05:49:17] START variant=4 mode=ma_adaptive seed=1007 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:49:33] DONE  variant=4 mode=ma_adaptive seed=1005 best=755.00 feasible=1 iters=5000 time=19.57s
+[2026-11-22 05:49:33] START variant=4 mode=ma_adaptive seed=1008 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:49:33] DONE  variant=4 mode=ma_adaptive seed=1006 best=692.50 feasible=1 iters=5000 time=19.66s
+[2026-11-22 05:49:33] START variant=4 mode=ma_adaptive seed=1009 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:49:37] DONE  variant=4 mode=ma_adaptive seed=1007 best=860.00 feasible=1 iters=5000 time=19.72s
+[2026-11-22 05:49:37] START variant=3 mode=ma_fixed015 seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:49:44] DONE  variant=3 mode=ma_fixed015 seed=1000 best=100.00 feasible=1 iters=5000 time=7.22s
+[2026-11-22 05:49:44] START variant=3 mode=ma_fixed015 seed=1001 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:49:51] DONE  variant=3 mode=ma_fixed015 seed=1001 best=47.50 feasible=1 iters=5000 time=7.09s
+[2026-11-22 05:49:51] START variant=3 mode=ma_fixed015 seed=1002 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:49:53] DONE  variant=4 mode=ma_adaptive seed=1008 best=825.00 feasible=1 iters=5000 time=19.73s
+[2026-11-22 05:49:53] START variant=3 mode=ma_fixed015 seed=1003 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:49:53] DONE  variant=4 mode=ma_adaptive seed=1009 best=990.00 feasible=1 iters=5000 time=20.00s
+[2026-11-22 05:49:53] START variant=3 mode=ma_fixed015 seed=1004 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:49:58] DONE  variant=3 mode=ma_fixed015 seed=1002 best=32.50 feasible=1 iters=5000 time=7.05s
+[2026-11-22 05:49:58] START variant=3 mode=ma_fixed015 seed=1005 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:00] DONE  variant=3 mode=ma_fixed015 seed=1003 best=17.50 feasible=1 iters=5000 time=6.99s
+[2026-11-22 05:50:01] DONE  variant=3 mode=ma_fixed015 seed=1004 best=45.00 feasible=1 iters=5000 time=7.08s
+[2026-11-22 05:50:05] DONE  variant=3 mode=ma_fixed015 seed=1005 best=120.00 feasible=1 iters=5000 time=7.11s
+[2026-11-22 05:50:10] START variant=3 mode=ma_fixed015 seed=1007 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:10] START variant=3 mode=ma_fixed015 seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:10] START variant=3 mode=ma_fixed015 seed=1006 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:17] DONE  variant=3 mode=ma_fixed015 seed=1007 best=55.00 feasible=1 iters=5000 time=7.03s
+[2026-11-22 05:50:17] START variant=3 mode=ma_fixed015 seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:17] DONE  variant=3 mode=ma_fixed015 seed=1006 best=25.00 feasible=1 iters=5000 time=7.10s
+[2026-11-22 05:50:17] START variant=3 mode=ma_fixed060 seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:17] DONE  variant=3 mode=ma_fixed015 seed=1008 best=37.50 feasible=1 iters=5000 time=7.17s
+[2026-11-22 05:50:17] START variant=3 mode=ma_fixed060 seed=1001 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:24] DONE  variant=3 mode=ma_fixed015 seed=1009 best=125.00 feasible=1 iters=5000 time=7.30s
+[2026-11-22 05:50:25] START variant=3 mode=ma_fixed060 seed=1002 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:31] DONE  variant=3 mode=ma_fixed060 seed=1000 best=7.50 feasible=1 iters=5000 time=13.33s
+[2026-11-22 05:50:31] START variant=3 mode=ma_fixed060 seed=1003 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:31] DONE  variant=3 mode=ma_fixed060 seed=1001 best=27.50 feasible=1 iters=5000 time=13.38s
+[2026-11-22 05:50:31] START variant=3 mode=ma_fixed060 seed=1004 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:38] DONE  variant=3 mode=ma_fixed060 seed=1002 best=27.50 feasible=1 iters=5000 time=13.44s
+[2026-11-22 05:50:38] START variant=3 mode=ma_fixed060 seed=1005 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:44] DONE  variant=3 mode=ma_fixed060 seed=1003 best=17.50 feasible=1 iters=5000 time=13.35s
+[2026-11-22 05:50:44] START variant=3 mode=ma_fixed060 seed=1006 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:44] DONE  variant=3 mode=ma_fixed060 seed=1004 best=45.00 feasible=1 iters=5000 time=13.43s
+[2026-11-22 05:50:44] START variant=3 mode=ma_fixed060 seed=1007 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:51] DONE  variant=3 mode=ma_fixed060 seed=1005 best=7.50 feasible=1 iters=5000 time=13.43s
+[2026-11-22 05:50:51] START variant=3 mode=ma_fixed060 seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:53] DONE  variant=3 mode=ma_fixed060 seed=1007 best=0.00 feasible=1 iters=3454 time=9.16s
+[2026-11-22 05:50:53] START variant=3 mode=ma_fixed060 seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:50:58] DONE  variant=3 mode=ma_fixed060 seed=1006 best=42.50 feasible=1 iters=5000 time=13.60s
+[2026-11-22 05:50:58] START variant=3 mode=ma_fixed100 seed=1000 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:05] DONE  variant=3 mode=ma_fixed060 seed=1008 best=57.50 feasible=1 iters=5000 time=13.57s
+[2026-11-22 05:51:05] START variant=3 mode=ma_fixed100 seed=1001 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:07] DONE  variant=3 mode=ma_fixed060 seed=1009 best=10.00 feasible=1 iters=5000 time=13.43s
+[2026-11-22 05:51:07] START variant=3 mode=ma_fixed100 seed=1002 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:16] DONE  variant=3 mode=ma_fixed100 seed=1000 best=2.50 feasible=1 iters=5000 time=18.38s
+[2026-11-22 05:51:16] START variant=3 mode=ma_fixed100 seed=1003 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:23] DONE  variant=3 mode=ma_fixed100 seed=1001 best=5.00 feasible=1 iters=5000 time=18.33s
+[2026-11-22 05:51:23] START variant=3 mode=ma_fixed100 seed=1004 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:25] DONE  variant=3 mode=ma_fixed100 seed=1002 best=2.50 feasible=1 iters=5000 time=18.34s
+[2026-11-22 05:51:25] START variant=3 mode=ma_fixed100 seed=1005 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:28] DONE  variant=3 mode=ma_fixed100 seed=1004 best=0.00 feasible=1 iters=1360 time=4.97s
+[2026-11-22 05:51:28] START variant=3 mode=ma_fixed100 seed=1006 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:34] DONE  variant=3 mode=ma_fixed100 seed=1003 best=10.00 feasible=1 iters=5000 time=18.19s
+[2026-11-22 05:51:34] START variant=3 mode=ma_fixed100 seed=1007 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:38] DONE  variant=3 mode=ma_fixed100 seed=1007 best=0.00 feasible=1 iters=994 time=3.59s
+[2026-11-22 05:51:38] START variant=3 mode=ma_fixed100 seed=1008 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:44] DONE  variant=3 mode=ma_fixed100 seed=1005 best=65.00 feasible=1 iters=5000 time=18.51s
+[2026-11-22 05:51:44] START variant=3 mode=ma_fixed100 seed=1009 V=250 L=35 G=25 A=15 max_iter=5000
+[2026-11-22 05:51:47] DONE  variant=3 mode=ma_fixed100 seed=1006 best=27.50 feasible=1 iters=5000 time=18.49s
+[2026-11-22 05:51:47] START variant=4 mode=ma_fixed015 seed=1000 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:51:56] DONE  variant=3 mode=ma_fixed100 seed=1008 best=22.50 feasible=1 iters=5000 time=18.32s
+[2026-11-22 05:51:59] DONE  variant=3 mode=ma_fixed100 seed=1009 best=0.00 feasible=1 iters=4253 time=15.53s
+[2026-11-22 05:52:04] DONE  variant=4 mode=ma_fixed015 seed=1000 best=590.00 feasible=1 iters=5000 time=17.15s
+[2026-11-22 05:52:07] START variant=4 mode=ma_fixed015 seed=1003 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:52:07] START variant=4 mode=ma_fixed015 seed=1002 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:52:07] START variant=4 mode=ma_fixed015 seed=1001 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:52:25] DONE  variant=4 mode=ma_fixed015 seed=1003 best=1185.00 feasible=1 iters=5000 time=17.87s
+[2026-11-22 05:52:25] START variant=4 mode=ma_fixed015 seed=1004 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:52:25] DONE  variant=4 mode=ma_fixed015 seed=1002 best=1120.00 feasible=1 iters=5000 time=17.96s
+[2026-11-22 05:52:25] START variant=4 mode=ma_fixed015 seed=1005 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:52:26] DONE  variant=4 mode=ma_fixed015 seed=1001 best=1537.50 feasible=1 iters=5000 time=18.21s
+[2026-11-22 05:52:26] START variant=4 mode=ma_fixed015 seed=1006 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:52:43] DONE  variant=4 mode=ma_fixed015 seed=1004 best=902.50 feasible=1 iters=5000 time=17.75s
+[2026-11-22 05:52:43] START variant=4 mode=ma_fixed015 seed=1007 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:52:43] DONE  variant=4 mode=ma_fixed015 seed=1005 best=1307.50 feasible=0 iters=5000 time=18.06s
+[2026-11-22 05:52:43] START variant=4 mode=ma_fixed015 seed=1008 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:52:43] DONE  variant=4 mode=ma_fixed015 seed=1006 best=1120.00 feasible=1 iters=5000 time=17.88s
+[2026-11-22 05:52:43] START variant=4 mode=ma_fixed015 seed=1009 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:53:01] DONE  variant=4 mode=ma_fixed015 seed=1007 best=790.00 feasible=1 iters=5000 time=17.72s
+[2026-11-22 05:53:01] START variant=4 mode=ma_fixed060 seed=1000 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:53:01] DONE  variant=4 mode=ma_fixed015 seed=1008 best=1172.50 feasible=1 iters=5000 time=18.03s
+[2026-11-22 05:53:01] START variant=4 mode=ma_fixed060 seed=1001 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:53:02] DONE  variant=4 mode=ma_fixed015 seed=1009 best=1302.50 feasible=1 iters=5000 time=18.09s
+[2026-11-22 05:53:02] START variant=4 mode=ma_fixed060 seed=1002 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:53:36] DONE  variant=4 mode=ma_fixed060 seed=1000 best=810.00 feasible=1 iters=5000 time=35.65s
+[2026-11-22 05:53:36] START variant=4 mode=ma_fixed060 seed=1003 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:53:36] DONE  variant=4 mode=ma_fixed060 seed=1001 best=520.00 feasible=1 iters=5000 time=35.06s
+[2026-11-22 05:53:37] START variant=4 mode=ma_fixed060 seed=1004 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:53:37] DONE  variant=4 mode=ma_fixed060 seed=1002 best=840.00 feasible=1 iters=5000 time=35.80s
+[2026-11-22 05:53:37] START variant=4 mode=ma_fixed060 seed=1005 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:54:12] DONE  variant=4 mode=ma_fixed060 seed=1004 best=755.00 feasible=1 iters=5000 time=35.45s
+[2026-11-22 05:54:12] DONE  variant=4 mode=ma_fixed060 seed=1003 best=780.00 feasible=1 iters=5000 time=35.60s
+[2026-11-22 05:54:13] DONE  variant=4 mode=ma_fixed060 seed=1005 best=825.00 feasible=1 iters=5000 time=35.45s
+[2026-11-22 05:54:16] START variant=4 mode=ma_fixed060 seed=1006 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:54:16] START variant=4 mode=ma_fixed060 seed=1007 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:54:16] START variant=4 mode=ma_fixed060 seed=1008 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:54:50] DONE  variant=4 mode=ma_fixed060 seed=1008 best=295.00 feasible=1 iters=5000 time=34.75s
+[2026-11-22 05:54:50] START variant=4 mode=ma_fixed060 seed=1009 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:54:51] DONE  variant=4 mode=ma_fixed060 seed=1007 best=865.00 feasible=1 iters=5000 time=35.60s
+[2026-11-22 05:54:51] START variant=4 mode=ma_fixed100 seed=1000 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:54:51] DONE  variant=4 mode=ma_fixed060 seed=1006 best=867.50 feasible=1 iters=5000 time=35.72s
+[2026-11-22 05:54:51] START variant=4 mode=ma_fixed100 seed=1001 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:55:26] DONE  variant=4 mode=ma_fixed060 seed=1009 best=955.00 feasible=1 iters=5000 time=35.98s
+[2026-11-22 05:55:26] START variant=4 mode=ma_fixed100 seed=1002 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:55:40] DONE  variant=4 mode=ma_fixed100 seed=1001 best=435.00 feasible=1 iters=5000 time=49.02s
+[2026-11-22 05:55:40] START variant=4 mode=ma_fixed100 seed=1003 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:55:42] DONE  variant=4 mode=ma_fixed100 seed=1000 best=1055.00 feasible=1 iters=5000 time=50.52s
+[2026-11-22 05:55:42] START variant=4 mode=ma_fixed100 seed=1004 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:56:15] DONE  variant=4 mode=ma_fixed100 seed=1002 best=295.00 feasible=1 iters=5000 time=48.74s
+[2026-11-22 05:56:29] DONE  variant=4 mode=ma_fixed100 seed=1003 best=352.50 feasible=1 iters=5000 time=48.80s
+[2026-11-22 05:56:31] DONE  variant=4 mode=ma_fixed100 seed=1004 best=702.50 feasible=1 iters=5000 time=49.44s
+[2026-11-22 05:56:34] START variant=4 mode=ma_fixed100 seed=1007 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:56:34] START variant=4 mode=ma_fixed100 seed=1005 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:56:34] START variant=4 mode=ma_fixed100 seed=1006 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:57:23] DONE  variant=4 mode=ma_fixed100 seed=1006 best=420.00 feasible=1 iters=5000 time=49.23s
+[2026-11-22 05:57:23] START variant=4 mode=ma_fixed100 seed=1008 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:57:24] DONE  variant=4 mode=ma_fixed100 seed=1005 best=735.00 feasible=1 iters=5000 time=49.69s
+[2026-11-22 05:57:24] START variant=4 mode=ma_fixed100 seed=1009 V=500 L=60 G=40 A=20 max_iter=5000
+[2026-11-22 05:57:24] DONE  variant=4 mode=ma_fixed100 seed=1007 best=882.50 feasible=1 iters=5000 time=49.88s
+[2026-11-22 05:58:12] DONE  variant=4 mode=ma_fixed100 seed=1008 best=737.50 feasible=1 iters=5000 time=49.20s
+[2026-11-22 05:58:13] DONE  variant=4 mode=ma_fixed100 seed=1009 best=695.00 feasible=1 iters=5000 time=49.23s

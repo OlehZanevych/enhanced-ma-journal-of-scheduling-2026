@@ -1,111 +1,107 @@
-# Enhanced Memetic Algorithm for University Course Timetabling
+# Adaptive Memetic Algorithm for University Course Timetabling
 
-C++ implementation of an enhanced Memetic Algorithm (MA) for the University Course Timetabling Problem (UCTP), with multi-seed experimental framework and statistical analysis.
+C++ implementation of the genetic / memetic algorithms, data generator, experiment pipeline
+and statistical analysis accompanying the article *"Adaptive Memetic Algorithm with
+Multi-Neighbourhood Local Search for University Course Timetabling"* (submitted to
+*Mathematical Modeling and Computing*).
 
 ## Problem
 
-The UCTP assigns courses to timeslots and rooms while satisfying:
+Classes (requirements) are assigned a day, a period, a room and — for fortnightly classes —
+a week parity (numerator / denominator) of a two-week cycle.
 
-- **Hard constraints**: no lecturer, student group, or room double-booked at the same timeslot
-- **Soft constraints**: minimize idle time gaps (windows) in lecturer and student daily schedules
+- **Hard constraints** (H1–H3): no lecturer, student group or room is used by two classes that
+  are held at the same day and period in the same week. Two fortnightly classes of opposite
+  parity never conflict.
+- **Soft constraints** (S4–S5): idle periods (windows) in the daily timetables of lecturers and
+  groups, computed separately for each week on the *set* of occupied periods.
 
-The objective function is a weighted penalty: f(σ) = Σ βᵢΠᵢ(σ)^αᵢ, where Πᵢ counts violations for constraint i.
+The objective is the mean of the two weekly objectives:
+
+```
+f = 1/2 Σ_w [ 150 Σ_ℓ C_ℓw² + 100 Σ_g C_gw² + 50 Σ_a C_aw² + 5 Σ_ℓ,d W_ℓdw² + 20 Σ_g,d W_gdw² ]
+```
+
+where `C_ew` is the number of conflicting class pairs of entity `e` in week `w` and `W_edw` the
+number of windows of entity `e` on day `d` in week `w`. `f = 0` certifies a proven optimum.
 
 ## Algorithm
 
-Three modes are compared:
-
-| Mode | Description |
+| Mode (id) | Description |
 |---|---|
-| `ga_only` | Baseline GA: 3-parent crossover, adaptive mutation, tournament selection, elitism, restart |
-| `ma_basic` | GA + fixed-rate local search (30% of mutants per iteration) |
-| `ma_adaptive` | GA + adaptive LS probability (increases on improvement, decays otherwise) |
+| `ga_only` (0) | GA: three-parent crossover, mutation of the worst genes, elitist tournament survivor selection, restarts |
+| `ma_basic` (1) | GA + local search on a fixed fraction `p_LS = 0.30` of the mutants |
+| `ma_adaptive` (2) | GA + local search with adaptive `p_LS` (init 0.30, +0.06 after an improvement of the best-so-far, −0.01 otherwise, bounds [0.15, 1.0], reset to 0.30 at restarts) |
+| `ma_fixed015/060/100` (3/4/5) | ablation: fixed `p_LS` = 0.15 / 0.60 / 1.00 |
 
-### Local search features
+All memetic modes use identical local-search settings. Local search (`src/local_search.h`):
 
-- **Two-phase design**: Phase 1 repairs hard constraint violations (overlap repair with 3 neighbourhoods: reassign, swap, chain move). Phase 2 reduces window gaps (limited to a few moves per call to leave work for the GA).
-- **Simulated annealing acceptance** within overlap repair to escape local optima
-- **Tabu mechanism** to prevent cycling
-- **Selective application**: LS is applied to the worst-scoring mutants, preserving diversity in better individuals
-
-### Test instances
-
-Five problem scales with increasing constraint tightness:
-
-| Variant | V (classes) | L (lecturers) | G (groups) | A (rooms) | Room utilization |
-|---|---|---|---|---|---|
-| 0 | 30 | 8 | 6 | 5 | 20% |
-| 1 | 60 | 12 | 10 | 8 | 25% |
-| 2 | 120 | 20 | 15 | 10 | 40% |
-| 3 | 250 | 35 | 25 | 15 | 56% |
-| 4 | 500 | 60 | 40 | 20 | 83% |
+- **Phase 1 – conflict repair** (week-aware): N1 reassignment (strictly improving, tabu-aware),
+  N2 two-step ejection chain (strictly improving), N3 swap with simulated-annealing acceptance
+  (T0 = 10, cooling 0.92 per Phase-1 iteration); FIFO tabu list of 7 vacated placements; returns
+  the visited state with the smallest total overlap.
+- **Phase 2 – bounded window reduction**: at most 5 attempts on feasible schedules; only
+  relocations with a strictly negative exact change of the weighted soft cost are accepted.
+- **Selective application**: LS is applied to the `max(1, floor(p_LS · 20))` highest-penalty
+  mutants of each generation (20 mutants = one per parent; no cap).
 
 ## Project structure
 
 ```
 ├── src/
-│   ├── types.h            # Timetable model (Gene, Schedule, Problem)
-│   ├── fitness.h           # Objective function and ScheduleIndex
-│   ├── local_search.h      # Multi-neighbourhood LS with SA + tabu
-│   ├── ma.h                # Memetic Algorithm main loop
-│   ├── schedule.cpp        # Experiment driver
-│   └── generate.cpp        # Test data generator
+│   ├── types.h            # timetable model (Gene, Schedule, Problem, week masks)
+│   ├── fitness.h          # week-aware ScheduleIndex, objective, local surrogate
+│   ├── local_search.h     # two-phase multi-neighbourhood LS
+│   ├── ma.h               # GA / MA main loop
+│   ├── schedule.cpp       # experiment driver
+│   └── generate.cpp       # deterministic test-data generator
+├── tests/
+│   ├── test_main.cpp            # unit tests (objective, index, LS, operators, restart rule)
+│   ├── eval_schedule.cpp        # prints the C++ objective of a schedule CSV
+│   └── crosscheck_evaluator.py  # C++ evaluator vs independent Python reference
 ├── scripts/
-│   ├── run_experiments.sh  # Full experiment pipeline (build → generate → run → analyze)
-│   └── analyze_results.py  # Statistical analysis (mean±std, Wilcoxon tests)
+│   ├── run_experiments.sh  # full pipeline: build → tests → data → runs → analysis
+│   ├── run_pending.sh      # resumable runner used by run_experiments.sh
+│   ├── reference_eval.py   # independent Python implementation of the objective
+│   └── analyze_results.py  # validation, statistics, PGF figures
+├── data/variant{0..4}/     # generated instances (meta.csv, requirements.csv)
+├── results/                # outputs of the experiments reported in the article
 ├── CMakeLists.txt
-└── .gitignore
+└── LICENSE                 # MIT License
 ```
 
-Generated at runtime (gitignored):
-```
-├── build/                  # Compiled binaries
-├── data/                   # Generated test instances
-│   └── variant{0..4}/     # meta.csv + requirements.csv per variant
-└── results/                # Experiment outputs
-    ├── v{0..4}_{mode}/
-    │   └── seed{N}/       # iterations.csv, summary.csv, schedule.csv
-    ├── analysis.csv        # Machine-readable statistics
-    ├── analysis.txt        # Human-readable report with Wilcoxon tests
-    └── run.log             # Full experiment log
-```
+`results/v<k>_<mode>/seed<N>/` contains `iterations.csv` (per-generation log, including the
+`p_LS` used and the number of LS calls), `summary.csv` (final objective, components,
+feasibility, LS statistics) and `schedule.csv`. `results/analysis.txt|json` and
+`results/figures/*.pgf` are produced by the analysis script; `results/manifest.txt` records the
+environment.
 
 ## Building and running
 
-### Prerequisites
-
-- C++17 compiler (clang++ or g++)
-- Python 3 (for analysis script, no external dependencies)
-
-### Quick start
+Prerequisites: a C++17 compiler (g++ or clang++), Python 3 with NumPy.
 
 ```bash
-# Run all experiments (5 variants × 3 modes × 25 seeds = 375 runs)
-./scripts/run_experiments.sh
+# full pipeline (deletes and recreates results/): 210 runs, 3 in parallel
+./scripts/run_experiments.sh 3
+
+# manual use
+g++ -std=c++17 -O3 -I src -o build/schedule src/schedule.cpp
+build/schedule <variant 0-4> <mode 0-5> <seed> [data_dir] [results_dir] [max_iter]
+python3 scripts/analyze_results.py results data
 ```
 
-This builds the executables, generates test data, runs all experiments, and produces the statistical analysis. Expected runtime: ~2 hours.
+The experiments reported in the article (5 instances × 3 modes × 10 seeds, plus the fixed-rate
+ablation on instances 3–4) were run in the following environment (also recorded in
+`results/manifest.txt`):
 
-### Manual usage
-
-```bash
-# Build
-mkdir -p build
-clang++ -std=c++17 -O2 -Wall -I src -o build/generate src/generate.cpp
-clang++ -std=c++17 -O3 -Wall -I src -o build/schedule src/schedule.cpp
-
-# Generate test data
-build/generate data
-
-# Run a single experiment
-build/schedule <variant 0-4> <mode 0-2> <seed> [data_dir] [results_dir]
-# Example: variant 2, ma_adaptive, seed 1000
-build/schedule 2 2 1000 data results
-
-# Analyze results
-python3 scripts/analyze_results.py results
-```
+| Item | Value |
+|---|---|
+| OS | Ubuntu 22.04.5 LTS (Linux 6.8.0, aarch64) virtual machine |
+| Virtual hardware | 4 vCPUs, 4 GB RAM |
+| Compiler | g++ 11.4.0, `-std=c++17 -O3` |
+| Analysis | Python 3.10.12, NumPy 2.2.6 |
+| Execution | single-threaded runs, 3 executed concurrently |
 
 ## License
 
-This code accompanies a scientific article. See the article for full algorithmic details.
+Released under the MIT License; see [LICENSE](LICENSE).

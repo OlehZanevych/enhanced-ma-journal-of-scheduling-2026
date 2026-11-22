@@ -1,4 +1,4 @@
-// generate.cpp — generates 5 realistic UCTP input variants
+// generate.cpp — generates the 5 synthetic UCTP input variants
 // Fixed infrastructure (rooms, days, slots), growing academic load
 #include "types.h"
 #include <cstdio>
@@ -8,11 +8,13 @@
 #include <algorithm>
 #include <cmath>
 #include <numeric>
+#include <filesystem>
+#include <cstdlib>
 
 static void write_variant(int variant, int V, int L, int G, int A,
                           int days, int slots, const std::string& base_dir) {
     std::string dir = base_dir + "/variant" + std::to_string(variant);
-    system(("mkdir -p " + dir).c_str());
+    std::filesystem::create_directories(dir);
 
     std::mt19937 rng(42 + variant);
     int total_ts = days * slots; // 30
@@ -35,6 +37,10 @@ static void write_variant(int variant, int V, int L, int G, int A,
             // Fallback: any lecturer under max
             for (int l = 0; l < L; ++l)
                 if (lec_load[l] < max_lec_load) candidates.push_back(l);
+        }
+        if (candidates.empty()) {
+            fprintf(stderr, "ERROR: lecturer capacity exhausted (variant %d)\n", variant);
+            exit(1);
         }
         int l = candidates[rng() % candidates.size()];
         req_lec[i] = l;
@@ -65,10 +71,16 @@ static void write_variant(int variant, int V, int L, int G, int A,
             gs.push_back(g);
             grp_load[g]++;
         }
+        if (gs.empty()) {
+            fprintf(stderr, "ERROR: group capacity exhausted (variant %d)\n", variant);
+            exit(1);
+        }
         req_groups[i] = gs;
     }
 
-    // ── Frequency: ~65% weekly, ~20% numerator, ~15% denominator ────────
+    // ── Periodicity: ~65% weekly, ~35% fortnightly. For a fortnightly class
+    // the file also stores an INITIAL parity (numerator : denominator =
+    // 20 : 15); the solver treats parity as a decision variable.
     std::discrete_distribution<> freq_dist({65, 20, 15});
     std::vector<int> req_freq(V);
     for (int i = 0; i < V; ++i)
@@ -98,10 +110,14 @@ static void write_variant(int variant, int V, int L, int G, int A,
     // Print statistics
     int max_ll = *std::max_element(lec_load.begin(), lec_load.end());
     int max_gl = *std::max_element(grp_load.begin(), grp_load.end());
-    double util = 100.0 * V / (days * slots * A);
-    printf("Variant %d: V=%-4d L=%-3d G=%-3d A=%-3d  "
-           "room_util=%.0f%%  max_lec=%d/%d(%.0f%%)  max_grp=%d/%d(%.0f%%)\n",
-           variant, V, L, G, A, util,
+    double util = 100.0 * V / (days * slots * A);   // nominal (all weekly)
+    int n_weekly = 0;
+    for (int i = 0; i < V; ++i) n_weekly += req_freq[i] == 0;
+    // actual mean room-period occupancy over the two-week cycle
+    double util2 = 100.0 * (2.0 * n_weekly + (V - n_weekly)) / (2.0 * days * slots * A);
+    printf("Variant %d: V=%-4d L=%-3d G=%-3d A=%-3d weekly=%d fortnightly=%d  "
+           "nominal_util=%.0f%%  two_week_util=%.1f%%  max_lec=%d/%d(%.0f%%)  max_grp=%d/%d(%.0f%%)\n",
+           variant, V, L, G, A, n_weekly, V - n_weekly, util, util2,
            max_ll, total_ts, 100.0*max_ll/total_ts,
            max_gl, total_ts, 100.0*max_gl/total_ts);
 }

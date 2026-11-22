@@ -1,178 +1,260 @@
 #pragma once
+// fitness.h — two-week objective function and the ScheduleIndex.
+//
+// The objective is the mean of the two weekly objectives of the timetable
+// realised in week 1 (weekly + numerator classes) and week 2 (weekly +
+// denominator classes):
+//
+//   f(σ) = 1/2 Σ_{w=1,2} [ β1 Σ_ℓ C_{ℓ,w}^2 + β2 Σ_g C_{g,w}^2 + β3 Σ_a C_{a,w}^2
+//                        + β4 Σ_{ℓ,d} W_{ℓ,d,w}^2 + β5 Σ_{g,d} W_{g,d,w}^2 ]
+//
+// where C_{e,w} is the number of unordered pairs of classes of entity e that
+// are held at the same (day, period) in week w, and W_{e,d,w} is the number of
+// idle periods (windows) between the first and the last occupied period of
+// entity e on day d in week w (computed on the SET of occupied periods).
 #include "types.h"
+#include <algorithm>
 #include <cmath>
 #include <vector>
-#include <algorithm>
 
-// Objective weights and exponents (same as previous article for comparability)
 static constexpr double B1 = 150, B2 = 100, B3 = 50, B4 = 5, B5 = 20;
-static constexpr double A1 = 2,   A2 = 2,   A3 = 2,  A4 = 2, A5 = 2;
 
-inline double freq_weight(Freq f) { return f == Freq::Weekly ? 1.0 : 0.5; }
+// Per-component breakdown of the objective (weighted values) together with
+// unweighted counts used for reporting.
+struct Components {
+    double h1 = 0, h2 = 0, h3 = 0, s4 = 0, s5 = 0;   // weighted, week-averaged
+    long   conflict_pairs = 0;   // Σ_w Σ_e C_{e,w}   (lecturer + group + room)
+    long   lec_windows = 0;      // Σ_w Σ_{ℓ,d} W_{ℓ,d,w}
+    long   grp_windows = 0;      // Σ_w Σ_{g,d} W_{g,d,w}
+    double total() const { return h1 + h2 + h3 + s4 + s5; }
+    bool   feasible() const { return conflict_pairs == 0; }
+};
 
-inline bool time_conflict(const Gene& a, const Gene& b) {
-    if (a.day != b.day || a.slot != b.slot) return false;
-    if (a.freq == Freq::Weekly || b.freq == Freq::Weekly) return true;
-    return a.freq == b.freq;
-}
-
-// ── Bucket index for O(1) conflict lookups ──────────────────────────────────
+// ── Bucket index ────────────────────────────────────────────────────────────
+// For every entity (lecturer, group, room) and linear timeslot τ = d·n_S + s
+// the index keeps
+//   * the list of genes placed there (any week pattern), and
+//   * the number of classes held there in each of the two weeks.
+// All conflict and window queries are week-aware.
 struct ScheduleIndex {
     const Problem& p;
     int DS;
 
-    std::vector<std::vector<std::vector<int>>> lec_slot;
-    std::vector<std::vector<std::vector<int>>> grp_slot;
-    std::vector<std::vector<std::vector<int>>> room_slot;
-    std::vector<std::vector<std::vector<int>>> lec_day;
-    std::vector<std::vector<std::vector<int>>> grp_day;
+    std::vector<std::vector<int>> lec_slot, grp_slot, room_slot;   // [e*DS+τ]
+    std::vector<int> lec_cnt, grp_cnt, room_cnt;                   // [(e*DS+τ)*2+w]
 
     explicit ScheduleIndex(const Problem& prob)
         : p(prob), DS(prob.days * prob.slots) {
-        lec_slot .assign(p.L, std::vector<std::vector<int>>(DS));
-        grp_slot .assign(p.G, std::vector<std::vector<int>>(DS));
-        room_slot.assign(p.A, std::vector<std::vector<int>>(DS));
-        lec_day  .assign(p.L, std::vector<std::vector<int>>(p.days));
-        grp_day  .assign(p.G, std::vector<std::vector<int>>(p.days));
+        lec_slot .assign((size_t)p.L * DS, {});
+        grp_slot .assign((size_t)p.G * DS, {});
+        room_slot.assign((size_t)p.A * DS, {});
+        lec_cnt  .assign((size_t)p.L * DS * NUM_WEEKS, 0);
+        grp_cnt  .assign((size_t)p.G * DS * NUM_WEEKS, 0);
+        room_cnt .assign((size_t)p.A * DS * NUM_WEEKS, 0);
+    }
+
+    int ts(int d, int s) const { return d * p.slots + s; }
+    int cell(int e, int t) const { return e * DS + t; }
+    int cnt_idx(int e, int t, int w) const { return (e * DS + t) * NUM_WEEKS + w; }
+
+    void clear() {
+        for (auto& b : lec_slot)  b.clear();
+        for (auto& b : grp_slot)  b.clear();
+        for (auto& b : room_slot) b.clear();
+        std::fill(lec_cnt.begin(),  lec_cnt.end(),  0);
+        std::fill(grp_cnt.begin(),  grp_cnt.end(),  0);
+        std::fill(room_cnt.begin(), room_cnt.end(), 0);
+    }
+
+    void insert(int i, const Gene& g) {
+        const int t = ts(g.day, g.slot), m = week_mask(g.freq);
+        const int l = p.req_lecturer[g.req];
+        lec_slot[cell(l, t)].push_back(i);
+        room_slot[cell(g.room, t)].push_back(i);
+        for (int gr : p.req_groups[g.req]) grp_slot[cell(gr, t)].push_back(i);
+        for (int w = 0; w < NUM_WEEKS; ++w) {
+            if (!(m >> w & 1)) continue;
+            ++lec_cnt[cnt_idx(l, t, w)];
+            ++room_cnt[cnt_idx(g.room, t, w)];
+            for (int gr : p.req_groups[g.req]) ++grp_cnt[cnt_idx(gr, t, w)];
+        }
+    }
+
+    void remove(int i, const Gene& g) {
+        const int t = ts(g.day, g.slot), m = week_mask(g.freq);
+        const int l = p.req_lecturer[g.req];
+        auto rm = [](std::vector<int>& v, int x) {
+            auto it = std::find(v.begin(), v.end(), x);
+            *it = v.back(); v.pop_back();
+        };
+        rm(lec_slot[cell(l, t)], i);
+        rm(room_slot[cell(g.room, t)], i);
+        for (int gr : p.req_groups[g.req]) rm(grp_slot[cell(gr, t)], i);
+        for (int w = 0; w < NUM_WEEKS; ++w) {
+            if (!(m >> w & 1)) continue;
+            --lec_cnt[cnt_idx(l, t, w)];
+            --room_cnt[cnt_idx(g.room, t, w)];
+            for (int gr : p.req_groups[g.req]) --grp_cnt[cnt_idx(gr, t, w)];
+        }
     }
 
     void build(const Schedule& s) {
-        for (auto& v : lec_slot)  for (auto& b : v) b.clear();
-        for (auto& v : grp_slot)  for (auto& b : v) b.clear();
-        for (auto& v : room_slot) for (auto& b : v) b.clear();
-        for (auto& v : lec_day)   for (auto& b : v) b.clear();
-        for (auto& v : grp_day)   for (auto& b : v) b.clear();
+        clear();
+        for (int i = 0; i < (int)s.size(); ++i) insert(i, s[i]);
+    }
 
-        for (int i = 0; i < p.V; ++i) {
-            const Gene& g = s[i];
-            int ts = g.day * p.slots + g.slot;
-            int l  = p.req_lecturer[g.req];
-            lec_slot[l][ts].push_back(i);
-            lec_day [l][g.day].push_back(g.slot);
-            room_slot[g.room][ts].push_back(i);
-            for (int gr : p.req_groups[g.req]) {
-                grp_slot[gr][ts].push_back(i);
-                grp_day [gr][g.day].push_back(g.slot);
+    // ov(i): Σ over the weeks in which gene i is held of the number of OTHER
+    // classes sharing its lecturer, one of its groups, or its room at its
+    // timeslot in that week. ov(i) = 0  <=>  gene i is in no hard conflict.
+    int overlap(const Schedule& s, int i) const {
+        const Gene& g = s[i];
+        const int t = ts(g.day, g.slot), m = week_mask(g.freq);
+        const int l = p.req_lecturer[g.req];
+        int ov = 0;
+        for (int w = 0; w < NUM_WEEKS; ++w) {
+            if (!(m >> w & 1)) continue;
+            ov += lec_cnt[cnt_idx(l, t, w)] - 1;
+            ov += room_cnt[cnt_idx(g.room, t, w)] - 1;
+            for (int gr : p.req_groups[g.req]) ov += grp_cnt[cnt_idx(gr, t, w)] - 1;
+        }
+        return ov;
+    }
+
+    // Overlap that requirement `req` would have at a placement, assuming the
+    // corresponding gene is currently NOT in the index. Split into the
+    // lecturer+group part (room independent) and the room part.
+    int base_overlap_at(int req, int d, int s, int m) const {
+        const int t = ts(d, s), l = p.req_lecturer[req];
+        int ov = 0;
+        for (int w = 0; w < NUM_WEEKS; ++w) {
+            if (!(m >> w & 1)) continue;
+            ov += lec_cnt[cnt_idx(l, t, w)];
+            for (int gr : p.req_groups[req]) ov += grp_cnt[cnt_idx(gr, t, w)];
+        }
+        return ov;
+    }
+    int room_overlap_at(int room, int d, int s, int m) const {
+        const int t = ts(d, s);
+        int ov = 0;
+        for (int w = 0; w < NUM_WEEKS; ++w)
+            if (m >> w & 1) ov += room_cnt[cnt_idx(room, t, w)];
+        return ov;
+    }
+
+    // Number of windows of entity e on day d in week w (0 if the day is empty).
+    int windows(const std::vector<int>& cnt, int e, int d, int w) const {
+        int first = -1, last = -1, occupied = 0;
+        for (int s = 0; s < p.slots; ++s)
+            if (cnt[cnt_idx(e, ts(d, s), w)] > 0) {
+                if (first < 0) first = s;
+                last = s; ++occupied;
+            }
+        return occupied == 0 ? 0 : (last - first + 1 - occupied);
+    }
+
+    // Weighted, week-averaged soft cost of the lecturer and groups of `req` on
+    // day d: 1/2 Σ_w [β4 W_{ℓ,d,w}^2 + β5 Σ_g W_{g,d,w}^2].
+    double soft_cost_day(int req, int d) const {
+        const int l = p.req_lecturer[req];
+        double c = 0;
+        for (int w = 0; w < NUM_WEEKS; ++w) {
+            int wl = windows(lec_cnt, l, d, w);
+            c += B4 * wl * wl;
+            for (int gr : p.req_groups[req]) {
+                int wg = windows(grp_cnt, gr, d, w);
+                c += B5 * wg * wg;
             }
         }
-        for (auto& v : lec_day) for (auto& b : v) std::sort(b.begin(), b.end());
-        for (auto& v : grp_day) for (auto& b : v) std::sort(b.begin(), b.end());
-    }
-
-    double slot_conflicts(const std::vector<int>& bucket,
-                          const Schedule& s, int i) const {
-        double cnt = 0;
-        for (int j : bucket) {
-            if (j == i) continue;
-            if (time_conflict(s[i], s[j]))
-                cnt += freq_weight(s[j].freq);
-        }
-        return cnt;
-    }
-
-    static double windows(const std::vector<int>& sorted_slots) {
-        double w = 0;
-        for (size_t k = 1; k < sorted_slots.size(); ++k)
-            w += sorted_slots[k] - sorted_slots[k-1] - 1;
-        return w;
-    }
-
-    // Remove gene i from index
-    void remove(int i, const Gene& g, int l, const std::vector<int>& groups) {
-        int ts = g.day * p.slots + g.slot;
-        auto rm = [](std::vector<int>& v, int x) {
-            v.erase(std::find(v.begin(), v.end(), x));
-        };
-        rm(lec_slot[l][ts], i);
-        rm(room_slot[g.room][ts], i);
-        for (int gr : groups) rm(grp_slot[gr][ts], i);
-        rm(lec_day[l][g.day], g.slot);
-        for (int gr : groups) rm(grp_day[gr][g.day], g.slot);
-    }
-
-    // Insert gene i into index
-    void insert(int i, const Gene& g, int l, const std::vector<int>& groups) {
-        int ts = g.day * p.slots + g.slot;
-        auto ins = [](std::vector<int>& v, int x) {
-            v.insert(std::upper_bound(v.begin(), v.end(), x), x);
-        };
-        lec_slot[l][ts].push_back(i);
-        room_slot[g.room][ts].push_back(i);
-        for (int gr : groups) grp_slot[gr][ts].push_back(i);
-        ins(lec_day[l][g.day], g.slot);
-        for (int gr : groups) ins(grp_day[gr][g.day], g.slot);
-    }
-
-    // Overlap count for gene i (hard constraints only)
-    int overlap(const Schedule& s, int i) const {
-        int l  = p.req_lecturer[s[i].req];
-        int ts = s[i].day * p.slots + s[i].slot;
-        int ov = (int)lec_slot[l][ts].size() - 1;
-        for (int g : p.req_groups[s[i].req])
-            ov += (int)grp_slot[g][ts].size() - 1;
-        ov += (int)room_slot[s[i].room][ts].size() - 1;
-        return ov;
+        return 0.5 * c;
     }
 };
 
 // ── Global objective ────────────────────────────────────────────────────────
-inline double objective(const Schedule& s, const Problem& p, ScheduleIndex& idx) {
+// Builds the index from s and returns the component breakdown.
+inline Components evaluate(const Schedule& s, const Problem& p, ScheduleIndex& idx) {
     idx.build(s);
-    double pi1=0, pi2=0, pi3=0, pi4=0, pi5=0;
+    Components c;
+    double h1 = 0, h2 = 0, h3 = 0, s4 = 0, s5 = 0;
+    auto pairs = [](int n) { return n > 1 ? (long)n * (n - 1) / 2 : 0L; };
 
-    auto overlap_score = [&](const std::vector<int>& bucket) -> double {
-        double cnt = 0;
-        for (int ii = 0; ii < (int)bucket.size(); ++ii)
-            for (int jj = ii+1; jj < (int)bucket.size(); ++jj)
-                if (time_conflict(s[bucket[ii]], s[bucket[jj]]))
-                    cnt += freq_weight(s[bucket[ii]].freq)
-                         * freq_weight(s[bucket[jj]].freq) * 2;
-        return cnt;
-    };
-
-    for (int l = 0; l < p.L; ++l) {
-        double cnt = 0;
-        for (int ts = 0; ts < idx.DS; ++ts)
-            cnt += overlap_score(idx.lec_slot[l][ts]);
-        pi1 += std::pow(cnt, A1);
-        for (int d = 0; d < p.days; ++d)
-            pi4 += std::pow(ScheduleIndex::windows(idx.lec_day[l][d]), A4);
+    for (int w = 0; w < NUM_WEEKS; ++w) {
+        for (int l = 0; l < p.L; ++l) {
+            long cnt = 0;
+            for (int t = 0; t < idx.DS; ++t) cnt += pairs(idx.lec_cnt[idx.cnt_idx(l, t, w)]);
+            h1 += (double)cnt * cnt; c.conflict_pairs += cnt;
+            for (int d = 0; d < p.days; ++d) {
+                int win = idx.windows(idx.lec_cnt, l, d, w);
+                s4 += (double)win * win; c.lec_windows += win;
+            }
+        }
+        for (int g = 0; g < p.G; ++g) {
+            long cnt = 0;
+            for (int t = 0; t < idx.DS; ++t) cnt += pairs(idx.grp_cnt[idx.cnt_idx(g, t, w)]);
+            h2 += (double)cnt * cnt; c.conflict_pairs += cnt;
+            for (int d = 0; d < p.days; ++d) {
+                int win = idx.windows(idx.grp_cnt, g, d, w);
+                s5 += (double)win * win; c.grp_windows += win;
+            }
+        }
+        for (int a = 0; a < p.A; ++a) {
+            long cnt = 0;
+            for (int t = 0; t < idx.DS; ++t) cnt += pairs(idx.room_cnt[idx.cnt_idx(a, t, w)]);
+            h3 += (double)cnt * cnt; c.conflict_pairs += cnt;
+        }
     }
-    for (int g = 0; g < p.G; ++g) {
-        double cnt = 0;
-        for (int ts = 0; ts < idx.DS; ++ts)
-            cnt += overlap_score(idx.grp_slot[g][ts]);
-        pi2 += std::pow(cnt, A2);
-        for (int d = 0; d < p.days; ++d)
-            pi5 += std::pow(ScheduleIndex::windows(idx.grp_day[g][d]), A5);
-    }
-    for (int r = 0; r < p.A; ++r) {
-        double cnt = 0;
-        for (int ts = 0; ts < idx.DS; ++ts)
-            cnt += overlap_score(idx.room_slot[r][ts]);
-        pi3 += std::pow(cnt, A3);
-    }
-
-    return B1*pi1 + B2*pi2 + B3*pi3 + B4*pi4 + B5*pi5;
+    c.h1 = 0.5 * B1 * h1; c.h2 = 0.5 * B2 * h2; c.h3 = 0.5 * B3 * h3;
+    c.s4 = 0.5 * B4 * s4; c.s5 = 0.5 * B5 * s5;
+    return c;
 }
 
-// ── Local objective for a single gene ───────────────────────────────────────
+inline double objective(const Schedule& s, const Problem& p, ScheduleIndex& idx) {
+    return evaluate(s, p, idx).total();
+}
+
+// ── Local gene-ranking surrogate ────────────────────────────────────────────
+// f_loc(i) = 1/2 Σ_{w ∈ W(i)} [ β1 n_ℓ^2 + β2 Σ_g n_g^2 + β3 n_a^2
+//                              + β4 W_{ℓ,d_i,w}^2 + β5 Σ_g W_{g,d_i,w}^2 ]
+// where W(i) are the weeks in which gene i is held and n_e is the number of
+// OTHER classes of entity e at the timeslot of gene i in week w. It is a
+// heuristic used to rank genes (mutation, crossover); it is not the exact
+// marginal contribution of gene i to f.
 inline double local_objective(const Schedule& s, int i,
                               const Problem& p, const ScheduleIndex& idx) {
-    const Gene& gi = s[i];
-    int l  = p.req_lecturer[gi.req];
-    int ts = gi.day * p.slots + gi.slot;
+    const Gene& g = s[i];
+    const int t = idx.ts(g.day, g.slot), m = week_mask(g.freq);
+    const int l = p.req_lecturer[g.req];
+    double v = 0;
+    for (int w = 0; w < NUM_WEEKS; ++w) {
+        if (!(m >> w & 1)) continue;
+        double nl = idx.lec_cnt[idx.cnt_idx(l, t, w)] - 1;
+        double na = idx.room_cnt[idx.cnt_idx(g.room, t, w)] - 1;
+        v += B1 * nl * nl + B3 * na * na;
+        int wl = idx.windows(idx.lec_cnt, l, g.day, w);
+        v += B4 * wl * wl;
+        for (int gr : p.req_groups[g.req]) {
+            double ng = idx.grp_cnt[idx.cnt_idx(gr, t, w)] - 1;
+            int wg = idx.windows(idx.grp_cnt, gr, g.day, w);
+            v += B2 * ng * ng + B5 * wg * wg;
+        }
+    }
+    return 0.5 * v;
+}
 
-    double psi1 = idx.slot_conflicts(idx.lec_slot[l][ts], s, i);
-    double psi2 = 0;
-    for (int g : p.req_groups[gi.req])
-        psi2 += idx.slot_conflicts(idx.grp_slot[g][ts], s, i);
-    double psi3 = idx.slot_conflicts(idx.room_slot[gi.room][ts], s, i);
-    double psi4 = ScheduleIndex::windows(idx.lec_day[l][gi.day]);
-    double psi5 = 0;
-    for (int g : p.req_groups[gi.req])
-        psi5 += ScheduleIndex::windows(idx.grp_day[g][gi.day]);
-
-    return B1*std::pow(psi1,A1) + B2*std::pow(psi2,A2) + B3*std::pow(psi3,A3)
-         + B4*std::pow(psi4,A4) + B5*std::pow(psi5,A5);
+// Soft (window) part of the local surrogate; used to pick Phase-2 genes.
+inline double local_soft_cost(const Schedule& s, int i,
+                              const Problem& p, const ScheduleIndex& idx) {
+    const Gene& g = s[i];
+    const int m = week_mask(g.freq);
+    const int l = p.req_lecturer[g.req];
+    double v = 0;
+    for (int w = 0; w < NUM_WEEKS; ++w) {
+        if (!(m >> w & 1)) continue;
+        int wl = idx.windows(idx.lec_cnt, l, g.day, w);
+        v += B4 * wl * wl;
+        for (int gr : p.req_groups[g.req]) {
+            int wg = idx.windows(idx.grp_cnt, gr, g.day, w);
+            v += B5 * wg * wg;
+        }
+    }
+    return 0.5 * v;
 }

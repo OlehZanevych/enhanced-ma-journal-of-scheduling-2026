@@ -1,4 +1,4 @@
-variant,mode,seed,V,L,G,A,days,slots,max_iter,iteration,best_score,iter_best_score,iter_time_sec,cumul_time_sec,restart,ls_prob,avg_diversity
-0,ma_adaptive,1001,30,8,6,5,5,6,5000,1,105.000000,105.000000,0.000597,0.000597,0,0.3600,0.9467
-0,ma_adaptive,1001,30,8,6,5,5,6,5000,2,20.000000,20.000000,0.000451,0.001051,0,0.4200,0.9052
-0,ma_adaptive,1001,30,8,6,5,5,6,5000,3,0.000000,0.000000,0.000399,0.001452,0,0.4800,0.8822
+variant,mode,seed,iteration,best_score,iter_best_score,iter_time_sec,cumul_time_sec,restart,ls_prob_used,n_ls,ls_prob_next,avg_diversity,best_conflicts
+0,ma_adaptive,1001,1,20.0000,20.0000,0.000452,0.000547,0,0.3000,6,0.3600,0.9570,0
+0,ma_adaptive,1001,2,15.0000,15.0000,0.000429,0.000976,0,0.3600,7,0.4200,0.8779,0
+0,ma_adaptive,1001,3,0.0000,0.0000,0.000365,0.001340,0,0.4200,8,0.4800,0.7019,0

@@ -1,44 +1,86 @@
-// schedule.cpp — Enhanced Memetic Algorithm for UCTP
-// Usage: ./schedule <variant 0-4> <mode 0=ga_only 1=ma_basic 2=ma_adaptive>
-// Outputs to results/v<k>_<mode>/
+// schedule.cpp — experiment driver for the GA / memetic algorithm (UCTP).
+//
+// Usage: schedule <variant 0-4> <mode> <seed> [data_dir] [results_dir] [max_iter]
+//   mode: 0 = ga_only      (no local search)
+//         1 = ma_basic     (fixed p_LS = 0.30)
+//         2 = ma_adaptive  (adaptive p_LS in [0.15, 1.00], initial 0.30)
+//         3 = ma_fixed015  (fixed p_LS = 0.15)   — ablation
+//         4 = ma_fixed060  (fixed p_LS = 0.60)   — ablation
+//         5 = ma_fixed100  (fixed p_LS = 1.00)   — ablation
+// All memetic modes use identical local-search settings, so that they differ
+// only in the rule that sets p_LS.
+// Outputs to <results_dir>/v<k>_<mode>/seed<seed>/:
 //   iterations.csv, summary.csv, schedule.csv
 #include "types.h"
 #include "fitness.h"
 #include "ma.h"
 #include <cstdio>
-#include <cstring>
+#include <cstdlib>
 #include <ctime>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
 #include <string>
+
+static void fail(const std::string& msg) {
+    fprintf(stderr, "ERROR: %s\n", msg.c_str());
+    exit(1);
+}
 
 static Problem load_problem(const std::string& dir) {
     Problem p;
     {
-        FILE* f = fopen((dir + "/meta.csv").c_str(), "r");
-        if (!f) { fprintf(stderr, "Cannot open %s/meta.csv\n", dir.c_str()); exit(1); }
-        char line[256];
-        fgets(line, sizeof(line), f);
-        fgets(line, sizeof(line), f);
-        sscanf(line, "%d,%d,%d,%d,%d,%d", &p.V,&p.L,&p.G,&p.A,&p.days,&p.slots);
-        fclose(f);
+        std::ifstream f(dir + "/meta.csv");
+        if (!f) fail("cannot open " + dir + "/meta.csv");
+        std::string header, line;
+        std::getline(f, header);
+        if (!std::getline(f, line)) fail("meta.csv: missing data row");
+        char c;
+        std::istringstream ss(line);
+        if (!(ss >> p.V >> c >> p.L >> c >> p.G >> c >> p.A >> c >> p.days >> c >> p.slots))
+            fail("meta.csv: malformed data row");
+        if (p.V <= 0 || p.L <= 0 || p.G <= 0 || p.A <= 0 || p.days <= 0 || p.slots <= 0)
+            fail("meta.csv: dimensions must be positive");
     }
-    p.req_lecturer.resize(p.V);
-    p.req_groups.resize(p.V);
-    p.req_freq.resize(p.V);
+    p.req_lecturer.assign(p.V, -1);
+    p.req_groups.assign(p.V, {});
+    p.req_freq.assign(p.V, Freq::Weekly);
+    std::vector<char> seen(p.V, 0);
     {
-        FILE* f = fopen((dir + "/requirements.csv").c_str(), "r");
-        if (!f) { fprintf(stderr, "Cannot open %s/requirements.csv\n", dir.c_str()); exit(1); }
-        char line[1024];
-        fgets(line, sizeof(line), f);
-        while (fgets(line, sizeof(line), f)) {
-            int req, lec, fq; char gs[512] = "";
-            sscanf(line, "%d,%d,%d,%511s", &req, &lec, &fq, gs);
+        std::ifstream f(dir + "/requirements.csv");
+        if (!f) fail("cannot open " + dir + "/requirements.csv");
+        std::string line;
+        std::getline(f, line);                       // header
+        int lineno = 1;
+        while (std::getline(f, line)) {
+            ++lineno;
+            if (line.empty() || line == "\r") continue;
+            std::istringstream ss(line);
+            std::string a, b, c, d;
+            if (!std::getline(ss, a, ',') || !std::getline(ss, b, ',') ||
+                !std::getline(ss, c, ',') || !std::getline(ss, d))
+                fail("requirements.csv line " + std::to_string(lineno) + ": malformed");
+            const int req = std::stoi(a), lec = std::stoi(b), fq = std::stoi(c);
+            if (req < 0 || req >= p.V || seen[req]) fail("requirements.csv: bad/duplicate req_id " + a);
+            if (lec < 0 || lec >= p.L) fail("requirements.csv: lecturer out of range " + b);
+            if (fq < 0 || fq > 2) fail("requirements.csv: freq must be 0, 1 or 2");
+            seen[req] = 1;
             p.req_lecturer[req] = lec;
-            p.req_freq[req] = fq==0 ? Freq::Weekly : fq==1 ? Freq::Numerator : Freq::Denominator;
-            char* tok = strtok(gs, ";");
-            while (tok) { p.req_groups[req].push_back(atoi(tok)); tok = strtok(nullptr,";"); }
+            p.req_freq[req] = fq == 0 ? Freq::Weekly : fq == 1 ? Freq::Numerator : Freq::Denominator;
+            std::istringstream gs(d);
+            std::string tok;
+            while (std::getline(gs, tok, ';')) {
+                if (tok.empty() || tok == "\r") continue;
+                const int g = std::stoi(tok);
+                if (g < 0 || g >= p.G) fail("requirements.csv: group out of range " + tok);
+                p.req_groups[req].push_back(g);
+            }
+            if (p.req_groups[req].empty()) fail("requirements.csv: requirement without groups " + a);
         }
-        fclose(f);
     }
+    for (int i = 0; i < p.V; ++i)
+        if (!seen[i]) fail("requirements.csv: missing requirement " + std::to_string(i));
     return p;
 }
 
@@ -49,134 +91,114 @@ static std::string timestamp() {
     return buf;
 }
 
+static FILE* open_out(const std::string& path) {
+    FILE* f = fopen(path.c_str(), "w");
+    if (!f) fail("cannot write " + path);
+    return f;
+}
+
 int main(int argc, char* argv[]) {
-    if (argc < 4 || argc > 6) {
-        fprintf(stderr, "Usage: %s <variant 0-4> <mode 0-2> <seed> [data_dir] [results_dir]\n", argv[0]);
+    if (argc < 4 || argc > 7) {
+        fprintf(stderr, "Usage: %s <variant 0-4> <mode 0-5> <seed> [data_dir] [results_dir] [max_iter]\n", argv[0]);
         return 1;
     }
-    int variant = atoi(argv[1]);
-    int mode    = atoi(argv[2]);
-    int seed    = atoi(argv[3]);
-    std::string base_data = (argc > 4) ? argv[4] : "data";
-    std::string base_results = (argc > 5) ? argv[5] : "results";
-    if (variant < 0 || variant > 4 || mode < 0 || mode > 2) {
-        fprintf(stderr, "variant must be 0-4, mode must be 0-2\n"); return 1;
+    const int variant = atoi(argv[1]);
+    const int mode    = atoi(argv[2]);
+    const int seed    = atoi(argv[3]);
+    const std::string base_data    = (argc > 4) ? argv[4] : "data";
+    const std::string base_results = (argc > 5) ? argv[5] : "results";
+    const int max_iter = (argc > 6) ? atoi(argv[6]) : 5000;
+    if (variant < 0 || variant > 4 || mode < 0 || mode > 5 || max_iter <= 0)
+        fail("variant must be 0-4, mode 0-5, max_iter > 0");
+
+    const char* mode_names[] = {"ga_only", "ma_basic", "ma_adaptive",
+                                "ma_fixed015", "ma_fixed060", "ma_fixed100"};
+    const std::string mode_str = mode_names[mode];
+    const std::string data_dir = base_data + "/variant" + std::to_string(variant);
+    const std::string out_dir  = base_results + "/v" + std::to_string(variant) + "_" + mode_str
+                               + "/seed" + std::to_string(seed);
+    std::filesystem::create_directories(out_dir);
+
+    const Problem p = load_problem(data_dir);
+
+    MAParams prm;                       // shared GA parameters (see ma.h defaults)
+    prm.max_iter = max_iter;
+    // Shared LS parameters for every memetic mode (matched comparison).
+    prm.ls.max_depth = 50; prm.ls.max_win_depth = 5;
+    prm.ls.sa_temp_init = 10.0; prm.ls.sa_cooling = 0.92;
+    prm.ls.tabu_tenure = 7; prm.ls.ejection_tries = 10;
+
+    switch (mode) {
+        case 0: prm.ls_prob_init = 0.0;  prm.adaptive = false; break;
+        case 1: prm.ls_prob_init = 0.30; prm.adaptive = false; break;
+        case 2: prm.ls_prob_init = 0.30; prm.adaptive = true;
+                prm.ls_prob_min = 0.15; prm.ls_prob_max = 1.0;
+                prm.ls_inc = 0.06; prm.ls_dec = 0.01; break;
+        case 3: prm.ls_prob_init = 0.15; prm.adaptive = false; break;
+        case 4: prm.ls_prob_init = 0.60; prm.adaptive = false; break;
+        case 5: prm.ls_prob_init = 1.00; prm.adaptive = false; break;
     }
-
-    const char* mode_names[] = {"ga_only", "ma_basic", "ma_adaptive"};
-    std::string mode_str  = mode_names[mode];
-    std::string data_dir  = base_data + "/variant" + std::to_string(variant);
-    std::string out_dir   = base_results + "/v" + std::to_string(variant) + "_" + mode_str
-                          + "/seed" + std::to_string(seed);
-    system(("mkdir -p " + out_dir).c_str());
-
-    Problem p = load_problem(data_dir);
-
-    MAParams params;
-    params.S = 20; params.C = 0.5; params.CR_min = 0.05; params.CR_max = 0.20;
-    params.M = 0.10;
-    params.MR_day = params.MR_slot = params.MR_room = params.MR_freq = 0.25;
-    params.elites = 2; params.tournament = 3;
-    params.stagnation = 30; params.restart_frac = 0.5;
-    params.max_iter = 5000;
-
-    // Mode-specific configuration
-    if (mode == 0) {
-        // GA only — no local search
-        params.ls_prob_init = 0.0;
-        params.ls_prob_max  = 0.0;
-    } else if (mode == 1) {
-        // MA basic — fixed LS probability, same GA params as baseline
-        params.ls_prob_init = 0.30;
-        params.ls_prob_max  = 0.30;
-        params.ls_adapt_rate = 0.0;
-        params.ls_max_per_iter = 0; // 0 = no cap (use prob only)
-        params.ls.max_depth = 30;
-        params.ls.max_win_depth = 3;
-        params.ls.sa_temp_init = 5.0;
-        params.ls.sa_cooling = 0.90;
-        params.ls.tabu_tenure = 5;
-    } else {
-        // MA adaptive — adaptive LS probability + full LS features
-        params.ls_prob_init = 0.3;
-        params.ls_prob_max  = 1.0;
-        params.ls_adapt_rate = 0.02;
-        params.ls_max_per_iter = 0; // 0 = no cap
-        params.ls.max_depth = 50;
-        params.ls.max_win_depth = 5;
-        params.ls.sa_temp_init = 10.0;
-        params.ls.sa_cooling = 0.92;
-        params.ls.tabu_tenure = 7;
-    }
+    if (prm.pop_size < 3 || prm.elites > prm.pop_size || prm.stagnation <= 0)
+        fail("invalid GA parameters");
 
     printf("[%s] START variant=%d mode=%s seed=%d V=%d L=%d G=%d A=%d max_iter=%d\n",
-           timestamp().c_str(), variant, mode_str.c_str(), seed,
-           p.V, p.L, p.G, p.A, params.max_iter);
+           timestamp().c_str(), variant, mode_str.c_str(), seed, p.V, p.L, p.G, p.A, prm.max_iter);
     fflush(stdout);
 
     std::mt19937 rng(seed);
-    MAResult res = run_ma(p, params, rng, /*verbose=*/false);
+    MAResult res = run_ma(p, prm, rng, /*verbose=*/false);
 
-    printf("[%s] DONE  variant=%d mode=%s seed=%d best=%.4f iters=%d time=%.2fs\n",
-           timestamp().c_str(), variant, mode_str.c_str(), seed,
-           res.best_score, res.iterations, res.elapsed_sec);
+    ScheduleIndex idx(p);
+    const Components comp = evaluate(res.best, p, idx);
+    if (std::abs(comp.total() - res.best_score) > 1e-6)
+        fail("internal error: archived score differs from re-evaluated objective");
+
+    printf("[%s] DONE  variant=%d mode=%s seed=%d best=%.2f feasible=%d iters=%d time=%.2fs\n",
+           timestamp().c_str(), variant, mode_str.c_str(), seed, res.best_score,
+           comp.feasible() ? 1 : 0, res.iterations, res.elapsed_sec);
     fflush(stdout);
 
-    // ── iterations.csv ──────────────────────────────────────────────────────
     {
-        FILE* f = fopen((out_dir + "/iterations.csv").c_str(), "w");
-        fprintf(f, "variant,mode,seed,V,L,G,A,days,slots,max_iter,"
-                   "iteration,best_score,iter_best_score,"
-                   "iter_time_sec,cumul_time_sec,restart,"
-                   "ls_prob,avg_diversity\n");
-        for (const auto& r : res.records) {
-            fprintf(f, "%d,%s,%d,%d,%d,%d,%d,%d,%d,%d,"
-                       "%d,%.6f,%.6f,%.6f,%.6f,%d,%.4f,%.4f\n",
-                    variant, mode_str.c_str(), seed,
-                    p.V, p.L, p.G, p.A, p.days, p.slots, params.max_iter,
-                    r.iteration, r.best_score, r.iter_score,
+        FILE* f = open_out(out_dir + "/iterations.csv");
+        fprintf(f, "variant,mode,seed,iteration,best_score,iter_best_score,iter_time_sec,"
+                   "cumul_time_sec,restart,ls_prob_used,n_ls,ls_prob_next,avg_diversity,best_conflicts\n");
+        for (const auto& r : res.records)
+            fprintf(f, "%d,%s,%d,%d,%.4f,%.4f,%.6f,%.6f,%d,%.4f,%d,%.4f,%.4f,%ld\n",
+                    variant, mode_str.c_str(), seed, r.iteration, r.best_score, r.iter_score,
                     r.iter_time_sec, r.cumul_time_sec, r.restart ? 1 : 0,
-                    r.ls_prob, r.avg_diversity);
-        }
+                    r.ls_prob_used, r.n_ls, r.ls_prob_next, r.avg_diversity, r.best_conflicts);
         fclose(f);
-        printf("[%s] Saved %s/iterations.csv (%d rows)\n",
-               timestamp().c_str(), out_dir.c_str(), (int)res.records.size());
     }
-
-    // ── summary.csv ─────────────────────────────────────────────────────────
     {
-        FILE* f = fopen((out_dir + "/summary.csv").c_str(), "w");
-        fprintf(f, "variant,mode,seed,V,L,G,A,days,slots,"
-                   "max_iter,iterations_run,converged,"
-                   "final_best_score,total_time_sec,"
-                   "avg_iter_time_sec,restarts_count\n");
+        FILE* f = open_out(out_dir + "/summary.csv");
         int restarts = 0;
         for (const auto& r : res.records) restarts += r.restart ? 1 : 0;
-        double avg_iter = res.iterations > 0 ? res.elapsed_sec / res.iterations : 0;
-        fprintf(f, "%d,%s,%d,%d,%d,%d,%d,%d,%d,"
-                   "%d,%d,%d,"
-                   "%.6f,%.6f,"
-                   "%.6f,%d\n",
+        const LSStats& st = res.ls_stats;
+        fprintf(f, "variant,mode,seed,V,L,G,A,days,slots,max_iter,iterations_run,optimal,feasible,"
+                   "final_best_score,h1_lec,h2_grp,h3_room,s4_lec_win,s5_grp_win,"
+                   "conflict_pairs,lec_windows,grp_windows,total_time_sec,avg_iter_time_sec,"
+                   "restarts_count,ls_calls,ls_improved_calls,ls_phase1_iters,ls_n1_moves,"
+                   "ls_n2_moves,ls_n3_moves,ls_phase2_runs,ls_phase2_moves\n");
+        fprintf(f, "%d,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,"
+                   "%ld,%ld,%ld,%.6f,%.6f,%d,%ld,%ld,%ld,%ld,%ld,%ld,%ld,%ld\n",
                 variant, mode_str.c_str(), seed, p.V, p.L, p.G, p.A, p.days, p.slots,
-                params.max_iter, res.iterations, res.best_score == 0.0 ? 1 : 0,
-                res.best_score, res.elapsed_sec,
-                avg_iter, restarts);
+                prm.max_iter, res.iterations, res.best_score == 0.0 ? 1 : 0, comp.feasible() ? 1 : 0,
+                res.best_score, comp.h1, comp.h2, comp.h3, comp.s4, comp.s5,
+                comp.conflict_pairs, comp.lec_windows, comp.grp_windows,
+                res.elapsed_sec, res.iterations > 0 ? res.elapsed_sec / res.iterations : 0.0,
+                restarts, st.calls, st.improved_calls, st.phase1_iters, st.n1_moves,
+                st.n2_moves, st.n3_moves, st.phase2_runs, st.phase2_moves);
         fclose(f);
-        printf("[%s] Saved %s/summary.csv\n", timestamp().c_str(), out_dir.c_str());
     }
-
-    // ── schedule.csv ────────────────────────────────────────────────────────
     {
-        FILE* f = fopen((out_dir + "/schedule.csv").c_str(), "w");
+        FILE* f = open_out(out_dir + "/schedule.csv");
         fprintf(f, "req_id,day,slot,room,freq\n");
         for (const auto& g : res.best) {
-            const char* fstr = g.freq==Freq::Weekly ? "weekly"
-                             : g.freq==Freq::Numerator ? "numerator" : "denominator";
-            fprintf(f, "%d,%d,%d,%d,%s\n", g.req, g.day, g.slot, g.room, fstr);
+            const char* fs = g.freq == Freq::Weekly ? "weekly"
+                           : g.freq == Freq::Numerator ? "numerator" : "denominator";
+            fprintf(f, "%d,%d,%d,%d,%s\n", g.req, g.day, g.slot, g.room, fs);
         }
         fclose(f);
-        printf("[%s] Saved %s/schedule.csv\n", timestamp().c_str(), out_dir.c_str());
     }
-
     return 0;
 }
