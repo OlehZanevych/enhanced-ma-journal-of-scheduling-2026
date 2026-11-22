@@ -1,0 +1,166 @@
+{
+ "study": {
+  "seeds": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010,
+   1011,
+   1012,
+   1013,
+   1014,
+   1015,
+   1016,
+   1017,
+   1018,
+   1019
+  ],
+  "max_iter": 5000,
+  "parallel_jobs": 1,
+  "configurations_main": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  "configurations_ablation": [
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "n_runs": 420,
+  "job_order": "random shuffle, seed 20261122",
+  "cxx": "clang++",
+  "cxxflags": "-std=c++17 -O3 -Wall -Wextra"
+ },
+ "environment": {
+  "date": "2026-11-22T13:13:48+02:00",
+  "platform": "macOS-15.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "python": "3.14.6",
+  "compiler": "Apple clang version 16.0.0 (clang-1600.0.26.6)",
+  "numpy": "2.5.5",
+  "macos": "15.1",
+  "hw_model": "Mac16,5",
+  "cpu": "Apple M4 Max",
+  "cpu_cores": "14",
+  "memory_gb": 36.0,
+  "power_source": "Now drawing from 'AC Power'"
+ },
+ "git": {
+  "commit": "f294905d06d2cc4e71d002c1d99d597a565941f9",
+  "status_short": []
+ },
+ "sha256": {
+  "src/fitness.h": "ce640dfcade49f20eb62f617a1214828abad7b3d80e0c5562327ee58f5c90260",
+  "src/generate.cpp": "c7b11c74723229c3a57cdce13586bc044b9ee7820303ea9c6f75ebfb871e2f1e",
+  "src/io.h": "8f3df5ae63836228de04a727cf6495dedd437286376f7a2d8ee024caf296eaf9",
+  "src/local_search.h": "7f504811078a4c0bf44f8e504891d76bf2c8f7a9cb2e2ff7166aeac057e5b49a",
+  "src/ma.h": "9baf793b3b6881da23d5e843edb3ef4813250f02eb49a82f266ef5fd0e7be10c",
+  "src/schedule.cpp": "01a4a13f0fa11c9b541bd46eb91ba225fc2462f2fe285f87d63fa54749a0a1d0",
+  "src/types.h": "9f3f2e474348e25cec4e32402a5ff7ec6bfb0dfc0751a60bf401bd7bc73cb339",
+  "tests/crosscheck_evaluator.py": "a934056ca4013284f96641fee7fb922a33c58bd170d7e109ca4a87e0cea9adf0",
+  "tests/eval_schedule.cpp": "69ebea76ffe4f472f503d606b4009e9498a9e4c354f53349d601c057613a6756",
+  "tests/test_main.cpp": "8890d40d1981637f8ea28c98ba215b0e20fef585c4e4d8e69b9bdea269972ffa",
+  "scripts/analyze_results.py": "2b283863af8741a5d367a99eca518d4c40cdfa735e68ddc92c6731fb2938bc69",
+  "scripts/make_manifest.py": "d8e1c30bdd445be8e38daca417f77f5dd4134ed89596890da0dbac9582492169",
+  "scripts/reference_eval.py": "00d64e977aedeff17db44c9389cc3180712d22a9ff69430014479c0d8a8e573c",
+  "scripts/run_experiments.sh": "a7409499fed7c6eed1b300d180e35e26ebd2e2caeb59b78859c98a9413b29eef",
+  "scripts/run_pending.sh": "dbbc016703beeb09e04b8a52483458b3666863026eb5c8b462262d74e235c70a",
+  "data/variant0/meta.csv": "467bc048bf6f71469baadac4def91960b5ac7ee0e428cf40f51545206b31375b",
+  "data/variant0/requirements.csv": "1e89fb08dcc4faea8fa1872d83b1a9d9086008e465111226163a3af635e890d4",
+  "data/variant1/meta.csv": "8501f159e5dddcc4ed23718eb5bcf7e56843bae0edb724b4d976133b58a9e9a9",
+  "data/variant1/requirements.csv": "a75c1e22bb7d8fa62206dd934295baefd8b19cdd2a69cbf70388981b48346ae0",
+  "data/variant2/meta.csv": "cf61e494f358bae86919b04d32374c8628b6384a6118e683a4c0f30208d46100",
+  "data/variant2/requirements.csv": "584ebd1c8a9f7823140554a5e2786e5a0414342883d9a6e09eaae6f1ea5f8b5c",
+  "data/variant3/meta.csv": "3b6da3a8358e47d0bed07e5af40d62e83b9e3f018dd4894a692ae218ffa2a095",
+  "data/variant3/requirements.csv": "11611fcdd925e1f0ee8e6c433d6b81bcad0fda23254429ed3e7cf67ebe24a1f7",
+  "data/variant4/meta.csv": "9b0291a7432bce53bcb3727d323667e9705bf26bd27e156481d7dae01aefb150",
+  "data/variant4/requirements.csv": "498e3f8fa773b2a4618346dea9e36aca730fd29fb488fdc5f4cf4a6d9a9cbfa2",
+  "build/schedule (binary)": "a36e4432aa6dfe6512ec156610acea51b112701fcd7d9f2cc9bf3d61ee14215f"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "date": "2026-11-22T13:12:53+00:00",
+ "python": "3.10.12",
+ "numpy": "2.2.6",
+ "analysis_sources": {
+  "scripts/analyze_results.py": "be745394127cf2861e73824cf9af148e94fe0561e02ee9c9adb0a6d6195d91a4",
+  "scripts/reference_eval.py": "00d64e977aedeff17db44c9389cc3180712d22a9ff69430014479c0d8a8e573c"
+ },
+ "outputs": {
+  "analysis.json": "ee1a373fcb95c8b931f9221c5adb13c9d5c3182abf58ee334b6631772dc3d1ea",
+  "analysis.txt": "d3ab1dff3a49c4061632b250eb9c175e7bb15298982228e7f1dba083347854af",
+  "figures/convergence_v250.pgf": "7706543d56ebbc164bee9c26be62f3590e6906efcb6c02a673a7fa739f6baf0b",
+  "figures/convergence_v500.pgf": "d87ed14f0ef6a3239266f56269ea41fa7ca6f1991e23f808b5156c74166eeef6",
+  "figures/ls_prob_trajectory.pgf": "8f8bbb8748cd19f8927a9dd7a4ad2d2a7a2280fe630326ba2db974f1c39c63f9",
+  "latex/tab_cost.tex": "57398110c2b143e6cbf84a7d61fa20d689ccacbccbd00a0efa10566b1a179b44",
+  "latex/tab_decomposition.tex": "337231fd74dc80505f0c90ce85db1b54c01a3371a6a6150395c2236cf3faa969",
+  "latex/tab_results.tex": "99323e7a72904fc95cfc67282cf96cbb1f09208a6d1daa8fb399372c573e9882",
+  "latex/tab_tests.tex": "527e2e0595317e12405996bd57ebe2ea632e1fcc42135f41eba875bd1a179a99"
+ }
+}

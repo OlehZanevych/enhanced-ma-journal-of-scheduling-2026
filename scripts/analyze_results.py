@@ -74,8 +74,10 @@ def r(x, nd=1):
 
 
 def fmt_p(p):
+    """p-value for LaTeX tables: three decimals, or m x 10^-k below 0.001."""
     if p < 0.001:
-        return f"{p:.1e}".replace("e-0", "e-")
+        m, e = f"{p:.1e}".split("e")
+        return f"${m}{{\\times}}10^{{{int(e)}}}$"
     return r(p, 3)
 
 
@@ -89,6 +91,21 @@ def load_plan():
     return plan
 
 
+def load_iterations(path):
+    """Numeric columns of iterations.csv as a structured float array (also for 0 rows)."""
+    with open(path) as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = [r for r in reader if r]
+    cols = [c for c in header if c != "mode"]
+    arr = np.zeros(len(rows), dtype=[(c, "f8") for c in cols])
+    for k, r in enumerate(rows):
+        for c, x in zip(header, r):
+            if c != "mode":
+                arr[k][c] = float(x)
+    return arr
+
+
 def load_runs():
     runs = {}
     for d in sorted(RESULTS.glob("v*_*/seed*")):
@@ -96,8 +113,7 @@ def load_runs():
             continue
         with open(d / "summary.csv") as f:
             rows = list(csv.DictReader(f))
-        it = np.genfromtxt(d / "iterations.csv", delimiter=",", names=True, dtype=None, encoding=None)
-        it = np.atleast_1d(it)
+        it = load_iterations(d / "iterations.csv")
         runs[(d.parent.name, d.name)] = {"dir": d, "rows": rows, "row": rows[0] if rows else None, "it": it}
     return runs
 
@@ -107,8 +123,14 @@ def num(run, name):
 
 
 # ── Validation ──────────────────────────────────────────────────────────────
-def validate(plan, runs, max_iter):
+def validate(plan, runs, max_iter, manifest):
     issues = []
+    if manifest:
+        st = manifest["study"]
+        exp_plan = {(v, MODE_NAMES[m], s) for v, m in st["configurations_main"] + st["configurations_ablation"]
+                    for s in st["seeds"]}
+        if exp_plan != set(plan):
+            issues.append("jobs.txt does not equal the configurations x seeds recorded in manifest.json")
     problems = {v: ref.load_problem(str(DATA / f"variant{v}")) for v in VARIANTS}
     partial = sorted(str(p) for p in RESULTS.glob("v*_*/seed*.partial"))
     if partial:
@@ -148,15 +170,20 @@ def validate(plan, runs, max_iter):
         if not all(math.isfinite(x) for x in vals):
             bad("non-finite value in summary.csv")
         it = run["it"]
-        if any(not np.all(np.isfinite(it[c])) for c in it.dtype.names if it[c].dtype.kind == "f"):
+        if any(not np.all(np.isfinite(it[c])) for c in it.dtype.names):
             bad("non-finite value in iterations.csv")
         n_it = int(row["iterations_run"])
         if len(it) != n_it or not np.array_equal(it["iteration"], np.arange(1, n_it + 1)):
             bad("iteration rows do not match iterations_run")
         best = it["best_score"]
         final = num(run, "final_best_score")
-        if abs(best[-1] - final) > 1e-3:
+        last = best[-1] if n_it > 0 else num(run, "initial_best_score")
+        if abs(last - final) > 1e-3:
             bad("final best in log differs from summary")
+        if n_it > 0:
+            ct, dt = it["cumul_time_sec"], it["iter_time_sec"]
+            if np.any(dt < 0) or np.any(np.diff(ct) < -1e-9) or ct[-1] > num(run, "total_time_sec") + 1e-6:
+                bad("time log not monotone or inconsistent with total time")
         if int(row["optimal"]) != int(final == 0.0):
             bad("optimal flag inconsistent")
         if final > 0 and n_it != max_iter:
@@ -176,7 +203,7 @@ def validate(plan, runs, max_iter):
                 bad(f"{a}: reference {res[a]} != summary {num(run, b)}")
         if (res["conflict_pairs"] == 0) != (int(row["feasible"]) == 1):
             bad("feasibility flag inconsistent")
-        if int(it["best_conflicts"][-1]) != res["conflict_pairs"]:
+        if n_it > 0 and int(it["best_conflicts"][-1]) != res["conflict_pairs"]:
             bad("logged conflicts of the final best differ from the reference")
         # log consistency
         prev_best, prev_stag = num(run, "initial_best_score"), 0
@@ -215,6 +242,11 @@ def validate(plan, runs, max_iter):
         by_key.setdefault((v, mode), []).append(run)
     for k in by_key:
         by_key[k].sort(key=lambda x: int(x["row"]["seed"]))
+    # every configuration of an instance must have the same seed list (pairing by seed)
+    for v in VARIANTS:
+        lists = {m: [int(x["row"]["seed"]) for x in lst] for (vv, m), lst in by_key.items() if vv == v}
+        if len({tuple(x) for x in lists.values()}) > 1:
+            issues.append(f"variant {v}: configurations have different seed lists — pairing impossible")
     say(f"VALIDATION: {n_ok}/{len(plan)} planned runs passed all checks; "
         f"{len(missing)} missing, {len(extra)} unplanned, {len(partial)} incomplete")
     for s in issues[:30]:
@@ -259,8 +291,10 @@ def signed_rank_exact(x, y):
 
 
 def paired_ps(x, y):
+    """(wins + ties/2) / n, computed from integer counts to avoid rounding artefacts."""
     d = np.asarray(x, float) - np.asarray(y, float)
-    return float(np.mean(d > 0) + 0.5 * np.mean(d == 0))
+    wins, ties = int(np.sum(d > 0)), int(np.sum(d == 0))
+    return (2 * wins + ties) / (2 * len(d))
 
 
 def boot_ci_mean_diff(x, y, n_boot=10000, seed=1):
@@ -281,13 +315,18 @@ def holm(pvals):
     return adj
 
 
-def incumbent_at(it, t):
+def incumbent_at(run, t):
+    """Best-so-far value at wall-clock time t (stepwise; the final value is carried forward).
+    Before the first logged generation the best initial value is returned."""
+    it = run["it"]
     k = np.searchsorted(it["cumul_time_sec"], t, side="right") - 1
-    return float("nan") if k < 0 else float(it["best_score"][k])
+    return num(run, "initial_best_score") if k < 0 else float(it["best_score"][k])
 
 
-def score_at_gen(it, k):
-    return float(it["best_score"][min(k, len(it)) - 1])
+def score_at_gen(run, k):
+    """Best-so-far value after generation k (a run that stopped earlier keeps its final value)."""
+    it = run["it"]
+    return num(run, "initial_best_score") if len(it) == 0 else float(it["best_score"][min(k, len(it)) - 1])
 
 
 # ── Figures ─────────────────────────────────────────────────────────────────
@@ -301,7 +340,7 @@ def pgf_convergence(runs, v, path, max_iter, notes):
     grid = [k for k in GRID if k <= max_iter]
     series = {}
     for mode in MAIN_MODES:
-        mat = np.array([[score_at_gen(rn["it"], k) for k in grid] for rn in runs[(v, mode)]])
+        mat = np.array([[score_at_gen(rn, k) for k in grid] for rn in runs[(v, mode)]])
         series[mode] = (mat.mean(0), np.percentile(mat, 25, 0), np.percentile(mat, 75, 0))
     pos = [x for m in series.values() for x in m[0] if x > 0]
     ymin = 10 ** math.floor(math.log10(min(pos))) if pos else 1
@@ -381,7 +420,7 @@ def main():
         say("Environment: " + json.dumps(manifest.get("environment", {})))
         say("Study: " + json.dumps({k: v for k, v in manifest["study"].items() if k != "seeds"}) +
             f" seeds {manifest['study']['seeds'][0]}..{manifest['study']['seeds'][-1]}")
-    valid, runs = validate(plan, runs_raw, max_iter)
+    valid, runs = validate(plan, runs_raw, max_iter, manifest)
     if not valid:
         (RESULTS / "analysis.txt").write_text("\n".join(out_lines) + "\n")
         say("Validation failed — no statistics produced.")
@@ -465,7 +504,7 @@ def main():
     say("5. EARLY BEHAVIOUR")
     for v in (2, 3, 4):
         for mode in MAIN_MODES:
-            e = {str(k): float(np.mean([score_at_gen(x["it"], k) for x in runs[(v, mode)]]))
+            e = {str(k): float(np.mean([score_at_gen(x, k) for x in runs[(v, mode)]]))
                  for k in (1, 10, 50, 100, 500, 1000, max_iter)}
             firsts = [(int(x["it"]["iteration"][np.nonzero(x["it"]["best_conflicts"] == 0)[0][0]]),
                        float(x["it"]["cumul_time_sec"][np.nonzero(x["it"]["best_conflicts"] == 0)[0][0]]))
@@ -484,7 +523,7 @@ def main():
         t = J["summary"][f"{v}/ga_only"]["time"]
         row = {"t": t}
         for mode in [m for m in ABL_ORDER if (v, m) in runs]:
-            vals = [incumbent_at(x["it"], t) for x in runs[(v, mode)]]
+            vals = [incumbent_at(x, t) for x in runs[(v, mode)]]
             row[mode] = dict(mean=float(np.mean(vals)), sd=float(np.std(vals, ddof=1)), values=vals)
         J["time_budget"][str(v)] = row
         for a, b in PAIRS:
@@ -550,7 +589,26 @@ def main():
     (RESULTS / "analysis.txt").write_text("\n".join(out_lines) + "\n")
     with open(RESULTS / "analysis.json", "w") as fh:
         json.dump(J, fh, indent=1, default=float)
+    write_provenance()
     return 0
+
+
+def write_provenance():
+    """Records which analysis code produced the outputs (separately from the run manifest,
+    which describes the sources used when the experiments were run)."""
+    import hashlib
+    import platform
+    from datetime import datetime
+    here = Path(__file__).resolve().parent
+    h = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()  # noqa: E731
+    outs = sorted([p for p in RESULTS.glob("latex/*.tex")] + [p for p in RESULTS.glob("figures/*.pgf")] +
+                  [RESULTS / "analysis.json", RESULTS / "analysis.txt"])
+    prov = {"date": datetime.now().astimezone().isoformat(timespec="seconds"),
+            "python": platform.python_version(), "numpy": np.__version__,
+            "analysis_sources": {"scripts/analyze_results.py": h(here / "analyze_results.py"),
+                                 "scripts/reference_eval.py": h(here / "reference_eval.py")},
+            "outputs": {str(p.relative_to(RESULTS)): h(p) for p in outs}}
+    (RESULTS / "analysis_provenance.json").write_text(json.dumps(prov, indent=1))
 
 
 def write_latex(J, runs, n):
@@ -593,7 +651,8 @@ def write_latex(J, runs, n):
             if m == "ma_adaptive":
                 pcol = "---"
             elif m == "ga_only":
-                pcol = fmt_p(tests[(v, "ga_only", "ma_adaptive")]["p_holm"]) + "$^\\dagger$"
+                pcol = fmt_p(tests[(v, "ga_only", "ma_adaptive")]["p_holm"])
+                pcol += "\\textsuperscript{\\dag}"
             else:
                 pcol = fmt_p(abl[(v, m)]["p_holm"]) if (v, m) in abl else "--"
             lscol = r(o["ls_per_gen"], 2) if m == "ma_adaptive" else str(int(round(o["ls_per_gen"])))

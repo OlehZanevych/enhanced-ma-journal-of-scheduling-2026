@@ -77,6 +77,10 @@ sources, data and the compiled solver), `jobs.txt` (the planned runs in their ex
 `v<k>_<mode>/seed<N>/` with `iterations.csv`, `summary.csv` and `schedule.csv` for every run,
 and the analysis outputs `analysis.txt`, `analysis.json`, `figures/*.pgf` and `latex/*.tex`.
 Each run is written to `seed<N>.partial/` and renamed only when all of its files are complete.
+`manifest.json` describes the sources used **when the runs were executed** and is never
+rewritten. Each analysis run writes `analysis_provenance.json` with the hashes of the analysis
+code and of every generated output, so later post-processing changes (e.g. table formatting) are
+recorded separately from the experiment provenance.
 
 ## Running the experiments
 
@@ -102,7 +106,9 @@ order (keeping a Mac awake with `caffeinate`), validates every run and writes th
 Options (environment variables): `JOBS` (parallel solver processes, default 1 — keep 1 for
 timing measurements), `NUM_SEEDS` (default 20), `MAX_ITER` (default 5000), `RESULTS_DIR`
 (default `results`), `PYTHON`, `CXX`, `FRESH=1` (delete an existing results directory first),
-`RESUME=1` (continue an interrupted study with the same sources and binary).
+`RESUME=1` (continue an interrupted study; the solver sources, data, binary, budget and `JOBS`
+must match the manifest — changed tests or scripts are only reported). Use `run_experiments.sh`
+for resuming; `run_pending.sh` is a low-level helper without these checks.
 
 Single run and analysis by hand:
 
@@ -111,6 +117,13 @@ clang++ -std=c++17 -O3 -I src -o build/schedule src/schedule.cpp
 build/schedule <variant 0-4> <mode 0-5> <seed> [data_dir] [results_dir] [max_iter]
 .venv/bin/python scripts/analyze_results.py results data
 ```
+
+### Study reported in the article
+
+420 runs (20 seeds × 21 configurations), executed one at a time on a 16-inch MacBook Pro (2024,
+Mac16,5) with an Apple M4 Max (14-core CPU) and 36 GB of memory, macOS 15.1, Apple Clang 16.0.0
+(`-std=c++17 -O3`), on mains power. The exact environment, parameters and file hashes are recorded
+in `results/manifest.json`.
 
 ### Statistical analysis
 

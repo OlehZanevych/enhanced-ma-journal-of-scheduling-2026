@@ -9,7 +9,8 @@
 # Usage (from any directory):
 #   scripts/run_experiments.sh            # new study into an EMPTY results directory
 #   FRESH=1  scripts/run_experiments.sh   # delete an existing results directory first
-#   RESUME=1 scripts/run_experiments.sh   # continue an interrupted study
+#   RESUME=1 scripts/run_experiments.sh   # continue an interrupted study (same solver, data,
+#                                          # binary, budget and JOBS as recorded in the manifest)
 #
 # Settings (environment variables, defaults in brackets):
 #   PYTHON      Python with NumPy          [.venv/bin/python if present, else python3]
@@ -23,6 +24,7 @@ set -euo pipefail
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$PROJECT_DIR"
 
+JOBS_GIVEN="${JOBS:-}"
 RESULTS_DIR="${RESULTS_DIR:-results}"
 BUILD_DIR="build"
 DATA_DIR="data"
@@ -92,6 +94,12 @@ if [ "$RESUME" = 1 ]; then
   "$PYTHON" -B scripts/make_manifest.py check "$RESULTS_DIR" "$PROJECT_DIR" "$BUILD_DIR" "$DATA_DIR" \
     | tee -a "$LOG_FILE"
   MAX_ITER=$("$PYTHON" -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["study"]["max_iter"])' "$RESULTS_DIR/manifest.json")
+  # A resumed study keeps the recorded number of parallel processes (timing comparability).
+  REC_JOBS=$("$PYTHON" -B -c 'import json,sys; print(json.load(open(sys.argv[1]))["study"]["parallel_jobs"])' "$RESULTS_DIR/manifest.json")
+  if [ -n "$JOBS_GIVEN" ] && [ "$JOBS_GIVEN" != "$REC_JOBS" ]; then
+    die "this study was started with JOBS=$REC_JOBS; resume it with the same value"
+  fi
+  JOBS="$REC_JOBS"
 else
   log "New study in $RESULTS_DIR"
   log "Building with $CXX $CXXFLAGS ..."

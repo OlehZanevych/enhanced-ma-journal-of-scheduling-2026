@@ -9,8 +9,9 @@ Usage:
 create: writes <results_dir>/manifest.json (environment, parameters, SHA-256
         hashes of all sources, tests, scripts, data and the compiled solver)
         and <results_dir>/jobs.txt (all runs in a seeded random order).
-check:  verifies that the current sources, data and solver binary have the
-        same hashes as recorded in the manifest (used before resuming).
+check:  verifies that the solver sources, data and solver binary have the same
+        hashes as recorded in the manifest (used before resuming); changed tests
+        or scripts are reported but do not block resumption.
 """
 import hashlib
 import json
@@ -102,16 +103,28 @@ def create(results, project, build, data, num_seeds, max_iter, jobs, cxx, cxxfla
     print(f"wrote {results / 'manifest.json'} and {results / 'jobs.txt'} ({len(plan)} runs)")
 
 
+def is_simulation_critical(key):
+    """Files that determine the results of the runs: solver sources, input data and the
+    compiled solver. Tests and scripts (runner, analysis) do not change run outputs."""
+    return key.startswith("src/") or key.startswith("data/") or key.startswith("build/")
+
+
 def check(results, project, build, data):
     m = json.loads((results / "manifest.json").read_text())
     now = tracked_hashes(project, build, data)
     diff = sorted(k for k in set(now) | set(m["sha256"]) if now.get(k) != m["sha256"].get(k))
-    if diff:
-        print("ERROR: sources/data/binary differ from the manifest of this results directory:")
-        for k in diff:
+    critical = [k for k in diff if is_simulation_critical(k)]
+    tooling = [k for k in diff if not is_simulation_critical(k)]
+    if tooling:
+        print("note: tooling files changed since the study started (run outputs unaffected):")
+        for k in tooling:
+            print("   ", k)
+    if critical:
+        print("ERROR: solver sources, data or binary differ from the manifest of this results directory:")
+        for k in critical:
             print("   ", k)
         sys.exit(1)
-    print("manifest check passed: sources, data and solver binary are unchanged")
+    print("manifest check passed: solver sources, data and solver binary are unchanged")
 
 
 if __name__ == "__main__":

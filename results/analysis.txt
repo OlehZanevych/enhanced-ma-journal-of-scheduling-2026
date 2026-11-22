@@ -1,0 +1,125 @@
+================================================================================================
+ANALYSIS
+================================================================================================
+Environment: {"date": "2026-11-22T13:13:48+02:00", "platform": "macOS-15.1-arm64-arm-64bit-Mach-O", "machine": "arm64", "python": "3.14.6", "compiler": "Apple clang version 16.0.0 (clang-1600.0.26.6)", "numpy": "2.5.5", "macos": "15.1", "hw_model": "Mac16,5", "cpu": "Apple M4 Max", "cpu_cores": "14", "memory_gb": 36.0, "power_source": "Now drawing from 'AC Power'"}
+Study: {"max_iter": 5000, "parallel_jobs": 1, "configurations_main": [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1], [2, 2], [3, 0], [3, 1], [3, 2], [4, 0], [4, 1], [4, 2]], "configurations_ablation": [[3, 3], [3, 4], [3, 5], [4, 3], [4, 4], [4, 5]], "n_runs": 420, "job_order": "random shuffle, seed 20261122", "cxx": "clang++", "cxxflags": "-std=c++17 -O3 -Wall -Wextra"} seeds 1000..1019
+VALIDATION: 420/420 planned runs passed all checks; 0 missing, 0 unplanned, 0 incomplete
+
+1. FINAL OBJECTIVE (n = 20 runs per configuration)
+  v0 V= 30 ga_only      0.0 ± 0.0 median 0.0 opt 20/20 feas 20/20 gens 18 gens-to-opt 17.6 time 0.002s
+  v0 V= 30 ma_basic     0.0 ± 0.0 median 0.0 opt 20/20 feas 20/20 gens 3 gens-to-opt 3.0 time 0.001s
+  v0 V= 30 ma_adaptive  0.0 ± 0.0 median 0.0 opt 20/20 feas 20/20 gens 3 gens-to-opt 2.9 time 0.001s
+  v1 V= 60 ga_only      5.5 ± 9.8 median 1.3 opt 10/20 feas 20/20 gens 3282 gens-to-opt 1563.0 time 0.616s
+  v1 V= 60 ma_basic     0.0 ± 0.0 median 0.0 opt 20/20 feas 20/20 gens 14 gens-to-opt 14.1 time 0.005s
+  v1 V= 60 ma_adaptive  0.0 ± 0.0 median 0.0 opt 20/20 feas 20/20 gens 10 gens-to-opt 10.2 time 0.005s
+  v2 V=120 ga_only      9.0 ± 6.7 median 8.8 opt 3/20 feas 20/20 gens 4634 gens-to-opt 2558.3 time 1.613s
+  v2 V=120 ma_basic     0.0 ± 0.0 median 0.0 opt 20/20 feas 20/20 gens 65 gens-to-opt 64.5 time 0.042s
+  v2 V=120 ma_adaptive  0.0 ± 0.0 median 0.0 opt 20/20 feas 20/20 gens 21 gens-to-opt 21.2 time 0.022s
+  v3 V=250 ga_only      329.4 ± 171.0 median 312.5 opt 0/20 feas 20/20 gens 5000 gens-to-opt None time 4.118s
+  v3 V=250 ma_basic     31.0 ± 27.1 median 25.0 opt 0/20 feas 20/20 gens 5000 gens-to-opt None time 8.349s
+  v3 V=250 ma_adaptive  39.9 ± 21.1 median 42.5 opt 1/20 feas 20/20 gens 4844 gens-to-opt 1885.0 time 6.744s
+  v3 V=250 ma_fixed015  54.5 ± 36.9 median 42.5 opt 0/20 feas 20/20 gens 5000 gens-to-opt None time 6.210s
+  v3 V=250 ma_fixed060  17.5 ± 15.1 median 12.5 opt 3/20 feas 20/20 gens 4888 gens-to-opt 4251.0 time 12.068s
+  v3 V=250 ma_fixed100  5.8 ± 7.8 median 1.3 opt 10/20 feas 20/20 gens 4353 gens-to-opt 3705.7 time 14.720s
+  v4 V=500 ga_only      1651.1 ± 238.3 median 1628.8 opt 0/20 feas 16/20 gens 5000 gens-to-opt None time 8.759s
+  v4 V=500 ma_basic     977.5 ± 169.8 median 986.3 opt 0/20 feas 20/20 gens 5000 gens-to-opt None time 23.891s
+  v4 V=500 ma_adaptive  923.9 ± 208.3 median 982.5 opt 0/20 feas 20/20 gens 5000 gens-to-opt None time 19.010s
+  v4 V=500 ma_fixed015  1052.8 ± 207.4 median 1052.5 opt 0/20 feas 20/20 gens 5000 gens-to-opt None time 16.723s
+  v4 V=500 ma_fixed060  755.8 ± 259.4 median 782.5 opt 0/20 feas 20/20 gens 5000 gens-to-opt None time 37.715s
+  v4 V=500 ma_fixed100  496.8 ± 167.5 median 453.8 opt 0/20 feas 20/20 gens 5000 gens-to-opt None time 54.067s
+
+2. PRIMARY FAMILY: exact paired signed-rank tests of final values, Holm over 15
+  v0     ga_only vs ma_basic    p=1.000000 Holm=1.000000 PS=0.500 mean diff 0.00 [0.00, 0.00]
+  v0     ga_only vs ma_adaptive p=1.000000 Holm=1.000000 PS=0.500 mean diff 0.00 [0.00, 0.00]
+  v0    ma_basic vs ma_adaptive p=1.000000 Holm=1.000000 PS=0.500 mean diff 0.00 [0.00, 0.00]
+  v1     ga_only vs ma_basic    p=0.001953 Holm=0.017578 PS=0.750 mean diff 5.50 [1.88, 10.00]
+  v1     ga_only vs ma_adaptive p=0.001953 Holm=0.017578 PS=0.750 mean diff 5.50 [1.88, 10.00]
+  v1    ma_basic vs ma_adaptive p=1.000000 Holm=1.000000 PS=0.500 mean diff 0.00 [0.00, 0.00]
+  v2     ga_only vs ma_basic    p=0.000015 Holm=0.000168 PS=0.925 mean diff 9.00 [6.25, 12.00]
+  v2     ga_only vs ma_adaptive p=0.000015 Holm=0.000168 PS=0.925 mean diff 9.00 [6.25, 12.00]
+  v2    ma_basic vs ma_adaptive p=1.000000 Holm=1.000000 PS=0.500 mean diff 0.00 [0.00, 0.00]
+  v3     ga_only vs ma_basic    p=0.000002 Holm=0.000029 PS=1.000 mean diff 298.38 [224.62, 373.25]
+  v3     ga_only vs ma_adaptive p=0.000002 Holm=0.000029 PS=1.000 mean diff 289.50 [216.38, 364.62]
+  v3    ma_basic vs ma_adaptive p=0.270611 Holm=1.000000 PS=0.475 mean diff -8.88 [-23.12, 5.38]
+  v4     ga_only vs ma_basic    p=0.000002 Holm=0.000029 PS=1.000 mean diff 673.62 [584.12, 763.88]
+  v4     ga_only vs ma_adaptive p=0.000002 Holm=0.000029 PS=1.000 mean diff 727.25 [628.25, 824.38]
+  v4    ma_basic vs ma_adaptive p=0.436003 Holm=1.000000 PS=0.550 mean diff 53.62 [-47.89, 157.50]
+
+3. OBJECTIVE COMPONENTS (means over runs)
+  v0 ga_only      h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=0.00 s5_grp_win=0.00 final_best_score=0.00 conflict_pairs=0.00 lec_windows=0.00 grp_windows=0.00 feasible=20.00
+  v0 ma_basic     h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=0.00 s5_grp_win=0.00 final_best_score=0.00 conflict_pairs=0.00 lec_windows=0.00 grp_windows=0.00 feasible=20.00
+  v0 ma_adaptive  h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=0.00 s5_grp_win=0.00 final_best_score=0.00 conflict_pairs=0.00 lec_windows=0.00 grp_windows=0.00 feasible=20.00
+  v1 ga_only      h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=2.00 s5_grp_win=3.50 final_best_score=5.50 conflict_pairs=0.00 lec_windows=0.80 grp_windows=0.35 feasible=20.00
+  v1 ma_basic     h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=0.00 s5_grp_win=0.00 final_best_score=0.00 conflict_pairs=0.00 lec_windows=0.00 grp_windows=0.00 feasible=20.00
+  v1 ma_adaptive  h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=0.00 s5_grp_win=0.00 final_best_score=0.00 conflict_pairs=0.00 lec_windows=0.00 grp_windows=0.00 feasible=20.00
+  v2 ga_only      h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=4.00 s5_grp_win=5.00 final_best_score=9.00 conflict_pairs=0.00 lec_windows=1.60 grp_windows=0.50 feasible=20.00
+  v2 ma_basic     h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=0.00 s5_grp_win=0.00 final_best_score=0.00 conflict_pairs=0.00 lec_windows=0.00 grp_windows=0.00 feasible=20.00
+  v2 ma_adaptive  h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=0.00 s5_grp_win=0.00 final_best_score=0.00 conflict_pairs=0.00 lec_windows=0.00 grp_windows=0.00 feasible=20.00
+  v3 ga_only      h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=116.38 s5_grp_win=213.00 final_best_score=329.38 conflict_pairs=0.00 lec_windows=40.25 grp_windows=21.30 feasible=20.00
+  v3 ma_basic     h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=19.00 s5_grp_win=12.00 final_best_score=31.00 conflict_pairs=0.00 lec_windows=7.30 grp_windows=1.20 feasible=20.00
+  v3 ma_adaptive  h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=20.38 s5_grp_win=19.50 final_best_score=39.88 conflict_pairs=0.00 lec_windows=8.05 grp_windows=1.95 feasible=20.00
+  v4 ga_only      h1_lec=0.00 h2_grp=10.00 h3_room=2.50 s4_lec_win=509.13 s5_grp_win=1129.50 final_best_score=1651.13 conflict_pairs=0.30 lec_windows=144.25 grp_windows=111.15 feasible=16.00
+  v4 ma_basic     h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=358.00 s5_grp_win=619.50 final_best_score=977.50 conflict_pairs=0.00 lec_windows=113.80 grp_windows=61.25 feasible=20.00
+  v4 ma_adaptive  h1_lec=0.00 h2_grp=0.00 h3_room=0.00 s4_lec_win=336.88 s5_grp_win=587.00 final_best_score=923.88 conflict_pairs=0.00 lec_windows=107.35 grp_windows=58.40 feasible=20.00
+
+4. COST PER GENERATION (pooled total time / total generations, ms; ratio to ga_only)
+  v0: ga_only=0.105ms (1.00x, LS/gen 0.00)  ma_basic=0.238ms (2.27x, LS/gen 6.00)  ma_adaptive=0.252ms (2.41x, LS/gen 6.83)
+  v1: ga_only=0.188ms (1.00x, LS/gen 0.00)  ma_basic=0.366ms (1.95x, LS/gen 6.00)  ma_adaptive=0.471ms (2.51x, LS/gen 10.29)
+  v2: ga_only=0.348ms (1.00x, LS/gen 0.00)  ma_basic=0.652ms (1.87x, LS/gen 6.00)  ma_adaptive=1.018ms (2.93x, LS/gen 14.51)
+  v3: ga_only=0.824ms (1.00x, LS/gen 0.00)  ma_fixed015=1.242ms (1.51x, LS/gen 3.00)  ma_basic=1.670ms (2.03x, LS/gen 6.00)  ma_adaptive=1.392ms (1.69x, LS/gen 4.03)  ma_fixed060=2.469ms (3.00x, LS/gen 12.00)  ma_fixed100=3.382ms (4.11x, LS/gen 20.00)
+  v4: ga_only=1.752ms (1.00x, LS/gen 0.00)  ma_fixed015=3.345ms (1.91x, LS/gen 3.00)  ma_basic=4.778ms (2.73x, LS/gen 6.00)  ma_adaptive=3.802ms (2.17x, LS/gen 4.01)  ma_fixed060=7.543ms (4.31x, LS/gen 12.00)  ma_fixed100=10.813ms (6.17x, LS/gen 20.00)
+
+5. EARLY BEHAVIOUR
+  v2 ga_only      1:6824.88 10:2189.75 50:619.5 100:402.5 500:78.38 1000:32.0 5000:9.0 first_feasible_runs:20 first_feasible_gen:61.45 first_feasible_time:0.02
+  v2 ma_basic     1:1098.62 10:209.38 50:2.25 100:0.38 500:0.0 1000:0.0 5000:0.0 first_feasible_runs:20 first_feasible_gen:1.0 first_feasible_time:0.0
+  v2 ma_adaptive  1:1098.62 10:145.62 50:0.0 100:0.0 500:0.0 1000:0.0 5000:0.0 first_feasible_runs:20 first_feasible_gen:1.0 first_feasible_time:0.0
+  v3 ga_only      1:28003.5 10:11167.75 50:4437.88 100:2759.38 500:946.38 1000:679.88 5000:329.38 first_feasible_runs:20 first_feasible_gen:492.1 first_feasible_time:0.41
+  v3 ma_basic     1:8335.5 10:1528.38 50:461.62 100:293.0 500:103.88 1000:76.0 5000:31.0 first_feasible_runs:20 first_feasible_gen:3.05 first_feasible_time:0.01
+  v3 ma_adaptive  1:8335.5 10:1192.62 50:202.5 100:111.25 500:77.0 1000:67.12 5000:39.88 first_feasible_runs:20 first_feasible_gen:3.0 first_feasible_time:0.01
+  v4 ga_only      1:111643.62 10:47437.5 50:21094.38 100:14100.25 500:4441.0 1000:2622.5 5000:1651.12 first_feasible_runs:16 first_feasible_gen:2353.5 first_feasible_time:4.14
+  v4 ma_basic     1:52041.25 10:7748.25 50:2406.12 100:1988.38 500:1566.88 1000:1366.0 5000:977.5 first_feasible_runs:20 first_feasible_gen:11.5 first_feasible_time:0.08
+  v4 ma_adaptive  1:52041.25 10:4963.5 50:1848.0 100:1621.88 500:1344.25 1000:1218.38 5000:923.88 first_feasible_runs:20 first_feasible_gen:8.1 first_feasible_time:0.08
+
+6. EQUAL WALL-CLOCK TIME: best-so-far at t_GA = mean run time of ga_only (secondary family, Holm over 6)
+  v3 t=4.118s: ga_only=329.9  ma_fixed015=68.8  ma_basic=46.6  ma_adaptive=48.9  ma_fixed060=40.6  ma_fixed100=21.9
+  v4 t=8.759s: ga_only=1652.0  ma_fixed015=1213.6  ma_basic=1217.5  ma_adaptive=1078.5  ma_fixed060=1112.4  ma_fixed100=926.9
+     v3 ga_only vs ma_basic: p=0.000004 Holm=0.000015 PS=0.950
+     v3 ga_only vs ma_adaptive: p=0.000002 Holm=0.000011 PS=1.000
+     v3 ma_basic vs ma_adaptive: p=0.657764 Holm=0.657764 PS=0.525
+     v4 ga_only vs ma_basic: p=0.000006 Holm=0.000017 PS=0.950
+     v4 ga_only vs ma_adaptive: p=0.000002 Holm=0.000011 PS=1.000
+     v4 ma_basic vs ma_adaptive: p=0.038982 Holm=0.077965 PS=0.750
+
+7. FIXED-RATE ABLATION vs ma_adaptive (ablation family, Holm over 8)
+  v3 ma_fixed015  vs ma_adaptive: p=0.244820 Holm=0.734459 PS(adaptive better)=0.675
+  v3 ma_basic     vs ma_adaptive: p=0.270611 Holm=0.734459 PS(adaptive better)=0.475
+  v3 ma_fixed060  vs ma_adaptive: p=0.004642 Holm=0.027855 PS(adaptive better)=0.200
+  v3 ma_fixed100  vs ma_adaptive: p=0.000004 Holm=0.000031 PS(adaptive better)=0.025
+  v4 ma_fixed015  vs ma_adaptive: p=0.043013 Holm=0.215063 PS(adaptive better)=0.650
+  v4 ma_basic     vs ma_adaptive: p=0.436003 Holm=0.734459 PS(adaptive better)=0.550
+  v4 ma_fixed060  vs ma_adaptive: p=0.075851 Holm=0.303406 PS(adaptive better)=0.350
+  v4 ma_fixed100  vs ma_adaptive: p=0.000061 Holm=0.000427 PS(adaptive better)=0.150
+
+8. LOCAL-SEARCH STATISTICS (means per run)
+  v0 ma_basic     ls_calls=17.7 ls_improved_calls=17.7 ls_phase1_iters=73.2 ls_n1_moves=73.2 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=17.7 ls_phase2_moves=77.8 restarts_count=0.0
+  v0 ma_adaptive  ls_calls=19.6 ls_improved_calls=19.6 ls_phase1_iters=76.8 ls_n1_moves=76.8 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=19.6 ls_phase2_moves=84.3 restarts_count=0.0
+  v1 ma_basic     ls_calls=84.6 ls_improved_calls=84.6 ls_phase1_iters=391.5 ls_n1_moves=391.5 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=84.6 ls_phase2_moves=307.4 restarts_count=0.0
+  v1 ma_adaptive  ls_calls=105.2 ls_improved_calls=105.2 ls_phase1_iters=416.9 ls_n1_moves=416.9 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=105.2 ls_phase2_moves=373.2 restarts_count=0.0
+  v2 ma_basic     ls_calls=387.3 ls_improved_calls=387.3 ls_phase1_iters=2750.6 ls_n1_moves=2750.6 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=387.3 ls_phase2_moves=1544.5 restarts_count=0.7
+  v2 ma_adaptive  ls_calls=309.6 ls_improved_calls=309.6 ls_phase1_iters=1776.5 ls_n1_moves=1776.5 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=309.6 ls_phase2_moves=1132.4 restarts_count=0.0
+  v3 ma_fixed015  ls_calls=15000.0 ls_improved_calls=15000.0 ls_phase1_iters=259186.5 ls_n1_moves=259186.5 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=14325.4 ls_phase2_moves=65344.3 restarts_count=148.2
+  v3 ma_basic     ls_calls=30000.0 ls_improved_calls=30000.0 ls_phase1_iters=489412.5 ls_n1_moves=489412.5 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=28930.2 ls_phase2_moves=129632.1 restarts_count=150.6
+  v3 ma_adaptive  ls_calls=19333.8 ls_improved_calls=19333.8 ls_phase1_iters=329151.8 ls_n1_moves=329151.8 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=18249.1 ls_phase2_moves=81845.9 restarts_count=151.5
+  v3 ma_fixed060  ls_calls=58651.8 ls_improved_calls=58651.8 ls_phase1_iters=887044.1 ls_n1_moves=887044.1 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=57035.3 ls_phase2_moves=254833.9 restarts_count=151.1
+  v3 ma_fixed100  ls_calls=87057.0 ls_improved_calls=87057.0 ls_phase1_iters=1186544.9 ls_n1_moves=1186544.9 ls_n2_moves=0.0 ls_n3_moves=0.0 ls_phase2_runs=85581.4 ls_phase2_moves=375490.5 restarts_count=137.7
+  v4 ma_fixed015  ls_calls=15000.0 ls_improved_calls=15000.0 ls_phase1_iters=534991.2 ls_n1_moves=534990.0 ls_n2_moves=1.1 ls_n3_moves=0.0 ls_phase2_runs=14148.8 ls_phase2_moves=60846.2 restarts_count=136.3
+  v4 ma_basic     ls_calls=30000.0 ls_improved_calls=30000.0 ls_phase1_iters=1018720.2 ls_n1_moves=1018719.3 ls_n2_moves=0.8 ls_n3_moves=0.0 ls_phase2_runs=28685.1 ls_phase2_moves=124592.6 restarts_count=138.6
+  v4 ma_adaptive  ls_calls=20044.7 ls_improved_calls=20044.7 ls_phase1_iters=683860.0 ls_n1_moves=683859.7 ls_n2_moves=0.3 ls_n3_moves=0.0 ls_phase2_runs=18652.0 ls_phase2_moves=80015.6 restarts_count=142.7
+  v4 ma_fixed060  ls_calls=60000.0 ls_improved_calls=60000.0 ls_phase1_iters=1930529.1 ls_n1_moves=1930527.1 ls_n2_moves=2.1 ls_n3_moves=0.0 ls_phase2_runs=58185.9 ls_phase2_moves=254069.5 restarts_count=136.6
+  v4 ma_fixed100  ls_calls=100000.0 ls_improved_calls=100000.0 ls_phase1_iters=3036090.5 ls_n1_moves=3036085.6 ls_n2_moves=4.9 ls_n3_moves=0.0 ls_phase2_runs=98172.1 ls_phase2_moves=425768.3 restarts_count=138.1
+   p_LS used by ma_adaptive (mean over generations and runs)
+  v3: [1-1] 0.300  [2-10] 0.578  [11-50] 0.985  [51-100] 0.928  [101-500] 0.248  [501-1000] 0.190  [1001-5000] 0.190  [frac_at_min_after_100] 0.495
+  v4: [1-1] 0.300  [2-10] 0.593  [11-50] 0.985  [51-100] 0.886  [101-500] 0.267  [501-1000] 0.194  [1001-5000] 0.190  [frac_at_min_after_100] 0.489
+
+Figure notes: {"convergence_v3": {"ymin": 10, "band_points_clipped": 0, "mean_points_omitted": 0}, "convergence_v4": {"ymin": 100, "band_points_clipped": 0, "mean_points_omitted": 0}, "lsprob_min_running_runs": {"250": 19, "500": 20}}
+Figures written to results/figures; LaTeX tables to results/latex

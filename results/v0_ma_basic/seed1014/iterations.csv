@@ -1,0 +1,4 @@
+variant,mode,seed,iteration,best_score,iter_best_score,iter_time_sec,cumul_time_sec,restart,improved,stagnation,ls_prob_used,n_ls,ls_prob_next,avg_diversity,best_conflicts
+0,ma_basic,1014,1,30.0000,30.0000,0.000242,0.000303,0,1,0,0.3000,6,0.3000,0.9489,0
+0,ma_basic,1014,2,20.0000,20.0000,0.000194,0.000497,0,1,0,0.3000,6,0.3000,0.9181,0
+0,ma_basic,1014,3,0.0000,0.0000,0.000189,0.000687,0,1,0,0.3000,6,0.3000,0.8837,0

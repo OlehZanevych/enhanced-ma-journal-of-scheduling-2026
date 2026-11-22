@@ -4,6 +4,8 @@
 #
 # Usage: scripts/run_pending.sh <results_dir> <build_dir> <data_dir> <max_iter> [jobs]
 #   jobs = number of solver processes run at the same time (default 1).
+# Low-level helper: it does NOT check the manifest (sources, data, binary, budget).
+# To resume a study use  RESUME=1 scripts/run_experiments.sh , which performs these checks.
 # Exit status: 0 if every job of this pass succeeded, 1 otherwise
 # (failed jobs are listed in <results_dir>/FAILED.txt).
 set -euo pipefail
